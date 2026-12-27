@@ -1,0 +1,2354 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>常识快问 · 出片台</title>
+<style>
+  :root{
+    --bg:#0b0d10; --panel:#14181d; --line:#ffffff14;
+    --ink:#f4f5f7; --ink2:#9aa3ad; --ink3:#666e78;
+    --hot:#f07b3f; --ok:#3ecf8e; --gold:#e8b954;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);min-height:100vh;
+       font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+       display:flex;justify-content:center;padding:40px 24px 64px}
+  .wrap{width:100%;max-width:1080px}
+  header{display:flex;align-items:baseline;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+  h1{font-size:26px;font-weight:600;letter-spacing:.02em}
+  header .sub{font-size:14px;color:var(--ink3)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px}
+  .row{display:flex;gap:10px;flex-wrap:nowrap;align-items:center}
+  .row button{white-space:nowrap;font-size:14px;padding:11px 15px}
+  .paneTip{font-size:12.5px;color:var(--ink3);margin-bottom:10px}
+  .opts{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+  /* 专题单独一行：它一改，整期内容全变，比别的下拉更重 */
+  .topicbar{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;margin:-8px 0 18px}
+  .topicbar label{display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--ink3)}
+  .topicbar select{background:#0e1216;color:var(--ink);border:1px solid var(--line);
+                   border-radius:9px;padding:10px 12px;font-size:13.5px;font-family:inherit}
+  #topic{width:300px;color:#f0b27a}
+  #topicMode{width:210px}
+  .tiphint{font-size:12.5px;color:var(--ink3);padding-bottom:10px}
+  .tiphint b{color:#f0b27a;font-weight:500}
+  .customrow{display:none;gap:14px;align-items:flex-end;margin:-8px 0 18px}
+  .customrow.show{display:flex}
+  .customrow[hidden]{display:none!important}
+  .customrow label{display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--ink3)}
+  #openingCustom{background:#0e1216;color:var(--ink);border:1px solid var(--line);
+                 border-radius:9px;padding:10px 12px;font-size:13.5px;font-family:inherit;
+                 width:300px}
+  #openingCustom:focus{outline:none;border-color:#f07b3f66}
+  .opts label{display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--ink3)}
+  /* 五个下拉框等宽：宽度写死，才不会因为选项文字长短不一而参差 */
+  .opts select{background:#0e1216;color:var(--ink);border:1px solid var(--line);
+               border-radius:9px;padding:10px 12px;font-size:13.5px;font-family:inherit;
+               width:168px;text-overflow:ellipsis}
+  .meta{display:flex;gap:28px;color:var(--ink2);font-size:14px;margin-bottom:22px}
+  .meta b{color:var(--ink);font-weight:600}
+  button{border:0;border-radius:10px;padding:13px 21px;font-size:15.5px;font-weight:600;
+         font-family:inherit;cursor:pointer;background:var(--hot);color:#1a1108;
+         transition:opacity .15s}
+  button:disabled{opacity:.45;cursor:default}
+  button.ghost{background:#ffffff12;color:var(--ink);font-weight:500}
+  .bar{height:8px;border-radius:6px;background:#ffffff12;overflow:hidden;margin:24px 0 10px}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6a3c,var(--gold));
+         transition:width .4s}
+  .steps{display:flex;gap:20px;font-size:13px;color:var(--ink3);margin-bottom:20px}
+  .steps span.on{color:var(--gold)}
+  .steps span.done{color:var(--ok)}
+  pre{background:#0a0c0f;border:1px solid var(--line);border-radius:12px;
+      padding:16px 18px;height:260px;overflow:auto;font-size:12.5px;line-height:1.65;
+      color:#8d97a3;font-family:ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-all}
+  /* 没跑之前不占地方，免得页面下方挂一个大黑框 */
+  pre:empty{display:none}
+  .ver{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;
+       font-size:13px;color:var(--ink3)}
+  .ver b{color:var(--ink2);font-size:14px;font-weight:600}
+  .verNo{color:#f0b27a;margin-left:8px}
+  /* 版本记录跟着窗口高度走：写死 260px 在大屏上只露五六条，翻起来太憋 */
+  .verList{margin-top:12px;max-height:calc(100vh - 340px);min-height:220px;overflow:auto}
+  .verRow{display:flex;gap:12px;padding:6px 0;border-top:1px solid #ffffff0d;
+          line-height:1.6;align-items:baseline}
+  .verRow:first-child{border-top:0}
+  .verRow .v{color:#f0b27a;flex:0 0 52px;font-family:ui-monospace,Consolas,monospace}
+  .verRow .d{flex:0 0 92px;color:#6d7681}
+  .verRow .a{flex:0 0 34px;color:#9aa3ad}
+  .verRow .t{flex:1;color:var(--ink2)}
+  .verRow .t small{display:block;color:#6d7681;font-size:12px}
+  .cfg{display:none;margin-top:18px;padding:18px 20px;background:#0e1216;
+       border:1px solid var(--line);border-radius:12px}
+  .cfg.show{display:block}
+  .cfgrow{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end}
+  .cfgrow+.cfgrow{margin-top:14px}
+  .mblock{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px;
+          background:#0d1116}
+  .mhead{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:2px}
+  .mhead span{font-size:12.5px;font-weight:400;color:var(--ink3);margin-left:10px}
+  .mrow{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
+  .mrow label{display:flex;flex-direction:column;gap:7px;font-size:12.5px;color:var(--ink3)}
+  .mrow .m1{flex:0 0 250px}
+  .mrow .m2{flex:1 1 320px}
+  .mrow input,.mrow select{background:#0e1216;color:var(--ink);border:1px solid var(--line);
+                           border-radius:9px;padding:9px 12px;font-size:13px;font-family:inherit}
+  .custom-row{display:none}
+  #cfgModelInp,#cfgHardModelInp{display:block}
+  .cfgrow label{display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--ink3)}
+  .cfgrow input{background:#080a0d;color:var(--ink);border:1px solid var(--line);
+                border-radius:8px;padding:9px 12px;font-size:13px;font-family:inherit;
+                min-width:240px}
+  .review{margin-top:22px;display:none}
+  .review.show{display:block}
+  .qitem{display:flex;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+  .qitem:first-child{border-top:0}
+  .qitem .pick{flex:0 0 auto;width:22px;height:22px;margin-top:3px;accent-color:#f07b3f}
+  .qitem .body{flex:1;min-width:0}
+  .qitem .stem{font-size:15px;line-height:1.65;color:var(--ink);margin-bottom:10px}
+  .qitem .opt{font-size:13.5px;line-height:1.9;color:var(--ink2)}
+  .qitem .opt b{color:var(--ok);font-weight:600}
+  .qitem .expl{margin-top:10px;padding:10px 14px;border-radius:9px;background:#0f1a16;
+               font-size:13.5px;line-height:1.7;color:#8fd6b4}
+  .qitem .tags{margin-top:9px;font-size:12px;color:var(--ink3)}
+  .qitem .tags span{margin-right:14px}
+  .qitem .tags{display:flex;align-items:center;gap:0}
+  .kill{margin-left:auto;font-size:12px;padding:4px 11px;border-radius:7px;
+        border:1px solid #ff6b6b3d;background:#ff6b6b12;color:#ff9a9a;
+        cursor:pointer;font-family:inherit;flex:0 0 auto}
+  .kill:hover{background:#ff6b6b22}
+  .edit{background:#ffffff10;color:var(--ink2);border:1px solid #ffffff1a;
+    border-radius:7px;padding:5px 12px;font-size:12px;font-family:inherit;cursor:pointer}
+  .edit:hover{background:#f07b3f22;color:#f0b27a;border-color:#f07b3f55}
+  .qitem.editing{border-color:#3ecf8e66;background:#161b21;padding:18px 20px}
+  .fedit{flex:1;display:flex;flex-direction:column;gap:11px}
+  .frow{display:flex;gap:12px;align-items:flex-start}
+  .frow .fl{flex:0 0 auto;width:34px;font-size:12.5px;color:var(--ink3);padding-top:9px}
+  .frow textarea{flex:1;background:#0e1116;border:1px solid #ffffff1f;border-radius:9px;
+    padding:9px 12px;font-size:14px;color:var(--ink);font-family:inherit;
+    line-height:1.55;resize:vertical}
+  .fopts{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .fopt{display:flex;align-items:center;gap:8px;background:#0e1116;
+    border:1px solid #ffffff1f;border-radius:9px;padding:6px 10px;cursor:pointer}
+  .fopt.on{border-color:#3ecf8e88;background:#122018}
+  .fopt input[type=radio]{margin:0;accent-color:#3ecf8e}
+  .fopt .k{color:var(--ink3);font-size:12.5px}
+  .fopt .fv{flex:1;min-width:0;background:transparent;border:0;color:var(--ink);
+    font-size:13.5px;font-family:inherit;padding:3px 0;outline:none}
+  .fbtns{display:flex;gap:10px;align-items:center;justify-content:flex-end}
+  .fbtns .fmsg{flex:1;font-size:12.5px;color:#f0b27a}
+  .fbtns button{background:#3ecf8e1f;color:#8fe3b8;border:1px solid #3ecf8e55;
+    border-radius:8px;padding:8px 18px;font-size:13px;font-family:inherit;cursor:pointer}
+  .fbtns button:hover{background:#3ecf8e33}
+  .fbtns button.ghost{background:transparent;color:var(--ink3);border-color:#ffffff1f}
+  .kill.undo{background:#3ecf8e1f;color:#3ecf8e;border-color:#3ecf8e55}
+  .kill.undo:hover{background:#3ecf8e33}
+  .qitem .stem .no{color:var(--ink3);margin-right:9px;font-variant-numeric:tabular-nums}
+  .qitem .mv{display:inline-flex;gap:4px;margin-left:10px;vertical-align:middle}
+  .qitem .mv button{font-size:12px;line-height:1;padding:3px 7px;border-radius:6px;
+    background:#ffffff10;color:var(--ink2);border:1px solid #ffffff1a;cursor:pointer}
+  .qitem .mv button:hover{background:#f07b3f33;color:#f0b27a;border-color:#f07b3f66}
+  .tagline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;
+           padding-top:10px;border-top:1px dashed #ffffff12}
+  .tglabel{font-size:12px;color:var(--ink3)}
+  .tchip{display:inline-flex;align-items:center;gap:2px;font-size:12px;padding:3px 4px 3px 9px;
+         border-radius:999px;background:#f07b3f1f;color:#f0b27a;border:1px solid #f07b3f33}
+  .tchip button{border:0;background:transparent;color:#f0b27a;cursor:pointer;
+                font-size:13px;padding:0 2px;line-height:1}
+  .tinp{width:104px;background:#0e1216;border:1px solid var(--line);border-radius:7px;
+        padding:4px 8px;font-size:12px;color:var(--ink);font-family:inherit}
+  .tfac{background:#0e1216;border:1px solid var(--line);border-radius:7px;padding:4px 6px;
+        font-size:12px;color:var(--ink2);font-family:inherit}
+  .tnone{font-size:12px;color:#6d7681}
+  .tbad{font-size:12px;color:#ff9a9a}
+  .qitem.gone{opacity:.35}
+  .qitem.gone .stem{text-decoration:line-through}
+  .qitem .diff0{color:#6fa8ff}
+  .qitem .diff1{color:#e8b954}
+  .qitem .diff2{color:#ff5f52}
+  .qitem.off .body{opacity:.38}
+  .ai{margin-top:10px;font-size:13px;line-height:1.7;padding:10px 14px;border-radius:9px}
+  .ai.keep{background:#12281f;color:#7fd6ab}
+  .ai.fix{background:#2a2416;color:#e8c07a}
+  .ai.drop{background:#2a1717;color:#e08b8b}
+  .ai .new{display:block;margin-top:6px;color:#cfe9dd}
+  .ai button{margin-top:8px;font-size:12px;padding:5px 12px;border-radius:7px;
+             border:1px solid #ffffff26;background:#ffffff12;color:#e8eaed;cursor:pointer;
+             font-family:inherit;margin-right:8px}
+  video{width:100%;max-height:70vh;border-radius:12px;background:#000;margin-top:18px;display:none}
+  .hint{font-size:13px;color:var(--ink3);line-height:1.9;margin-top:22px}
+  .hint b{color:var(--ink2);font-weight:500}
+  .tag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999px;
+       background:#ffffff10;color:var(--ink2);margin-right:8px}
+  /* 背景选择 */
+  .bgs{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin:-6px 0 22px}
+  .bgs .cap{font-size:13px;color:var(--ink3);margin-right:2px;align-self:center}
+  .bglist{display:flex;gap:12px;flex-wrap:wrap}
+  .bgsw{position:relative;width:84px;height:149px;border-radius:10px;cursor:pointer;
+        border:2px solid #ffffff1a;background-size:cover;background-position:center;
+        overflow:hidden;transition:border-color .15s,transform .15s}
+  .bgsw:hover{transform:translateY(-2px)}
+  /* 缩略图只有 84px 宽，色块细节看不清，右上角给个放大入口 */
+  .bgsw .pv{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:7px;
+            background:#000000b8;color:#e8eef5;font-size:14px;font-weight:400;
+            line-height:24px;text-align:center;cursor:zoom-in;z-index:2}
+  .bgsw .pv:hover{background:var(--hot);color:#fff}
+  .lbx{position:fixed;inset:0;background:#05070aee;display:none;align-items:center;
+       justify-content:center;padding:40px;z-index:60;cursor:zoom-out}
+  .lbx.on{display:flex}
+  .lbx img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;
+           box-shadow:0 24px 70px #000a}
+  .bgsw.on{border-color:var(--hot);box-shadow:0 0 0 3px #f07b3f33}
+  .bgsw i{position:absolute;left:0;right:0;bottom:0;font-style:normal;font-size:11px;
+          text-align:center;padding:3px 0;background:#000000b3;color:#dfe5ec}
+  .bgsw .x{position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;
+           background:#000000b3;color:#e6eaee;font-size:12px;line-height:18px;text-align:center;
+           display:none}
+  .bgsw:hover .x{display:block}
+  .bgsw.up{display:flex;align-items:center;justify-content:center;border-style:dashed;
+           border-color:#ffffff2e;color:var(--ink3);font-size:24px;font-weight:400;
+           background:#0e1216}
+  .bgsw.up:hover{color:var(--ink);border-color:#ffffff55}
+  .bgs .sc{display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--ink3)}
+  .bgs .sc select{background:#0e1216;color:var(--ink);border:1px solid var(--line);
+                  border-radius:9px;padding:10px 12px;font-size:13px;font-family:inherit}
+  /* .mrow 显式设了 display:flex，会把 hidden 属性盖掉（属性选择器优先级低），
+     所以这里补一条强制规则，否则切引擎时两行音色会同时显示。 */
+  .mrow[hidden]{display:none !important}
+
+  /* 引擎选择：两个按钮，当前那个亮起来。原来是个下拉，看着像标题不像能点。 */
+  .engpick{display:flex;gap:10px;flex:1 1 320px;align-items:flex-end}
+  .engpick button{flex:1;display:flex;flex-direction:column;gap:3px;align-items:flex-start;
+    background:#0e1216;color:var(--ink2);border:1px solid var(--line);border-radius:9px;
+    padding:10px 14px;font-size:14px;cursor:pointer;text-align:left;transition:.15s}
+  .engpick button span{font-size:11.5px;color:var(--ink3);font-weight:400}
+  .engpick button:hover{border-color:#3a4650}
+  .engpick button.on{border-color:#6fbf73;background:rgba(111,191,115,.10);color:var(--ink)}
+  .engpick button.on span{color:#6fbf73}
+
+  /* 配音试听：按钮 + 播放器同一行，播放器平时不占位 */
+  .ttsrow{display:flex;align-items:center;gap:8px}
+  .ttsrow>button{margin:0;flex:none}
+  .ttsrow>audio{height:34px;flex:1;min-width:0;display:none}
+  .ttsrow>audio.show{display:block}
+
+  /* 返回顶部：固定在浏览器右侧中部，只在滚动够远时出现 */
+  #toTop{position:fixed;right:26px;top:50%;transform:translateY(-50%);
+    width:46px;height:46px;border-radius:50%;border:1px solid var(--line);
+    background:rgba(20,26,32,.92);color:var(--ink2);cursor:pointer;
+    display:none;align-items:center;justify-content:center;font-size:17px;
+    z-index:60;backdrop-filter:blur(6px);transition:.18s}
+  #toTop:hover{background:rgba(34,44,54,.96);color:var(--ink);border-color:#3a4650}
+  #toTop.show{display:flex}
+
+  /* 状态行（原来挤在「设置」右边，现在单独一行） */
+  .statusline{font-size:13px;color:var(--ink3);margin-top:12px;min-height:0}
+  .statusline:empty{display:none}
+  /* 发布文案 */
+  .cap{display:none;margin-top:18px;padding:18px 20px;background:#0e1216;
+       border:1px solid var(--line);border-radius:12px}
+  .cap.show{display:block}
+  .caphead{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .caphead b{font-size:15px;font-weight:600}
+  .caphead .n{font-size:12.5px;color:var(--ink3)}
+  .caphead .sp{flex:1}
+  .caprow{display:flex;gap:12px;align-items:flex-start;margin-top:10px}
+  .caprow>span{flex:0 0 auto;width:42px;white-space:nowrap;font-size:13px;color:var(--ink3);padding-top:9px}
+  .caprow input,.caprow textarea{flex:1;background:#080a0d;color:var(--ink);
+       border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:13.5px;
+       font-family:inherit;line-height:1.7;resize:vertical}
+  button.small{padding:7px 14px;font-size:12.5px;border-radius:8px}
+  /* ── 出题区简化 + 题库页（2026-11-26）── */
+  .topnav{display:flex;gap:8px;margin-left:auto;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+  .topnav .tab{padding:9px 16px}
+  /* 顶栏的在线更新按钮（2026-12-27）：注意别用 .tab 类，.tab 会被标签页切换绑走 */
+  .updbtn{background:transparent;border:1px solid var(--line);color:var(--ink2);
+          padding:9px 14px;border-radius:10px;font-size:13px;font-family:inherit;cursor:pointer}
+  .updbtn:hover{color:var(--ink)}
+  .updbtn:disabled{opacity:.55;cursor:default}
+  .updpill{background:#f07b3f;border:0;color:#1a1108;font-weight:600;
+           padding:9px 15px;border-radius:10px;font-size:13.5px;font-family:inherit;cursor:pointer}
+  .updpill[hidden]{display:none}
+  .updpill:disabled{opacity:.65;cursor:default}
+  .tab{background:transparent;border:1px solid var(--line);color:var(--ink2);
+       padding:9px 24px;border-radius:10px;font-size:14px;font-family:inherit;cursor:pointer}
+  .tab.on{background:#f07b3f1a;border-color:#f07b3f70;color:#f0b27a}
+  .themebar{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;margin:-4px 0 20px}
+  .themebar label{display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--ink3)}
+  #themeInput{width:430px;background:#0e1216;color:var(--ink);border:1px solid var(--line);
+              border-radius:10px;padding:12px 15px;font-size:15px;font-family:inherit}
+  #themeInput:focus{outline:none;border-color:#f07b3f88}
+  #tagInput{width:300px;background:#0e1216;color:var(--ink);border:1px solid var(--line);
+            border-radius:10px;padding:12px 15px;font-size:15px;font-family:inherit}
+  #tagInput:focus{outline:none;border-color:#f07b3f88}
+  .bankbar{display:flex;gap:12px;align-items:center;margin-bottom:20px}
+  .bankbar input{flex:1;background:#0e1216;color:var(--ink);border:1px solid var(--line);
+                 border-radius:10px;padding:11px 15px;font-size:14px;font-family:inherit}
+  .bankbar input:focus{outline:none;border-color:#f07b3f66}
+  .bankbar button{background:var(--hot);color:#1a1005;border:0;border-radius:10px;
+                  padding:11px 24px;font-size:14px;font-family:inherit;cursor:pointer;font-weight:500}
+  .banksec{font-size:12.5px;color:var(--ink3);margin:20px 0 10px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{font-size:12px;padding:5px 11px;border-radius:20px;background:#ffffff0a;
+        border:1px solid var(--line);color:var(--ink2)}
+  .chip b{color:var(--gold);font-weight:500;margin-left:5px}
+  .bankitem{padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.65}
+  .bankitem .ans{color:var(--ok);font-weight:600;margin-left:7px}
+  .bankitem .meta2{font-size:12px;color:var(--ink3);margin-top:5px}
+  /* ── AI 建议编辑态 + 补题入口 ── */
+  .editbox{display:flex;gap:8px;align-items:flex-start;margin-top:9px;flex-wrap:wrap}
+  .editbox textarea{flex:1;min-width:300px;background:#0e1216;color:var(--ink);
+    border:1px solid #f07b3f66;border-radius:8px;padding:8px 11px;font-size:13.5px;
+    font-family:inherit;line-height:1.55;resize:vertical}
+  .editbox textarea:focus{outline:none;border-color:#f07b3f}
+  .ai button.ghost{background:transparent;border:1px solid var(--line);color:var(--ink2)}
+  .ai button.ghost:hover{border-color:#f07b3f66;color:#f0b27a}
+  .addmore{display:flex;gap:12px;align-items:center;justify-content:center;
+    padding:24px 0 8px;font-size:13px;color:var(--ink3)}
+  .addmore button{background:transparent;border:1px dashed #f07b3f66;color:#f0b27a;
+    border-radius:9px;padding:9px 22px;font-size:13.5px;font-family:inherit;cursor:pointer}
+  .addmore button:hover{background:#f07b3f14}
+  .kwrow{display:flex;gap:10px;padding:6px 0 18px}
+  .kwrow input{flex:1;background:#12151a;border:1px solid #ffffff1a;border-radius:9px;
+    padding:10px 14px;font-size:13.5px;color:var(--ink);font-family:inherit}
+  .kwrow input::placeholder{color:var(--ink3)}
+  .kwrow button{flex:0 0 auto;background:#f07b3f22;border:1px solid #f07b3f55;
+    color:#f0b27a;border-radius:9px;padding:10px 18px;font-size:13.5px;
+    font-family:inherit;cursor:pointer}
+  .kwrow button:hover{background:#f07b3f33}
+  .kwrow button:disabled{cursor:default;opacity:.6}
+  /* ── 历史记录 ── */
+  .histbar{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+  .histbar .n{font-size:12.5px;color:var(--ink3)}
+  .histrow{display:flex;gap:16px;align-items:flex-start;padding:16px 0;
+    border-top:1px solid var(--line);flex-wrap:wrap}
+  .histrow:first-child{border-top:0}
+  .histrow .when{flex:0 0 154px;font-size:12.5px;color:var(--ink3);
+    font-family:ui-monospace,Consolas,monospace;line-height:1.7}
+  .histrow .when span{color:#6d7681;font-size:11.5px}
+  .histrow .what{flex:1;min-width:240px;font-size:14px;line-height:1.7}
+  .histrow .what b{color:#f0b27a;font-weight:600}
+  .histrow .what small{display:block;color:var(--ink3);font-size:12px;margin-top:4px}
+  .histrow .acts{flex:0 0 auto;display:flex;gap:8px;flex-wrap:wrap}
+  .histrow button{font-size:12.5px;padding:7px 13px;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>常识快问 · 出片台</h1>
+    <span class="sub">点一下，出一期 20 题竖屏视频</span>
+    <div class="topnav">
+      <button class="tab on" data-pane="home">首页</button>
+      <button class="tab" data-pane="bank">题库</button>
+      <button class="tab" data-pane="settings">设置</button>
+      <button class="tab" data-pane="version">版本记录</button>
+      <button class="updpill" id="updatePill" hidden></button>
+      <button class="updbtn" id="updateBtn" title="从 GitHub 检查有没有新版本">检查更新</button>
+    </div>
+  </header>
+
+  <div class="card" id="baseCard">
+    <div id="inputZone">
+    <div class="themebar">
+      <label>本期主题
+        <input id="themeInput" placeholder="输入主题，比如：李白、明朝、西游记" autocomplete="off">
+      </label>
+      <label>限定标签（可留空）
+        <input id="tagInput" placeholder="只抽打了这个标签的题，如：日军罪行" autocomplete="off">
+      </label>
+      <span class="tiphint" id="topicHint">输入什么就出什么。配音念「本期是XX知识点，N题纯享版」，封面首图自动去掉「本期是」。填了限定标签就只从该标签的题里抽，主题只用来做封面和开头语</span>
+    </div>
+    <!-- 旧控件留着但隐藏：JS 里还有引用，删掉会取到 null -->
+    <select id="topic" hidden></select>
+    <select id="topicMode" hidden>
+      <option value="auto">自动</option>
+      <option value="pure">纯专题</option>
+      <option value="mix">专题＋通用（≤40%）</option>
+    </select>
+
+    <div class="opts">
+      <label>配音
+        <select id="voice"><option value="">（在设置里选）</option></select>
+      </label>
+      <!-- 开头语和题类不再让人选；控件留着给 JS 兜底，别删 -->
+      <select id="opening" hidden></select>
+      <select id="category" hidden>
+        <option value="综合" selected>综合</option>
+      </select>
+      <label>题数
+        <select id="count">
+          <option value="10" selected>10 题</option>
+          <option value="20">20 题</option>
+          <option value="30">30 题</option>
+        </select>
+      </label>
+      <label>片头
+        <select id="intro">
+          <option value="0" selected>不做</option>
+          <option value="1">做</option>
+        </select>
+      </label>
+      <label>版式
+        <select id="orient">
+          <option value="port" selected>竖版</option>
+          <option value="land">横版</option>
+        </select>
+      </label>
+      <label>语速
+        <select id="rate">
+          <option value="+18%">稳一点</option>
+          <option value="+22%" selected>标准</option>
+          <option value="+28%">快一点</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="customrow" id="customRow" hidden>
+      <label>自定义开头
+        <input id="openingCustom" maxlength="16" placeholder="最多 16 字；想断行就写 |，如：唐朝的事|你还记得吗">
+      </label>
+      <span class="tiphint">画面和配音都用这一句</span>
+    </div>
+
+    <div class="bgs">
+      <span class="cap">画面风格</span>
+      <div class="bglist" id="bgList"></div>
+      <div class="bgsw up" id="bgUp" title="上传背景图（任意尺寸，自动裁成 1080×1920）">＋</div>
+      <input id="bgFile" type="file" accept="image/*" hidden>
+    </div>
+    </div><!-- /inputZone -->
+
+    <div class="row">
+      <button id="prev">生成样题</button>
+      <button id="aiBtn" class="ghost" disabled>AI 检查</button>
+      <button id="go" disabled>生成视频</button>
+      <button id="open" class="ghost" disabled>打开视频文件</button>
+      <button id="openDir" class="ghost" disabled>打开视频文件夹</button>
+      <button id="capBtn" class="ghost">生成文案</button>
+      <button id="histBtn" class="ghost">历史记录</button>
+    </div>
+    <div class="statusline" id="state"></div>
+  </div><!-- /baseCard -->
+
+  <div id="shotLb" class="lbx"><img alt=""></div>
+
+  <div id="paneCaption" hidden><div class="card">
+    <div class="paneTip">文案会一直留在这里，可以直接改字、复制。</div>
+    <div id="cap" class="cap">
+      <div class="caphead">
+        <b>发布文案</b><span class="n" id="capMeta"></span><span class="sp"></span>
+        <button id="capAgain" class="ghost small">换一版</button>
+        <button id="capCopy" class="ghost small">复制全部</button>
+        <button id="capClose" class="ghost small">收起</button>
+      </div>
+      <label class="caprow"><span>正文</span><textarea id="capTitle" rows="2" placeholder="主题知识点快问快答N题&#10;随机开头语"></textarea></label>
+      <label class="caprow"><span>标签</span><textarea id="capTags" rows="2"></textarea></label>
+    </div>
+
+  </div></div><!-- /paneCaption -->
+
+  <button id="toTop" title="回到顶部">↑</button>
+
+  <div id="paneSettings" hidden><div class="card">
+    <div class="paneTip">模型接口、API Key 和视频输出文件夹都在这里。</div>
+    <div id="cfg" class="cfg">
+      <div class="mblock">
+        <div class="mhead">普通模型<span>造干扰项、打标签、补解析、写文案</span></div>
+        <div class="mrow">
+          <label class="m1">接口<select id="cfgProvider"></select></label>
+          <label class="m2">接口地址<input id="cfgBase" placeholder="https://api.deepseek.com/v1"></label>
+        </div>
+        <div class="mrow">
+          <label class="m1">模型<select id="cfgModelSel"></select></label>
+          <label class="m2">API Key<input id="cfgKey" type="password" placeholder="sk-..."></label>
+        </div>
+        <div class="mrow custom-row"><label class="m2">自定义模型名<input id="cfgModelInp" placeholder="不在列表里的名字填这里"></label></div>
+      </div>
+
+      <div class="mblock">
+        <div class="mhead">强模型<span>只给「AI 检查（审题）」用；不选就共用普通模型</span></div>
+        <div class="mrow">
+          <label class="m1">接口<select id="cfgHardProvider"></select></label>
+          <label class="m2">接口地址<input id="cfgHardBase" placeholder="留空 = 复用普通模型的地址"></label>
+        </div>
+        <div class="mrow">
+          <label class="m1">模型<select id="cfgHardModelSel"></select></label>
+          <label class="m2">API Key<input id="cfgHardKey" type="password" placeholder="留空 = 复用普通模型的 Key"></label>
+        </div>
+        <div class="mrow custom-row"><label class="m2">自定义模型名<input id="cfgHardModelInp" placeholder="不在列表里的名字填这里"></label></div>
+      </div>
+
+      <div class="mblock">
+        <div class="mhead">配音模型<span>不填就用 edge-tts（免费，但音色是播音腔）</span></div>
+        <div class="mrow">
+          <label class="m1" style="flex:0 0 auto">引擎</label>
+          <div class="engpick" id="cfgTtsEngine">
+            <button type="button" data-eng="edge">edge-tts<span>免费 · 播音腔</span></button>
+            <button type="button" data-eng="qwen">千问 TTS<span>拟人 · 一期约一毛</span></button>
+          </div>
+          <!-- 接口地址不用展示：一直是同一个默认地址。input 留着给 JS 读写 -->
+          <input id="cfgTtsBase" type="hidden">
+        </div>
+        <div class="mrow">
+          <label class="m1">模型<select id="cfgTtsModel">
+            <option value="qwen3-tts-flash">qwen3-tts-flash（1 元/万字符）</option>
+            <option value="qwen-audio-3.0-tts-flash">qwen-audio-3.0-tts-flash（1.2 元/万字符）</option>
+            <option value="qwen-audio-3.0-tts-plus">qwen-audio-3.0-tts-plus（1.68 元/万字符）</option>
+            <option value="cosyvoice-v3-flash">cosyvoice-v3-flash</option>
+          </select></label>
+          <label class="m2">API Key<input id="cfgTtsKey" type="password" placeholder="sk-...（百炼控制台获取）"></label>
+        </div>
+        <div class="mrow" id="edgeVoiceRow" hidden>
+          <label class="m1">edge 音色<select id="cfgEdgeVoice">
+            <option value="zh-CN-XiaoxiaoNeural">晓晓 · 女·标准播音</option>
+            <option value="zh-CN-XiaoyiNeural">晓伊 · 女·活泼</option>
+            <option value="zh-CN-YunyangNeural">云扬 · 男·播报</option>
+            <option value="zh-CN-YunxiNeural">云希 · 男·年轻</option>
+            <option value="zh-CN-YunjianNeural">云健 · 男·浑厚</option>
+          </select></label>
+        </div>
+        <div class="mrow" id="qwenVoiceRow">
+          <label class="m1">音色<select id="cfgTtsVoice">
+              <option value="Cherry">芊悦 · 女·阳光亲切</option>
+              <option value="Serena">苏瑶 · 女·温柔</option>
+              <option value="Ethan">晨煦 · 男·阳光</option>
+              <option value="Chelsie">千雪 · 女·二次元</option>
+              <option value="Momo">茉兔 · 女·撒娇</option>
+              <option value="Vivian">十三 · 女·拽</option>
+              <option value="Moon">月白 · 男·帅气</option>
+              <option value="Maia">四月 · 女·知性</option>
+              <option value="Kai">凯 · 男·沉稳</option>
+              <option value="Bella">萌宝 · 女·萝莉</option>
+              <option value="Ryan">甜茶 · 男·戏感</option>
+              <option value="Katerina">卡捷琳娜 · 女·御姐</option>
+              <option value="Eldric Sage">沧明子 · 男·老者</option>
+              <option value="Mia">乖小妹 · 女·温顺</option>
+              <option value="Bellona">燕铮莺 · 女·洪亮</option>
+              <option value="Vincent">田叔 · 男·烟嗓</option>
+              <option value="Neil">阿闻 · 男·新闻主持</option>
+              <option value="Elias">墨讲师 · 女·讲知识</option>
+              <option value="Stella">少女阿月 · 女·甜美</option>
+              <option value="Andre">安德雷 · 男·磁性</option>
+            </select></label>
+          <div class="m2">试听
+            <div class="ttsrow">
+              <button id="ttsTest" class="ghost">试听</button>
+              <audio id="ttsAudio" controls></audio>
+            </div>
+          </div>
+        </div>
+        <div class="mrow" style="margin-top:4px">
+          <span id="ttsMsg" style="font-size:13px;color:var(--ink3)">
+            一期约 1100 字，flash 档一毛钱出头。留空则一直用 edge-tts。
+          </span>
+        </div>
+      </div>
+
+      <div class="cfgrow">
+        <button id="cfgSave" class="ghost">保存并测试</button>
+        <button id="fillBtn" class="ghost">补全题库解析</button>
+        <span id="cfgMsg" style="font-size:13px;color:var(--ink3)">Key 只存在本机 data/ai-config.json</span>
+      </div>
+      <div class="cfgrow" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line)">
+        <label>视频输出文件夹
+          <input id="cfgOut" placeholder="留空则输出到项目根目录" style="min-width:360px">
+        </label>
+        <button id="pickDir" class="ghost">浏览…</button>
+        <button id="saveOut" class="ghost">保存</button>
+        <span id="outMsg" style="font-size:13px;color:var(--ink3)"></span>
+      </div>
+    </div>
+
+  </div></div><!-- /paneSettings -->
+
+  <div id="paneSamples" hidden><div class="card">
+    <div class="paneTip" id="sampleTip">样题在这里勾选、增删；改完点上面的「生成视频」。</div>
+    <div id="review" class="review"></div>
+  </div></div>
+
+  <div id="paneAI" hidden><div class="card">
+    <div class="paneTip" id="aiTip">检查结果标在题卡上；采纳会写回题库。</div>
+  </div></div>
+
+  <div id="paneVideo" hidden><div class="card">
+    <div class="paneTip" id="videoTip">生成完成后点上方「打开视频文件」，用系统播放器观看。</div>
+    <!-- 预览框已下线（2026-12-13）：生成完点「打开视频文件」用系统播放器看 -->
+    <video id="player" hidden></video>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="steps" id="steps"></div>
+    <pre id="log"></pre>
+
+  </div></div><!-- /paneVideo -->
+
+  <div id="paneVersion" hidden><div class="card">
+    <div class="paneTip">每次改动都记在这里，版本号由程序维护。</div>
+    <div class="ver" id="verBox">
+      <b>版本与更新记录 <span class="verNo" id="verNo"></span></b>
+      <div class="verList" id="verList"></div>
+    </div>
+  </div></div>
+
+  <div id="paneBank" hidden>
+    <div class="card">
+      <div class="bankbar">
+        <input id="bankQ" placeholder="搜题干或选项，比如：李白、明朝、西游记" autocomplete="off">
+        <button id="bankGo">搜索</button>
+      </div>
+      <div id="bankStats"><span class="tiphint">正在读题库…</span></div>
+      <div id="bankList"></div>
+    </div>
+  </div>
+
+  <div id="paneHistory" hidden>
+    <div class="card">
+      <div class="histbar"><span class="n">只留最近 30 期：超出就删最早一期，最新一期排在最上面。日期和主题由系统记录，不能改。</span></div>
+      <div id="histList"><span class="tiphint">正在读历史记录…</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const STEPS = ['选题', '排版', '截图', '合成'];
+const go = document.getElementById('go');
+const prog = document.getElementById('prog');
+// 出题主题：一个输入框定全部，不再选分类和专题
+const themeVal = () => ((document.getElementById('themeInput') || {}).value || '').trim();
+const tagVal = () => ((document.getElementById('tagInput') || {}).value || '').trim();
+const logEl = document.getElementById('log');
+const stateEl = document.getElementById('state');
+const stepsEl = document.getElementById('steps');
+const player = document.getElementById('player');
+const openBtn = document.getElementById('open');
+const openDirBtn = document.getElementById('openDir');
+let timer = null;
+// 只有本次点过「生成视频」才允许出现预览窗口；
+// 刷新页面时 status.json 里还是上次的 done，不能因此又弹一个旧片子出来
+let liveGen = false;
+let lastStatus = 'idle';
+function loadPlayer(auto) {
+  // 预览框已下线（2026-12-13 用户要求）：页面里不再挂片源，
+  // 生成完点「打开视频文件」交给系统播放器。
+  // 保留空函数是因为切标签页/重置时还有几处调用，删掉会连锁报错。
+  return;
+}
+
+// ── 背景 ──
+const bgListEl = document.getElementById('bgList');
+const bgFileEl = document.getElementById('bgFile');
+const bgUpEl = document.getElementById('bgUp');
+const shotLb = document.getElementById('shotLb');
+const shotImg = shotLb.querySelector('img');
+let bgState = { style: 'ink', file: '', scrim: 0.7 };
+let bgPresets = [], bgFiles = [];
+
+function paintBg() {
+  const cur = bgPresets.find(p => p.id === bgState.style);
+  bgListEl.innerHTML =
+    bgPresets.map(p => `<div class="bgsw${bgState.style === p.id ? ' on' : ''}"
+        data-style="${p.id}" style="background-image:url('${p.thumb}')" title="${p.name}"><b class="pv" data-pv="${p.id}" title="放大看">⤢</b><i>${p.name.split(' ')[0]}</i></div>`).join('') +
+    bgFiles.map(f => `<div class="bgsw${bgState.style === 'custom' && bgState.file === f.name ? ' on' : ''}"
+        data-file="${f.name}" style="background-image:url('${f.url}')" title="自定义背景">
+        <b class="x" data-del="${f.name}" title="删掉这张">×</b><i>自定义</i></div>`).join('');
+}
+
+async function loadBg() {
+  try {
+    const d = await (await fetch('/bg')).json();
+    bgPresets = d.presets || [];
+    bgFiles = d.files || [];
+    bgState = { style: d.style, file: d.file, scrim: d.scrim };
+    paintBg();
+  } catch (e) {}
+}
+
+async function setBg(patch) {
+  bgState = Object.assign({}, bgState, patch);
+  paintBg();
+  try {
+    await fetch('/bg', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ style: bgState.style, file: bgState.file, scrim: bgState.scrim })
+    });
+  } catch (e) {}
+}
+
+bgListEl.onclick = async (e) => {
+  // 放大镜：看大图，不切换风格
+  const pv = e.target.closest('[data-pv]');
+  if (pv) {
+    e.stopPropagation();
+    shotImg.src = '/theme-shot/' + pv.dataset.pv + '.png';
+    shotLb.classList.add('on');
+    return;
+  }
+  const del = e.target.closest('[data-del]');
+  if (del) {
+    e.stopPropagation();
+    await fetch('/bg-del', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ file: del.dataset.del })
+    });
+    await loadBg();
+    return;
+  }
+  const p = e.target.closest('[data-style]');
+  if (p) { setBg({ style: p.dataset.style }); return; }
+  const c = e.target.closest('[data-file]');
+  if (c) { setBg({ style: 'custom', file: c.dataset.file }); }
+};
+
+bgUpEl.onclick = () => bgFileEl.click();
+bgFileEl.onchange = async () => {
+  const f = bgFileEl.files[0];
+  if (!f) return;
+  if (f.size > 20 * 1024 * 1024) { stateEl.textContent = '图太大，控制在 20MB 以内'; return; }
+  bgUpEl.textContent = '…';
+  stateEl.textContent = '正在裁剪成 1080×1920…';
+  try {
+    const d = await (await fetch('/bg-upload', {
+      method: 'POST', headers: { 'Content-Type': 'application/octet-stream' },
+      body: await f.arrayBuffer()
+    })).json();
+    if (!d.ok) { stateEl.textContent = d.msg || '上传失败'; return; }
+    await loadBg();
+    stateEl.textContent = '背景已换上';
+  } catch (e) {
+    stateEl.textContent = '上传出错：' + e.message;
+  } finally {
+    bgUpEl.textContent = '＋';
+    bgFileEl.value = '';
+  }
+};
+
+shotLb.onclick = () => { shotLb.classList.remove('on'); shotImg.src = ''; };
+document.onkeydown = (e) => {
+  if (e.key === 'Escape') { shotLb.classList.remove('on'); shotImg.src = ''; }
+};
+
+function renderSteps(step, status) {
+  stepsEl.innerHTML = STEPS.map((s, i) => {
+    const n = i + 1;
+    let cls = '';
+    if (status === 'done' || n < step) cls = 'done';
+    else if (n === step && status === 'running') cls = 'on';
+    return `<span class="${cls}">${n}. ${s}</span>`;
+  }).join('');
+}
+
+async function tick() {
+  const r = await fetch('/status');
+  const s = await r.json();
+  lastStatus = s.status;
+  logEl.textContent = s.log.join('\n');
+  logEl.scrollTop = logEl.scrollHeight;
+  prog.style.width = (s.step / s.total * 100).toFixed(0) + '%';
+  renderSteps(s.step, s.status);
+
+  if (s.status === 'running') {
+    stateEl.textContent = `进行中 · 第 ${s.step}/${s.total} 步${s.category ? ' · ' + s.category : ''}`;
+  } else if (s.status === 'done') {
+    clearInterval(timer); timer = null;
+    go.disabled = false;
+    stateEl.textContent = `完成 · ${s.elapsed}s`;
+    openBtn.disabled = false;
+    openDirBtn.disabled = false;
+    if (liveGen) {
+      // 预览框已下线：只更新提示，片源不进页面
+      const vt = document.getElementById('videoTip');
+      if (vt) vt.textContent = '视频已生成，点上方「打开视频文件」观看';
+    }
+  } else if (s.status === 'error') {
+    clearInterval(timer); timer = null;
+    go.disabled = false;
+    stateEl.textContent = '出错，看下面的日志';
+  }
+}
+
+const prevBtn = document.getElementById('prev');
+const review = document.getElementById('review');
+let previewIds = [];
+
+let currentItems = [];
+// 从历史记录里打开样题后，生成视频/写文案都落回这一期，不新建记录
+let historyContext = null;
+
+const esc = (s) => String(s == null ? '' : s)
+  .replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function aiBlock(it) {
+  if (it.edit_log && it.edit_log.length) {
+    const last = it.edit_log[it.edit_log.length - 1];
+    return `<div class="ai keep">改过 ${it.edit_log.length} 次 · ${
+      last.kind === 'edit' ? '手动编辑' : '采纳 AI 建议'}${
+      last.backfilled ? ' · 旧记录补录' : ''}
+      <div class="new">AI 建议：${esc(last.suggestion || '当时未记录')}</div>
+      <div class="new">原来：${esc(last.before || '')}</div>
+      <div class="new">改后：${esc(last.after || '')}</div></div>`;
+  }
+  const a = it.ai;
+  if (!a) return '';
+  if (a.error) return `<div class="ai fix">AI 检查失败：${a.error}</div>`;
+  const v = a.verdict || 'keep';
+  const cls = v === 'fix' ? 'fix' : (v === 'drop' ? 'drop' : 'keep');
+  const fixAns = v !== 'keep' && a.ans_new && it.opts && it.opts['ABCD'.indexOf(a.ans_new)];
+  const label = v === 'fix' ? (fixAns ? '建议改答案' : '建议改解析')
+                            : (v === 'drop' ? '建议剔除' : '通过');
+  const why = a.reason ? ` · ${a.reason}` : '';
+  const ansLine = fixAns
+    ? `<span class="new">建议答案：${a.ans_new}. ${esc(it.opts['ABCD'.indexOf(a.ans_new)])}`
+      + `（现在是 ${it.ans}. ${esc(it.opts['ABCD'.indexOf(it.ans)] || '')}）</span>`
+    : '';
+  const hasNew = (a.expl_new || fixAns) && v !== 'keep';
+  if (!hasNew) return `<div class="ai ${cls}">${label}${why}</div>`;
+
+  // 编辑态：把建议解析变成可改的文本框，改完点保存写回题库
+  if (it._editing) {
+    const txt = it._editText !== undefined ? it._editText : a.expl_new;
+    return `<div class="ai ${cls}">${label}${why}${ansLine}
+      <div class="editbox">
+        <textarea data-edit="${it.id}" rows="2">${esc(txt)}</textarea>
+        <button data-act="save" data-id="${it.id}">保存</button>
+        <button data-act="cancel" data-id="${it.id}" class="ghost">取消</button>
+      </div></div>`;
+  }
+  return `<div class="ai ${cls}">${label}${why}${ansLine}
+    <span class="new">建议解析：${a.expl_new}</span>
+    <button data-act="use" data-id="${it.id}">采纳</button>
+    <button data-act="edit" data-id="${it.id}" class="ghost">改解析</button></div>`;
+}
+
+const FACETS = ['朝代', '国家', '人体', '天文', '生物', '文物', '人物', '战争',
+                '文学', '艺术', '科技', '地理', '民俗', '其他'];
+let currentTopic = '';
+
+function tagRow(it) {
+  const tags = it.tags || {};
+  const chips = Object.keys(tags).map((k) =>
+    `<span class="tchip" title="${tags[k]}">${k}` +
+    `<button data-act="untag" data-id="${it.id}" data-ent="${k}">×</button></span>`).join('');
+  const bad = currentTopic && !(currentTopic in tags)
+    ? `<span class="tbad">不属于「${currentTopic}」</span>` : '';
+  return `<div class="tagline"><span class="tglabel">标签</span>` +
+    (chips || '<span class="tnone">无</span>') + bad +
+    `<input class="tinp" data-id="${it.id}" maxlength="12" placeholder="加标签">` +
+    `<select class="tfac" data-id="${it.id}">` +
+    FACETS.map((f) => `<option value="${f}">${f}</option>`).join('') +
+    `</select></div>`;
+}
+
+async function saveTags(id, tags) {
+  try {
+    const r = await (await fetch('/tag-set', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, tags })
+    })).json();
+    stateEl.textContent = r.ok ? '标签已写回题库' : ('写回失败：' + (r.msg || ''));
+  } catch (e) {
+    stateEl.textContent = '写回失败：' + e.message;
+  }
+}
+
+// 题不够时再捞几道：把已经出了的 id 传过去，让后端排除掉
+async function addMore(kw) {
+  // 直接绑成 onclick 时传进来的是事件对象，别当成关键词
+  if (typeof kw !== 'string') kw = '';
+  kw = kw.trim().replace(/[，、；;/]+/g, ',');
+  const isKw = !!kw;
+  const btn = document.getElementById(isKw ? 'kwBtn' : 'addMore');
+  if (!btn) return;
+  const targetN = parseInt(document.getElementById('count').value, 10) || 20;
+  // 只数没被删掉的题。删掉的题还留在列表里（灰显、可恢复），
+  // 用 currentItems.length 会把它算进去，short 恒为 0，点了没反应。
+  // 从数据算，不从 DOM 算：正在编辑的那张卡没有复选框，用 DOM 数会少一道
+  const picked = currentItems.filter(x => !x._dropped && !x._off).length;
+  const short = targetN - picked;
+  // 关键词是「另外加几道」，不受本期目标题数限制，一个词加一道
+  const want = isKw
+    ? Math.max(1, Math.min(6, kw.split(',').filter(Boolean).length))
+    : short;
+  const reset = () => {
+    btn.disabled = false;
+    btn.textContent = isKw ? '按关键词出题' : `再补 ${short} 道`;
+  };
+  if (want <= 0) return;
+  btn.disabled = true;
+  btn.textContent = isKw ? '正在出…' : '正在补…';
+  try {
+    // 缺口是哪几档就补哪几档：删掉一道简单题，就只要简单题，
+    // 不用管它原来是第几题、考什么题材。关键词模式不限档。
+    const bands = isKw ? [] : currentItems
+      .filter(x => x._dropped || x._off)
+      .map(x => ['easy', 'mid', 'hard'][x.diff] || '')
+      .filter(Boolean);
+    const r = await (await fetch('/preview', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        category: document.getElementById('category').value,
+        count: want,
+        topic: themeVal(),
+        // 关键词模式是「另外加几道」，不受限定标签约束；正常补题跟着主题的限定标签走
+        tag: isKw ? '' : tagVal(),
+        mode: 'pure',
+        exclude: currentItems.map(x => x.id),
+        bands: bands,
+        keywords: kw,
+        // 只有第一次轮询带 force：它会把服务端的补题轮次清零。每轮都带的话，
+        // 补不出来时会一直重新生成，永远停不到「这一档已经出完了」。
+        force: !addMore._retry
+      })
+    })).json();
+    // 后端在按资料补题时会返回 making，这一轮拿不到题。跟主流程一样等一会儿再问，
+    // 不然用户点了只看到一句「正在补」，两分钟后还得自己再点一次。
+    if (r.making) {
+      addMore._retry = (addMore._retry || 0) + 1;
+      if (addMore._retry > 25) {
+        addMore._retry = 0;
+        reset();
+        stateEl.textContent = isKw ? '出题超时了，过一会儿再点一次'
+                                   : '补题超时了，过一会儿再点一次';
+        return;
+      }
+      btn.textContent = (isKw ? '正在出…（' : '正在补…（') + addMore._retry + '）';
+      stateEl.textContent = isKw
+        ? '正在围绕这些关键词出题，一两分钟，不用管它'
+        : (r.msg || '正在按资料补题，约两三分钟，不用管它');
+      setTimeout(() => { addMore(kw); }, 12000);
+      return;
+    }
+    if (!r.ok) {
+      reset();
+      stateEl.textContent = (isKw ? '出题失败：' : '补题失败：') + (r.msg || '');
+      return;
+    }
+    addMore._retry = 0;
+    const got = r.items || [];
+    const merged = currentItems.concat(got);
+    merged.forEach((x, i) => { x.no = String(i + 1).padStart(2, '0'); });
+    renderReview(merged);
+    // 文案放在重绘之后：renderReview 里的 syncState 会把状态栏冲掉
+    stateEl.textContent = got.length
+      ? (isKw ? `按关键词加了 ${got.length} 道` : `补了 ${got.length} 道`)
+      : (isKw ? '这几个词没有出成新题，换几个说法试试' : '题库里这个主题的题用完了');
+    if (isKw) {
+      const box = document.getElementById('kwInput');
+      if (box) box.value = '';
+    }
+  } catch (e) {
+    reset();
+    stateEl.textContent = '补题失败：' + e.message;
+  }
+}
+
+function updateAddMore() {
+  // 缺口 = 目标题数 − 勾选中的题数。删掉的和没勾的都算缺，这两个是同一件事：
+  // 这期就少一道题，得能补。
+  const targetN = parseInt(document.getElementById('count').value, 10) || 20;
+  const box = document.getElementById('addMoreBox');
+  const tip = document.getElementById('addMoreTip');
+  const btn = document.getElementById('addMore');
+  if (!box || !tip || !btn) return;
+  const picked = currentItems.filter(x => !x._dropped && !x._off).length;
+  const short = targetN - picked;
+  if (short <= 0 || picked === 0) {
+    box.hidden = true;
+    return;
+  }
+  box.hidden = false;
+  tip.textContent = `还差 ${short} 道（这个主题的题不够，或者有几道没勾）`;
+  btn.textContent = `再补 ${short} 道`;
+  btn.disabled = false;
+  btn.onclick = () => addMore('');
+}
+
+// 整题编辑：题目、选项、正确答案、解析都能改。
+// 用 div 不用 label：label 里面点输入框会把整张卡当成「勾选」触发。
+function fullEditor(it) {
+  const opts = (it.opts || []).map((v, j) => {
+    const k = 'ABCD'[j];
+    return `<label class="fopt${it.ans === k ? ' on' : ''}">
+        <input type="radio" name="ans-${it.id}" data-f="ans" value="${k}"${it.ans === k ? ' checked' : ''}>
+        <span class="k">${k}</span>
+        <input class="fv" data-f="opt${j}" value="${esc(v)}" maxlength="24">
+      </label>`;
+  }).join('');
+  return `<div class="qitem editing" data-id="${it.id}">
+    <div class="fedit">
+      <div class="frow"><span class="fl">题目</span>
+        <textarea data-f="stem" rows="2" maxlength="60">${esc(it.stem)}</textarea></div>
+      <div class="frow"><span class="fl">选项</span><div class="fopts">${opts}</div></div>
+      <div class="frow"><span class="fl">解析</span>
+        <textarea data-f="expl" rows="2" maxlength="80">${esc(it.expl || '')}</textarea></div>
+      <div class="fbtns">
+        <span class="fmsg"></span>
+        <button data-act="fcancel" class="ghost">取消</button>
+        <button data-act="fsave">保存到题库</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderReview(items) {
+  currentItems = items;
+  const diffName = ['简单', '中等', '困难'];
+  review.innerHTML = items.map((it) => {
+    if (it._fullEdit) return fullEditor(it);
+    const opts = it.opts.map((v, j) =>
+      `<div class="opt">${'ABCD'[j]}. ${j === 'ABCD'.indexOf(it.ans) ? '<b>' + v + '</b>' : v}</div>`
+    ).join('');
+    return `<label class="qitem${it._dropped ? ' gone off' : ''}" data-id="${it.id}">
+      <input type="checkbox" class="pick"${it._dropped ? ' disabled' : (it._off ? '' : ' checked')}>
+      <div class="body">
+        <div class="stem"><span class="no">${it.no}</span>${it.stem}
+          <span class="mv"><button data-move="-1" data-id="${it.id}" title="上移">↑</button><button data-move="1" data-id="${it.id}" title="下移">↓</button><button data-jump="1" data-id="${it.id}" title="输入序号直接跳过去">#</button></span>
+        </div>
+        <div class="ai-slot">${aiBlock(it)}</div>
+        ${opts}
+        <div class="expl">解析：${it.expl || '（没有解析，建议让 AI 补或剔除这题）'}</div>
+        ${tagRow(it)}
+        <div class="tags">
+          <span>${it.topic}</span>
+          <span class="diff${it.diff}">${diffName[it.diff] || ''}</span>
+          <span>答案 ${it.ans}</span>
+          <button class="edit" data-act="fedit" data-id="${it.id}">编辑</button>
+          <button class="kill${it._dropped ? ' undo' : ''}" data-act="${it._dropped ? 'undo' : 'kill'}"
+            data-id="${it.id}">${it._dropped ? '恢复' : '从题库删除'}</button>
+        </div>
+      </div>
+    </label>`;
+  }).join('');
+  // 题数不够时给个补题入口：题库里这个主题的题抽完了，能单独再捞几道
+  const targetN = parseInt(document.getElementById('count').value, 10) || 20;
+  // 补题入口先摆着，够不够由 updateAddMore() 现算——
+  // 「没勾选」和「没出够」都算缺口，而且勾选一变就得跟着变
+  review.innerHTML += `<div class="addmore" id="addMoreBox" hidden>
+    <span id="addMoreTip"></span><button id="addMore"></button></div>
+  <div class="kwrow">
+    <input id="kwInput" placeholder="按关键词加题：天可汗、玄武门之变（逗号分隔）">
+    <button id="kwBtn">按关键词出题</button>
+  </div>`;
+  review.classList.add('show');
+
+  review.querySelectorAll('.pick').forEach(cb => {
+    cb.onchange = () => {
+      cb.closest('.qitem').classList.toggle('off', !cb.checked);
+      // 记进题里：删一道、补一道都会重绘整页，不存的话用户的取消勾选全丢
+      const it = currentItems.find(x => x.id === cb.closest('.qitem').dataset.id);
+      if (it) it._off = !cb.checked;
+      syncState();
+      updateAddMore();
+    };
+  });
+  review.querySelectorAll('[data-act="fedit"]').forEach(b => {
+    b.onclick = (e) => {
+      e.preventDefault(); e.stopPropagation();
+      const it = currentItems.find(x => x.id === b.dataset.id);
+      if (!it) return;
+      it._fullEdit = true;
+      renderReview(currentItems);
+      const box = review.querySelector('.qitem.editing textarea[data-f="stem"]');
+      if (box) box.focus();
+    };
+  });
+
+  review.querySelectorAll('[data-act="fcancel"]').forEach(b => {
+    b.onclick = (e) => {
+      e.preventDefault(); e.stopPropagation();
+      const card = b.closest('.qitem');
+      const it = currentItems.find(x => x.id === card.dataset.id);
+      if (it) { it._fullEdit = false; renderReview(currentItems); }
+    };
+  });
+
+  review.querySelectorAll('[data-act="fsave"]').forEach(b => {
+    b.onclick = async (e) => {
+      e.preventDefault(); e.stopPropagation();
+      const card = b.closest('.qitem');
+      const id = card.dataset.id;
+      const it = currentItems.find(x => x.id === id);
+      if (!it) return;
+      const stem = card.querySelector('[data-f="stem"]').value.trim();
+      const expl = card.querySelector('[data-f="expl"]').value.trim();
+      const opts = [...card.querySelectorAll('.fv')].map(el => el.value.trim());
+      const ansEl = card.querySelector('[data-f="ans"]:checked');
+      const ans = ansEl ? ansEl.value : it.ans;
+      const fmsg = card.querySelector('.fmsg');
+      const bad = (t) => { fmsg.textContent = t; };
+      if (!stem) return bad('题目不能为空');
+      if (opts.some(o => !o)) return bad('选项不能有空');
+      if (new Set(opts).size !== opts.length) return bad('有两个选项内容一样');
+      const before = `题目：${it.stem}｜选项：${(it.opts || []).join(' / ')}`
+                   + `｜答案 ${it.ans}｜解析：${it.expl || ''}`;
+      fmsg.textContent = '保存中…';
+      b.disabled = true;
+      // 先改本地，界面立刻反映；写回失败再提示
+      it.stem = stem; it.opts = opts; it.ans = ans; it.expl = expl;
+      it._fullEdit = false;
+      it.ai = { verdict: 'keep', reason: '已手动编辑', expl_new: '' };
+      it.edit_log = (it.edit_log || []).concat([{
+        kind: 'edit', suggestion: '', before: before,
+        after: `题目：${stem}｜选项：${opts.join(' / ')}｜答案 ${ans}｜解析：${expl}`,
+        backfilled: false }]);
+      renderReview(currentItems);
+      try {
+        const r = await (await fetch('/bank-fix', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: id, fields: { stem: stem, opts: opts, ans: ans, expl: expl },
+                                 origin: stem, before: before, kind: 'edit',
+                                 note: '网页整题编辑', topic: currentTopic,
+                                 history_key: (historyContext && historyContext.key) || '' })
+        })).json();
+        stateEl.textContent = r.ok
+          ? `已保存到题库（累计 ${r.patched} 条改动）`
+          : ('保存失败：' + (r.msg || ''));
+      } catch (err) {
+        stateEl.textContent = '保存失败：' + err.message;
+      }
+    };
+  });
+
+  review.querySelectorAll('[data-act="use"]').forEach(b => {
+    b.onclick = async (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const id = b.dataset.id;
+      const it = currentItems.find(x => x.id === id);
+      if (!it || !it.ai || (!it.ai.expl_new && !it.ai.ans_new)) return;
+      const txt = it.ai.expl_new || '';
+      // AI 判答案错时会给一个正确选项字母，这个必须一起写回去，
+      // 只改解析的话页面上答案还是错的（用户就是这么踩到的）
+      const newAns = it.ai.ans_new || '';
+      // 先把 AI 原建议和改前内容留一份，否则写回后就没了，历史里查不到改了什么
+      const aiSnapshot = JSON.parse(JSON.stringify(it.ai || {}));
+      const beforeText = (newAns
+        ? `答案 ${it.ans}. ${(it.opts || [])['ABCD'.indexOf(it.ans)] || ''}｜${it.expl || ''}`
+        : (it.expl || ''));
+      const fields = {};
+      if (txt) fields.expl = txt;
+      if (newAns) fields.ans = newAns;
+      if (txt) it.expl = txt;
+      if (newAns) it.ans = newAns;
+      renderReview(currentItems);
+      // 采纳 = 这题确实有问题，改动写回题库，以后抽到就是新的
+      try {
+        const r = await fetch('/bank-fix', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: id, fields: fields, origin: (it && it.stem) || '',
+                                 before: beforeText, ai: aiSnapshot, kind: 'adopt',
+                                 history_key: (historyContext && historyContext.key) || '',
+                                 topic: currentTopic })
+        });
+        const d = await r.json();
+        const it2 = currentItems.find(x => x.id === id);
+        // 先把文案定下来，重绘和 syncState 都会覆盖状态栏
+        const msg = d.ok
+          ? (newAns ? `已写回题库：答案改成 ${newAns}、解析也换了（累计 ${d.patched} 条）`
+                    : `已写回题库：这道题以后都用新解析（累计 ${d.patched} 条）`)
+          : ('写回题库失败：' + (d.msg || ''));
+        if (d.ok) {
+          if (it2) it2.ai = { verdict: 'keep', reason: '已写回题库', expl_new: '' };
+        } else {
+          if (it2) it2.ai = { verdict: 'fix', reason: '写回失败，仅本期生效', expl_new: txt };
+        }
+        renderReview(currentItems);
+        syncState();
+        stateEl.textContent = msg;
+      } catch (err) {
+        stateEl.textContent = '写回题库失败：' + err.message;
+      }
+    };
+  });
+
+  // 编辑 → 保存 / 取消
+  review.querySelectorAll('[data-act="edit"]').forEach(b => {
+    b.onclick = (e) => {
+      e.preventDefault(); e.stopPropagation();
+      const it = currentItems.find(x => x.id === b.dataset.id);
+      if (!it || !it.ai) return;
+      it._editing = true;
+      it._editText = it.ai.expl_new || '';
+      renderReview(currentItems);
+    };
+  });
+  review.querySelectorAll('[data-act="cancel"]').forEach(b => {
+    b.onclick = (e) => {
+      e.preventDefault(); e.stopPropagation();
+      const it = currentItems.find(x => x.id === b.dataset.id);
+      if (it) { it._editing = false; renderReview(currentItems); }
+    };
+  });
+  review.querySelectorAll('[data-act="save"]').forEach(b => {
+    b.onclick = async (e) => {
+      e.preventDefault(); e.stopPropagation();
+      const id = b.dataset.id;
+      const it = currentItems.find(x => x.id === id);
+      const ta = review.querySelector(`textarea[data-edit="${id}"]`);
+      const txt = (ta && ta.value ? ta.value : '').trim();
+      if (!txt) { stateEl.textContent = '解析不能为空'; return; }
+      b.disabled = true;
+      b.textContent = '保存中…';
+      try {
+        // 编辑解析时如果 AI 也指出了正确答案，一起写回去，否则又只剩解析被改
+        const fixAns = (it && it.ai && it.ai.ans_new) || '';
+        const fields = { expl: txt };
+        if (fixAns) fields.ans = fixAns;
+        const beforeAll = fixAns
+          ? `答案 ${it.ans}. ${(it.opts || [])['ABCD'.indexOf(it.ans)] || ''}｜${it.expl || ''}`
+          : (it.expl || '');
+        const r = await (await fetch('/bank-fix', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: id, fields: fields,
+                                 origin: (it && it.stem) || '', note: '编辑后保存',
+                                 before: beforeAll,
+                                 ai: JSON.parse(JSON.stringify(it.ai || {})), kind: 'edit',
+                                 history_key: (historyContext && historyContext.key) || '',
+                                 topic: currentTopic })
+        })).json();
+        if (r.ok) {
+          if (it) {
+            it.expl = txt;
+            if (fixAns) it.ans = fixAns;
+            it.ai = { verdict: 'keep', reason: '已编辑并写回题库', expl_new: '' };
+            it._editing = false;
+          }
+          stateEl.textContent = '已保存：这道题以后都用新解析';
+          renderReview(currentItems);
+        } else {
+          stateEl.textContent = '保存失败：' + (r.msg || '');
+          b.disabled = false;
+          b.textContent = '保存';
+        }
+      } catch (err) {
+        stateEl.textContent = '保存失败：' + err.message;
+        b.disabled = false;
+        b.textContent = '保存';
+      }
+    };
+  });
+  // 点文本框别被整行 label 当成勾选
+  review.querySelectorAll('textarea[data-edit]').forEach(t => {
+    t.onclick = (e) => e.stopPropagation();
+    t.oninput = () => {
+      const it = currentItems.find(x => x.id === t.dataset.edit);
+      if (it) it._editText = t.value;
+    };
+  });
+  updateAddMore();
+
+  const kwBtn = document.getElementById('kwBtn');
+  if (kwBtn) {
+    kwBtn.onclick = () => addMore((document.getElementById('kwInput') || {}).value || '');
+    const kwInput = document.getElementById('kwInput');
+    if (kwInput) {
+      // 回车就提交，省得再点一次
+      kwInput.onkeydown = (ev) => {
+        if (ev.key === 'Enter') { ev.preventDefault(); kwBtn.click(); }
+      };
+    }
+  }
+
+  review.querySelectorAll('[data-act="untag"]').forEach(b => {
+    b.onclick = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const id = b.dataset.id, ent = b.dataset.ent;
+      const it = currentItems.find((x) => x.id === id);
+      if (!it) return;
+      delete (it.tags || {})[ent];
+      saveTags(id, it.tags || {});
+      // 去掉的正好是本专题的标签 → 这题不该留在本期
+      if (ent === currentTopic) {
+        const el = review.querySelector(`.qitem[data-id="${id}"] .pick`);
+        if (el && el.checked) { el.checked = false; el.closest('.qitem').classList.add('off'); }
+      }
+      renderReview(currentItems);
+      syncState();
+    };
+  });
+
+  review.querySelectorAll('.tinp').forEach(inp => {
+    inp.onkeydown = (e) => {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      e.stopPropagation();
+      const v = inp.value.trim();
+      if (!v) return;
+      const id = inp.dataset.id;
+      const it = currentItems.find((x) => x.id === id);
+      if (!it) return;
+      const fac = review.querySelector(`.tfac[data-id="${id}"]`).value;
+      it.tags = it.tags || {};
+      it.tags[v] = fac;
+      saveTags(id, it.tags);
+      renderReview(currentItems);
+      syncState();
+    };
+  });
+
+  review.querySelectorAll('[data-act="kill"]').forEach(b => {
+    b.onclick = async (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const id = b.dataset.id;
+      const it = currentItems.find(y => y.id === id);
+      try {
+        const r = await fetch('/bank-drop', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ids: [id], items: [{ id: id, stem: (it && it.stem) || '' }] })
+        });
+        const d = await r.json();
+        if (!d.ok) { stateEl.textContent = '删除失败：' + (d.msg || ''); return; }
+        // 只打标记，不把这题从列表里抹掉——留着才能点「恢复」
+        if (it) it._dropped = true;
+        renderReview(currentItems);
+        stateEl.textContent = `已删除「${((it || {}).stem || '').slice(0, 14)}…」，`
+          + `以后不会再抽到，想撤回点旁边的「恢复」（累计 ${d.dropped} 题）`;
+      } catch (err) {
+        stateEl.textContent = '删除失败：' + err.message;
+      }
+    };
+  });
+
+  review.querySelectorAll('[data-move]').forEach(b => {
+    b.onclick = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const id = b.dataset.id;
+      const dir = parseInt(b.dataset.move, 10);
+      const i = currentItems.findIndex(x => x.id === id);
+      const j = i + dir;
+      if (i < 0 || j < 0 || j >= currentItems.length) return;
+      const tmp = currentItems[i];
+      currentItems[i] = currentItems[j];
+      currentItems[j] = tmp;
+      currentItems.forEach((x, k) => { x.no = String(k + 1).padStart(2, '0'); });
+      renderReview(currentItems);
+      stateEl.textContent = `已挪到第 ${j + 1} 题`;
+    };
+  });
+
+  review.querySelectorAll('[data-jump]').forEach(b => {
+    b.onclick = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const id = b.dataset.id;
+      const from = currentItems.findIndex(x => x.id === id);
+      if (from < 0) return;
+      const ans = prompt(`把「${(currentItems[from].stem || '').slice(0, 12)}…」移到第几题？`
+                         + `（1-${currentItems.length}）`, String(from + 1));
+      const n = parseInt(ans || '', 10);
+      if (!n || n < 1 || n > currentItems.length) return;
+      const to = n - 1;
+      if (to === from) return;
+      const item = currentItems.splice(from, 1)[0];
+      currentItems.splice(to, 0, item);
+      currentItems.forEach((x, k) => { x.no = String(k + 1).padStart(2, '0'); });
+      renderReview(currentItems);
+      stateEl.textContent = `已移到第 ${n} 题`;
+    };
+  });
+
+  review.querySelectorAll('[data-act="undo"]').forEach(b => {
+    b.onclick = async (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const id = b.dataset.id;
+      const it = currentItems.find(y => y.id === id);
+      try {
+        const r = await fetch('/bank-restore', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ids: [id] })
+        });
+        const d = await r.json();
+        if (!d.ok) { stateEl.textContent = '恢复失败：' + (d.msg || ''); return; }
+        if (it) it._dropped = false;
+        renderReview(currentItems);
+        stateEl.textContent = '已恢复，这道题以后还能抽到';
+      } catch (err) {
+        stateEl.textContent = '恢复失败：' + err.message;
+      }
+    };
+  });
+;
+  syncState();
+}
+
+function chosen() {
+  // 按数据算，不按页面上的复选框：正在编辑的卡片没有复选框，
+  // 用 DOM 数会把那道题漏掉（改完没退出编辑就点生成视频，题会少一道）
+  return currentItems.filter(x => !x._dropped && !x._off);
+}
+
+function syncState(msg) {
+  const n = chosen().length;
+  go.disabled = n < 1;
+  aiBtn.disabled = n < 1;
+  // 带 msg 时保留提示：删除、采纳这些操作刚说完的话，不能被「已选 N 题」冲掉
+  stateEl.textContent = msg || `已选 ${n} 题`;
+}
+
+const aiBtn = document.getElementById('aiBtn');
+const cfgPanel = document.getElementById('cfg');
+const cfgMsg = document.getElementById('cfgMsg');
+
+// ── 模型预设：接口决定了能用哪些型号 ──
+const PROVIDERS = [
+  { id: 'deepseek', name: 'DeepSeek 官方',
+    base: 'https://api.deepseek.com/v1',
+    models: ['deepseek-flash', 'deepseek-v4-pro'] },
+  { id: 'qwen', name: '千问网关（MaaS）',
+    base: 'https://cn-beijing.maas.qianwenaiapi.com/compatible-mode/v1',
+    models: ['qwen3.8-flash', 'qwen3.8-max', 'qwen4-max', 'qwen3.8-2.4t-a95b',
+             'deepseek-v4.1-flash-1017', 'deepseek-v4-pro', 'qwen3-coder-flash'] },
+  { id: 'custom', name: '自定义', base: '', models: [] },
+];
+
+function wireModelBlock(cfg) {
+  const pv = document.getElementById(cfg.provider);
+  const baseEl = document.getElementById(cfg.base);
+  const selEl = document.getElementById(cfg.modelSel);
+  const inpEl = document.getElementById(cfg.modelInp);
+
+  pv.innerHTML = (cfg.allowEmpty ? '<option value="">同普通模型</option>' : '') +
+    PROVIDERS.map((p) => `<option value="${p.id}">${p.name}</option>`).join('');
+
+  function curProvider() {
+    if (cfg.allowEmpty && pv.value === '') {
+      const normalId = document.getElementById('cfgProvider').value;
+      return PROVIDERS.find((x) => x.id === normalId) || PROVIDERS[0];
+    }
+    return PROVIDERS.find((x) => x.id === pv.value) || PROVIDERS[2];
+  }
+
+  function paintModels(current) {
+    const p = curProvider();
+    const opts = [];
+    if (cfg.allowEmpty && pv.value === '') opts.push('<option value="">（不启用，审题也用普通模型）</option>');
+    p.models.forEach((m) => opts.push(`<option value="${m}">${m}</option>`));
+    opts.push('<option value="__custom__">自定义…</option>');
+    selEl.innerHTML = opts.join('');
+    if (cfg.allowEmpty && pv.value === '' && !current) {
+      selEl.value = '';
+    } else if (current && p.models.includes(current)) {
+      selEl.value = current;
+    } else {
+      selEl.value = '__custom__';
+      inpEl.value = current || '';
+    }
+    toggleCustom(selEl.value === '__custom__');
+  }
+
+  function toggleCustom(on) {
+    const row = inpEl.closest('.mrow');
+    if (row) row.style.display = on ? 'flex' : 'none';
+  }
+
+  function paintProvider(curBase) {
+    if (cfg.allowEmpty && !curBase) {
+      pv.value = '';
+      baseEl.value = '';
+      baseEl.disabled = true;
+      return;
+    }
+    const hit = PROVIDERS.find((p) => p.id !== 'custom' && curBase && p.base === curBase);
+    pv.value = hit ? hit.id : 'custom';
+    baseEl.value = curBase || '';
+    baseEl.disabled = false;
+  }
+
+  pv.onchange = () => {
+    const p = curProvider();
+    if (cfg.allowEmpty && pv.value === '') {
+      baseEl.value = ''; baseEl.disabled = true;
+    } else {
+      baseEl.disabled = false;
+      if (p.id !== 'custom') baseEl.value = p.base;
+    }
+    paintModels('');
+  };
+  selEl.onchange = () => {
+    const c = selEl.value === '__custom__';
+    toggleCustom(c);
+    if (c) inpEl.focus();
+  };
+
+  return {
+    set(curBase, curModel) { paintProvider(curBase); paintModels(curModel); },
+    refresh() { if (cfg.allowEmpty && pv.value === '') paintModels(selEl.value); },
+    get() {
+      const model = selEl.value === '__custom__' ? inpEl.value.trim() : selEl.value;
+      return { base: (baseEl.value || '').trim(), model };
+    }
+  };
+}
+
+const blkNormal = wireModelBlock({ provider: 'cfgProvider', base: 'cfgBase',
+  modelSel: 'cfgModelSel', modelInp: 'cfgModelInp', allowEmpty: false });
+const blkHard = wireModelBlock({ provider: 'cfgHardProvider', base: 'cfgHardBase',
+  modelSel: 'cfgHardModelSel', modelInp: 'cfgHardModelInp', allowEmpty: true });
+// 普通模型换接口后，选「同普通模型」的强模型要跟着换型号列表
+document.getElementById('cfgProvider').addEventListener('change', () => blkHard.refresh());
+
+async function openCfg() {
+  cfgPanel.classList.add('show');
+  loadSettings();
+  try {
+    const c = await (await fetch('/ai-config')).json();
+    blkNormal.set(c.base_url, c.model);
+    blkHard.set(c.hard_base_url || '', c.hard_model || '');
+    document.getElementById('cfgKey').placeholder = c.has_key
+      ? '已保存（尾号 ' + c.key_tail + '），留空则不修改' : 'sk-...';
+    document.getElementById('cfgHardKey').placeholder = c.has_hard_key
+      ? '已保存，留空不修改' : '留空 = 复用普通模型的 Key';
+    // 配音：引擎、地址、模型、音色都回填；Key 只显示尾号，留空表示不改
+    setEngine(c.tts_engine || 'edge');
+    document.getElementById('cfgEdgeVoice').value = c.edge_voice || 'zh-CN-XiaoxiaoNeural';
+    document.getElementById('cfgTtsBase').value = c.tts_base_url || '';
+    const msel = document.getElementById('cfgTtsModel');
+    if (c.tts_model && ![...msel.options].some(o => o.value === c.tts_model)) {
+      const o = document.createElement('option');
+      o.value = c.tts_model; o.textContent = c.tts_model + '（自定义）';
+      msel.appendChild(o);
+    }
+    if (c.tts_model) msel.value = c.tts_model;
+    // 音色现在是下拉。存档里的音色可能不在列表里（比如手填过的），
+    // 那就临时加一个选项，别让它显示成空。
+    const vsel = document.getElementById('cfgTtsVoice');
+    if (c.tts_voice && ![...vsel.options].some(o => o.value === c.tts_voice)) {
+      const o = document.createElement('option');
+      o.value = c.tts_voice;
+      o.textContent = c.tts_voice + '（自定义）';
+      vsel.appendChild(o);
+    }
+    vsel.value = c.tts_voice || 'Cherry';
+    syncEngineRows();
+    document.getElementById('cfgTtsKey').placeholder = c.has_tts_key
+      ? '已保存（尾号 ' + c.tts_key_tail + '），留空则不修改' : 'sk-...（百炼控制台获取）';
+  } catch (e) { /* 读不到就用上次的 */ }
+}
+// 设置入口改到右上角 topnav，由下面的 .tab 统一绑定
+
+document.getElementById('cfgSave').onclick = async () => {
+  cfgMsg.textContent = '测试中…';
+  cfgMsg.style.color = '';
+  const n = blkNormal.get(), h = blkHard.get();
+  const body = {
+    base_url: n.base,
+    model: n.model,
+    hard_model: h.model,
+    hard_base_url: h.base,
+    // 留空 = 不改动已存的强模型 Key（服务端收到空串会当成「清空」）
+    ...(document.getElementById('cfgHardKey').value.trim()
+        ? { hard_api_key: document.getElementById('cfgHardKey').value.trim() } : {}),
+    api_key: document.getElementById('cfgKey').value.trim(),
+    tts_engine: getEngine(),
+    tts_base_url: document.getElementById('cfgTtsBase').value.trim(),
+    tts_model: document.getElementById('cfgTtsModel').value,
+    tts_voice: document.getElementById('cfgTtsVoice').value.trim(),
+    edge_voice: document.getElementById('cfgEdgeVoice').value,
+    // 留空 = 不改动已存的配音 Key
+    ...(document.getElementById('cfgTtsKey').value.trim()
+        ? { tts_api_key: document.getElementById('cfgTtsKey').value.trim() } : {}),
+    test: true
+  };
+  try {
+    const r = await (await fetch('/ai-config', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    })).json();
+    cfgMsg.textContent = r.msg || (r.ok ? '已保存' : '保存失败');
+    cfgMsg.style.color = r.ok ? '#6fbf73' : '#ff8a80';
+  } catch (e) {
+    cfgMsg.textContent = '出错：' + e.message;
+  }
+};
+
+// 引擎切换：edge 显示 edge 音色行，千问显示千问音色行
+function getEngine() {
+  const on = document.querySelector('#cfgTtsEngine button.on');
+  return on ? on.dataset.eng : 'edge';
+}
+function setEngine(eng) {
+  document.querySelectorAll('#cfgTtsEngine button').forEach(b => {
+    b.classList.toggle('on', b.dataset.eng === eng);
+  });
+  syncEngineRows();
+}
+document.querySelectorAll('#cfgTtsEngine button').forEach(b => {
+  b.onclick = () => setEngine(b.dataset.eng);
+});
+
+function syncEngineRows() {
+  const eng = getEngine();
+  const eq = document.getElementById('qwenVoiceRow');
+  const ee = document.getElementById('edgeVoiceRow');
+  if (eq) eq.hidden = (eng !== 'qwen');
+  if (ee) ee.hidden = (eng !== 'edge');
+}
+syncEngineRows();
+
+document.getElementById('ttsTest').onclick = async () => {
+  const btn = document.getElementById('ttsTest');
+  const msg = document.getElementById('ttsMsg');
+  const au = document.getElementById('ttsAudio');
+  btn.disabled = true;
+  msg.textContent = '合成中…';
+  msg.style.color = '';
+  try {
+    const r = await (await fetch('/tts-test', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        tts_voice: document.getElementById('cfgTtsVoice').value.trim(),
+        tts_engine: getEngine(),
+        tts_base_url: document.getElementById('cfgTtsBase').value.trim(),
+        tts_model: document.getElementById('cfgTtsModel').value,
+        ...(document.getElementById('cfgTtsKey').value.trim()
+            ? { tts_api_key: document.getElementById('cfgTtsKey').value.trim() } : {})
+      })
+    })).json();
+    if (!r.ok) {
+      msg.textContent = r.msg || '合成失败';
+      msg.style.color = '#ff8a80';
+      return;
+    }
+    msg.textContent = r.msg;
+    msg.style.color = '#6fbf73';
+    au.src = r.file + '?t=' + Date.now();
+    au.classList.add('show');
+    au.play().catch(() => {});
+  } catch (e) {
+    msg.textContent = '出错：' + e.message;
+    msg.style.color = '#ff8a80';
+  } finally {
+    btn.disabled = false;
+  }
+};
+
+document.getElementById('fillBtn').onclick = async () => {
+  const btn = document.getElementById('fillBtn');
+  btn.disabled = true;
+  cfgMsg.textContent = '启动中…';
+  try {
+    const r = await (await fetch('/ai-fill', { method: 'POST' })).json();
+    if (!r.ok) { cfgMsg.textContent = r.msg || '启动失败'; btn.disabled = false; return; }
+    const t = setInterval(async () => {
+      try {
+        const st = await (await fetch('/ai-fill-status')).json();
+        cfgMsg.textContent = st.msg || (st.status === 'running' ? '运行中…' : '');
+        if (st.status !== 'running') {
+          clearInterval(t);
+          btn.disabled = false;
+          cfgMsg.textContent = (st.msg || '完成') + '（刷新样题即可用上新解析）';
+        }
+      } catch (e) {}
+    }, 2000);
+  } catch (e) {
+    cfgMsg.textContent = '出错：' + e.message;
+    btn.disabled = false;
+  }
+};
+
+aiBtn.onclick = async () => {
+  const items = chosen();
+  if (!items.length) return;
+  aiBtn.disabled = true;
+  stateEl.textContent = `AI 正在检查 ${items.length} 题…`;
+  try {
+    const r = await (await fetch('/ai-check', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ items: items,
+                             history_key: (historyContext && historyContext.key) || '',
+                             topic: currentTopic || themeVal() })
+    })).json();
+    if (!r.ok) { stateEl.textContent = r.msg || '检查失败'; return; }
+    const map = new Map(r.items.map(x => [x.id, x]));
+    currentItems = currentItems.map(x => map.get(x.id) || x);
+    renderReview(currentItems);
+    showPane('ai');
+    const bad = r.items.filter(x => x.ai && (x.ai.verdict !== 'keep' || x.ai.error)).length;
+    stateEl.textContent = bad ? `检查完，${bad} 题需要你看一眼` : '检查完，全部通过';
+  } catch (e) {
+    stateEl.textContent = 'AI 检查出错：' + e.message;
+  } finally {
+    aiBtn.disabled = false;
+  }
+};
+
+prevBtn.onclick = async () => {
+  prevBtn.disabled = true;
+  // 换了一批题，上一版视频就不作数了，先收起来
+  liveGen = false;
+  historyContext = null;
+  player.style.display = 'none';
+  player.removeAttribute('src');
+  stateEl.textContent = '正在出样题…';
+  try {
+    const r = await fetch('/preview', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        category: document.getElementById('category').value,
+        count: document.getElementById('count').value,
+        topic: themeVal(),
+        tag: tagVal(),
+        mode: document.getElementById('topicMode').value
+      })
+    });
+    const d = await r.json();
+    // 题库不够，后端正在按资料补题：等一会儿自动再抽一次
+    // 补题要抓词条 + 提知识点 + 逐道出题，两分钟左右，所以等得久一点
+    if (d.making) {
+      prevBtn._retry = (prevBtn._retry || 0) + 1;
+      if (prevBtn._retry > 20) {
+        prevBtn._retry = 0;
+        stateEl.textContent = '补题耗时较长，稍后手动点一次「出样题」';
+        return;
+      }
+      stateEl.textContent = (d.msg || '正在补题…') + `（第 ${prevBtn._retry}/20 次等待）`;
+      setTimeout(() => prevBtn.click(), 12000);
+      return;
+    }
+    prevBtn._retry = 0;
+    if (!d.ok) { stateEl.textContent = d.msg || '出题失败'; return; }
+    currentTopic = d.topic || '';
+    prevBtn.textContent = '重新生成';
+    renderReview(d.items);
+    showPane('samples');
+  } catch (e) {
+    stateEl.textContent = '出错：' + e.message;
+  } finally {
+    prevBtn.disabled = false;
+  }
+};
+
+go.onclick = async () => {
+  go.disabled = true;
+  liveGen = true;
+  player.style.display = 'none';
+  openBtn.disabled = true;
+  logEl.textContent = '';
+  stateEl.textContent = '启动中…';
+  showPane('video');
+  const body = {
+    voice: document.getElementById('voice').value,
+    category: document.getElementById('category').value,
+    rate: document.getElementById('rate').value,
+    topic: themeVal(),
+    mode: document.getElementById('topicMode').value,
+    bg: { style: bgState.style, file: bgState.file, scrim: bgState.scrim },
+    intro: document.getElementById('intro').value === '1',
+    orient: document.getElementById('orient').value,
+    items: chosen(),
+    reuse: true
+  };
+  if (historyContext) {
+    body.history_key = historyContext.key;
+    body.video_name = historyContext.video_name;
+  }
+  await fetch('/generate', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  if (!timer) timer = setInterval(tick, 900);
+  tick();
+};
+
+openBtn.onclick = () => window.open('/video', '_blank');
+
+openDirBtn.onclick = async () => {
+  try {
+    const r = await fetch('/open-folder', { method: 'POST' });
+    const d = await r.json();
+    stateEl.textContent = d.ok
+      ? (d.msg || '已在资源管理器里选中：' + (d.path || '').split(/[\\/]/).pop())
+      : (d.msg || '没找到视频文件');
+  } catch (e) {
+    stateEl.textContent = '打不开文件夹：' + e.message;
+  }
+};
+
+// ── 发布文案 ──
+const capBtn = document.getElementById('capBtn');
+const capPanel = document.getElementById('cap');
+const capTitle = document.getElementById('capTitle');
+const capTags = document.getElementById('capTags');
+const capMeta = document.getElementById('capMeta');
+
+function showCaption(d, count) {
+  // 正文框装两行：固定句式和随机开头语，两行都要能直接看到、能改。
+  // 老存档没有 hook，就只有原来那一行，别硬塞空行。
+  const head = d.lead || [d.title, d.body].filter(Boolean).join(' ') || '';
+  capTitle.value = [head, d.hook || ''].filter(Boolean).join('\n');
+  capTags.value = d.tags || '';
+  capMeta.textContent = count ? `${count} 题` : '';
+  capPanel.classList.add('show');
+  showPane('caption');
+}
+
+async function genCaption(force = false) {
+  // 页面上勾过题就按勾选的写，没出过样题就把 episode.json 交给后端
+  const items = document.querySelector('.qitem') ? chosen() : [];
+  const inHistory = !!(historyContext && historyContext.key);
+  capBtn.disabled = true;
+  stateEl.textContent = force ? '正在重写文案…' : '正在写文案…';
+  try {
+    const payload = inHistory
+      ? { key: historyContext.key, category: document.getElementById('category').value, force }
+      : { items, category: document.getElementById('category').value, topic: themeVal() };
+    const d = await (await fetch(inHistory ? '/history-caption' : '/caption', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })).json();
+    if (!d.ok) { stateEl.textContent = d.msg || '生成失败'; return; }
+    showCaption(d.caption || d,
+                inHistory ? ((d.episode || {}).count || items.length) : (d.count || items.length));
+    stateEl.textContent = force ? '文案已重写，可以直接改字' : '文案生成好了，可以直接改字';
+    if (inHistory) {
+      captionShown.add(String(historyContext.key));
+      loadHistory();
+    }
+  } catch (e) {
+    stateEl.textContent = '出错：' + e.message;
+  } finally {
+    capBtn.disabled = false;
+  }
+}
+
+capBtn.onclick = () => genCaption(false);
+document.getElementById('capAgain').onclick = () => genCaption(true);
+document.getElementById('capClose').onclick = () => capPanel.classList.remove('show');
+
+document.getElementById('capCopy').onclick = async () => {
+  // 正文两行 + 标签行，三行连排不留空行，跟粘到抖音里的样子一致
+  const txt = [capTitle.value.trim(), capTags.value.trim()]
+    .filter(Boolean).join('\n');
+  try {
+    await navigator.clipboard.writeText(txt);
+  } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = txt; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove();
+  }
+  stateEl.textContent = '已复制，去抖音粘贴吧';
+};
+
+// ── 历史记录 ──
+const histList = document.getElementById('histList');
+const histBtn = document.getElementById('histBtn');
+// 有存过文案的记录，按钮先叫「文案」；点开看过／重写之后才变成「重新生成」
+const captionShown = new Set();
+
+function fmtTs(ts) {
+  const d = new Date(Number(ts || 0) * 1000);
+  const p = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ` +
+         `${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+function setHistoryContext(ep) {
+  historyContext = { key: ep.key || '', video_name: ep.video || '', topic: ep.topic || '' };
+}
+
+function openHistorySamples(d, autoGen) {
+  const ep = d.episode || {};
+  setHistoryContext(ep);
+  document.getElementById('themeInput').value = ep.topic || '';
+  // 回看历史某一期时清掉限定标签，免得之后补题/重出样题还挂着上次的标签
+  const _tagEl = document.getElementById('tagInput');
+  if (_tagEl) _tagEl.value = '';
+  currentTopic = ep.topic || '';
+  prevBtn.textContent = '重新生成';
+  showPane('samples');
+  const editLog = d.edits || [];
+  (d.items || []).forEach(x => {
+    const mine = editLog.filter(e => e.id === x.id);
+    if (mine.length) x.edit_log = mine;
+  });
+  renderReview(d.items || []);
+  stateEl.textContent = `已载入 ${fmtTs(ep.ts)} 的样题（${(d.items || []).length} 道），` +
+                        '改完可以直接重新生成视频';
+  if (autoGen) {
+    go.disabled = false;
+    go.click();
+  }
+}
+
+async function loadHistory() {
+  histList.innerHTML = '<span class="tiphint">正在读历史记录…</span>';
+  try {
+    const d = await (await fetch('/history')).json();
+    const rows = d.episodes || [];
+    if (!rows.length) { histList.innerHTML = '<span class="tiphint">还没有生成过视频</span>'; return; }
+    histList.innerHTML = rows.map((e) => `<div class="histrow" data-key="${esc(e.key)}">
+      <div class="when">${fmtTs(e.ts)}${e.ts_guess ? '<br><span>旧记录补录</span>' : ''}</div>
+      <div class="what"><b>${esc(e.topic || '未命名')}</b> · ${e.count || 0} 题
+        <small>${esc(e.video || '未记录文件名')}${e.video_exists ? '' : ' · 文件不在原位置'}${
+          e.ai_count ? ` · AI 检查 ${e.ai_count} 题${e.ai_bad ? `（${e.ai_bad} 题有建议）` : ''}` : ''}${
+          e.edits_count ? ` · 改过 ${e.edits_count} 处` : ''}</small></div>
+      <div class="acts">
+        <button class="ghost" data-act="samples">样题</button>
+        <button data-act="video">生成视频</button>
+        <button class="ghost" data-act="folder">打开视频文件夹</button>
+        <button class="ghost" data-act="caption"
+          title="${e.has_caption ? '这期存过文案，点开查看' : '这期还没写过文案'}">${captionShown.has(String(e.key)) && e.has_caption ? '重新生成' : '文案'}</button>
+      </div></div>`).join('');
+  } catch (err) {
+    histList.innerHTML = '<span class="tiphint">读取失败：' + esc(err.message) + '</span>';
+  }
+}
+
+async function historyCaption(key, force) {
+  stateEl.textContent = force ? '正在重写文案…' : '正在读文案…';
+  try {
+    const d = await (await fetch('/history-caption', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ key, force,
+                             category: document.getElementById('category').value })
+    })).json();
+    if (!d.ok) { stateEl.textContent = d.msg || '文案失败'; return; }
+    setHistoryContext(d.episode || { key });
+    showCaption(d.caption, (d.episode || {}).count);
+    showPane('caption');
+    stateEl.textContent = d.generated ? '文案生成好了，可以直接改字' : '已取出这期存过的文案';
+    captionShown.add(String(key));
+    loadHistory();
+  } catch (err) {
+    stateEl.textContent = '文案出错：' + err.message;
+  }
+}
+
+histBtn.onclick = () => showPane('history');
+
+histList.onclick = async (e) => {
+  const b = e.target.closest('button[data-act]');
+  if (!b) return;
+  const row = b.closest('.histrow');
+  const key = row ? row.dataset.key : '';
+  if (b.dataset.act === 'folder') {
+    b.disabled = true;
+    try {
+      const d = await (await fetch('/open-folder', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key })
+      })).json();
+      stateEl.textContent = d.ok
+        ? (d.msg || '已在资源管理器里选中：' + String(d.path || '').split(/[\\/]/).pop())
+        : (d.msg || '没找到视频');
+    } catch (err) {
+      stateEl.textContent = '打不开文件夹：' + err.message;
+    } finally {
+      b.disabled = false;
+    }
+    return;
+  }
+  if (b.dataset.act === 'caption') { await historyCaption(key, false); return; }
+  b.disabled = true;
+  const old = b.textContent;
+  b.textContent = '读取中…';
+  try {
+    const d = await (await fetch('/history-detail?key=' + encodeURIComponent(key))).json();
+    if (!d.ok) { stateEl.textContent = d.msg || '记录不存在'; return; }
+    openHistorySamples(d, b.dataset.act === 'video');
+  } catch (err) {
+    stateEl.textContent = '读取失败：' + err.message;
+  } finally {
+    if (b.isConnected) { b.disabled = false; b.textContent = old; }
+  }
+};
+
+// ── 输出文件夹 ──
+const cfgOut = document.getElementById('cfgOut');
+const outMsg = document.getElementById('outMsg');
+
+async function loadSettings() {
+  try {
+    const d = await (await fetch('/settings')).json();
+    cfgOut.value = d.out_dir || '';
+    cfgOut.placeholder = '留空则输出到项目根目录';
+    cfgOut.title = d.out_dir ? d.out_dir : ('默认：' + (d.default_dir || ''));
+  } catch (e) {}
+}
+
+document.getElementById('pickDir').onclick = async () => {
+  outMsg.textContent = '等你在弹窗里选…';
+  try {
+    await fetch('/pick-dir', { method: 'POST' });
+  } catch (e) {
+    outMsg.textContent = '打不开选择框，直接粘贴路径也行';
+    return;
+  }
+  const t0 = Date.now();
+  const t = setInterval(async () => {
+    try {
+      const r = await (await fetch('/pick-dir-result')).json();
+      if (r.path) {
+        clearInterval(t);
+        cfgOut.value = r.path;
+        outMsg.textContent = '选好了，点「保存」生效';
+      } else if (Date.now() - t0 > 90000) {
+        clearInterval(t);
+        outMsg.textContent = '没等到选择，直接把路径粘进来也行';
+      }
+    } catch (e) {}
+  }, 1200);
+};
+
+document.getElementById('saveOut').onclick = async () => {
+  outMsg.textContent = '保存中…';
+  try {
+    const r = await (await fetch('/settings', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ out_dir: cfgOut.value.trim() })
+    })).json();
+    outMsg.textContent = r.ok
+      ? (r.out_dir ? '已保存：' + r.out_dir : '已恢复为项目根目录')
+      : (r.msg || '保存失败');
+  } catch (e) {
+    outMsg.textContent = '出错：' + e.message;
+  }
+};
+
+renderSteps(0, 'idle');
+loadBg();
+// 开头语已固定为「本期是<主题>知识点，<题数>纯享版」，这个隐藏下拉框不再填。
+// 原来它默认选中第一句「你还记得多少？」，被 openingValue() 传上去，
+// 把服务端的固定句式整个盖掉了。
+
+// ── 自定义开头 ──
+const opSel = document.getElementById('opening');
+const opCustom = document.getElementById('openingCustom');
+opSel.addEventListener('change', () => {
+  const on = opSel.value === '__custom__';
+  document.getElementById('customRow').classList.toggle('show', on);
+  if (on) opCustom.focus();
+});
+
+function openingValue() {
+  if (opSel.value === '__custom__') return opCustom.value.trim().slice(0, 16);
+  return opSel.value;
+}
+
+// ── 专题 ──
+const topicSel = document.getElementById('topic');
+const topicMode = document.getElementById('topicMode');
+const topicHint = document.getElementById('topicHint');
+
+function topicCount() {
+  const t = topicSel.selectedOptions[0] ? topicSel.selectedOptions[0].textContent : '';
+  const m = t.match(/（(\d+) 题）/);
+  return m ? parseInt(m[1], 10) : 0;
+}
+
+function paintTopic() {
+  const v = topicSel.value;
+  document.getElementById('category').disabled = !!v;
+  if (!v) {
+    topicHint.textContent = '选一个专题，整期都围绕它出题';
+    return;
+  }
+  const n = topicCount();
+  const mode = topicMode.value;
+  let out = `「${v}」共 <b>${n}</b> 道题`;
+  if (n < 8) out += '，不够 8 道，先补题';
+  else if (mode === 'mix') out += '，不够 20 的部分用通用题补（≤40%）';
+  else if (n < 20) out += `，本期会出 <b>${n}</b> 题`;
+  else out += '，可以出满 20 题';
+  topicHint.innerHTML = out;
+}
+
+topicSel.addEventListener('change', paintTopic);
+topicMode.addEventListener('change', paintTopic);
+
+fetch('/changelog').then(r => r.json()).then(d => {
+  document.getElementById('verNo').textContent = 'v' + (d.version || '');
+  document.getElementById('verList').innerHTML = (d.records || []).slice().reverse().map(x =>
+    `<div class="verRow"><span class="v">${x.v}</span><span class="d">${(x.ts || '').slice(5)}</span>` +
+    `<span class="a">${x.area}</span><span class="t">${x.title}` +
+    (x.detail ? `<small>${x.detail}</small>` : '') + '</span></div>').join('');
+}).catch(() => {});
+
+fetch('/topics').then(r => r.json()).then(d => {
+  (d.list || []).forEach(t => {
+    const o = document.createElement('option');
+    o.value = t.name;
+    o.textContent = `${t.name}（${t.count} 题）`;
+    topicSel.appendChild(o);
+  });
+  // 不再 paintTopic()：那个下拉框是旧控件，现在出题只认上面的主题输入框。
+  // 一跑就会把提示改成「「人体」共 65 道题」，看着像已经选好了专题。
+}).catch(() => {});
+fetch('/status').then(r => r.json()).then(s => {
+  lastStatus = s.status;
+  if (s.status === 'running') {
+    go.disabled = true;
+    liveGen = true;          // 刷新时正在跑，跑完了照样要给它把预览放出来
+    timer = setInterval(tick, 900);
+  } else if (s.status === 'done') {
+    // 上次的片子还在，允许直接打开；不再往状态行里塞说明文字
+    openBtn.disabled = false;
+    openDirBtn.disabled = false;
+  }
+});
+// ── 标签页：主流程按钮在卡片里，题库/设置/版本记录在右上角 ──
+const PANES = ['samples', 'ai', 'video', 'caption', 'bank', 'history', 'settings', 'version'];
+// 面板 id 不能靠首字母大写拼：AI 拼出来是 paneAi，实际叫 paneAI，切页会静默失败
+const PANE_IDS = { samples: 'paneSamples', ai: 'paneAI', video: 'paneVideo',
+                   caption: 'paneCaption', bank: 'paneBank', history: 'paneHistory',
+                   settings: 'paneSettings', version: 'paneVersion' };
+function showPane(pane) {
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.pane === pane));
+  // 题库/设置/版本记录是独立页：整张主卡片都收起（主题输入、按钮行、状态行）。
+  // 这三页里那些按钮和主题框没有意义，之前只藏了输入区，按钮行还杵在下面。
+  // 回首页走右上角「首页」。
+  const solo = (pane === 'bank' || pane === 'settings' || pane === 'version');
+  document.getElementById('baseCard').hidden = solo;
+  PANES.forEach(p => {
+    const el = document.getElementById(PANE_IDS[p]);
+    if (el) el.hidden = p !== pane;
+  });
+  // 题卡只有一份：样题页和 AI 页来回搬它，不渲染两套
+  const host = (pane === 'ai' || pane === 'samples')
+    ? document.getElementById(PANE_IDS[pane]) : null;
+  if (host) {
+    // 挂到标签页里的卡片上，别挂在 pane 容器上——那样会掉出卡片、丢掉内边距
+    const card = host.querySelector('.card') || host;
+    card.appendChild(review);
+  }
+  if (pane !== 'video') player.pause();
+  else if (lastStatus === 'done' && !player.src) loadPlayer(false);
+  if (pane === 'caption') capPanel.classList.add('show');
+  if (pane === 'bank') loadBank();
+  if (pane === 'history') loadHistory();
+  if (pane === 'settings') openCfg();
+}
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.onclick = () => showPane(btn.dataset.pane);
+});
+
+let bankLoaded = false;
+async function loadBank() {
+  if (bankLoaded) return;
+  bankLoaded = true;
+  try {
+    const d = await (await fetch('/bank-stats')).json();
+    if (d.ok === false) {
+      document.getElementById('bankStats').textContent = '读题库失败：' + (d.msg || '');
+      return;
+    }
+    const chip = (k, n) => `<span class="chip">${k}<b>${n}</b></span>`;
+    let h = `<div class="banksec">题库共 ${d.total} 道</div>`;
+    h += `<div class="banksec">按题类</div><div class="chips">` +
+         (d.by_topic || []).map(([k, n]) => chip(k, n)).join('') + `</div>`;
+    h += `<div class="banksec">按来源</div><div class="chips">` +
+         (d.by_src || []).map(([k, n]) => chip(k, n)).join('') + `</div>`;
+    if (d.tags && d.tags.length) {
+      h += `<div class="banksec">常用标签（点一下直接搜）</div><div class="chips">` +
+           d.tags.map(([k, n]) => `<span class="chip" data-tag="${k}" style="cursor:pointer">${k}<b>${n}</b></span>`).join('') +
+           `</div>`;
+    }
+    document.getElementById('bankStats').innerHTML = h;
+    document.querySelectorAll('.chip[data-tag]').forEach(c => {
+      c.onclick = () => { document.getElementById('bankQ').value = c.dataset.tag; doBankSearch(); };
+    });
+  } catch (e) {
+    document.getElementById('bankStats').textContent = '读题库失败：' + e;
+  }
+}
+
+async function doBankSearch() {
+  const q = document.getElementById('bankQ').value.trim();
+  const box = document.getElementById('bankList');
+  if (!q) { box.innerHTML = ''; return; }
+  box.innerHTML = '<div class="tiphint">搜索中…</div>';
+  try {
+    const d = await (await fetch('/bank-search', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ q: q, limit: 60 })
+    })).json();
+    if (!d.items || !d.items.length) { box.innerHTML = '<div class="tiphint">没找到</div>'; return; }
+    const head = `<div class="banksec">命中 ${d.total} 道` +
+      (d.total > d.items.length ? '，显示前 ' + d.items.length + ' 道' : '') + '</div>';
+    box.innerHTML = head + d.items.map(x =>
+      `<div class="bankitem">${x.stem}<span class="ans">${x.ans || ''}</span>
+        <div class="meta2">${(x.opts || []).join(' / ')} · ${x.topic || ''} · ${x.src || ''}</div></div>`
+    ).join('');
+  } catch (e) {
+    box.innerHTML = '<div class="tiphint">搜索失败：' + e + '</div>';
+  }
+}
+
+// 返回顶部：样题列表和 AI 检查列表都可能有几十上百道，滚下去回不来
+(function setupToTop() {
+  const btn = document.getElementById('toTop');
+  if (!btn) return;   // 脚本在 </body> 之前执行时按钮可能还没解析出来
+  const onScroll = () => {
+    const qa = document.getElementById('paneSamples');
+    const ai = document.getElementById('paneAI');
+    const active = (qa && !qa.hidden) || (ai && !ai.hidden);
+    btn.classList.toggle('show', window.scrollY > 400 && active);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  // 切页签后位置可能变，重新算一次
+  document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => setTimeout(onScroll, 60)));
+  btn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+  onScroll();
+})();
+
+document.getElementById('bankGo').onclick = doBankSearch;
+document.getElementById('bankQ').addEventListener('keydown', e => { if (e.key === 'Enter') doBankSearch(); });
+
+// 首页那个「配音」下拉：内容跟着设置里的「引擎」走。
+// 后端选 edge 就列 edge 的音色，选千问就列千问的。改首页的音色会存回设置。
+const EDGE_VOICES = [
+  ['zh-CN-XiaoxiaoNeural', '晓晓 · 女·标准播音'],
+  ['zh-CN-XiaoyiNeural', '晓伊 · 女·活泼'],
+  ['zh-CN-YunyangNeural', '云扬 · 男·播报'],
+  ['zh-CN-YunxiNeural', '云希 · 男·年轻'],
+  ['zh-CN-YunjianNeural', '云健 · 男·浑厚'],
+];
+let homeEngine = 'edge';
+
+async function refreshHomeVoices() {
+  const home = document.getElementById('voice');
+  const cfg = document.getElementById('cfgTtsVoice');
+  if (!home) return;
+  try {
+    const c = await (await fetch('/ai-config')).json();
+    homeEngine = c.tts_engine || 'edge';
+    const list = [];
+    if (homeEngine === 'edge') {
+      EDGE_VOICES.forEach(([v, label]) => list.push([v, label]));
+      home.innerHTML = list.map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
+      const want = c.edge_voice || 'zh-CN-XiaoxiaoNeural';
+      if ([...home.options].some(o => o.value === want)) home.value = want;
+    } else {
+      if (cfg) [...cfg.options].forEach(o => list.push([o.value, o.textContent]));
+      home.innerHTML = list.map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
+      const want = c.tts_voice || 'Neil';
+      if ([...home.options].some(o => o.value === want)) home.value = want;
+      if (cfg && [...cfg.options].some(o => o.value === want)) cfg.value = want;
+    }
+  } catch (e) { /* 读不到就保持原样 */ }
+}
+
+// 首页改音色：按当前引擎存到对应字段
+document.getElementById('voice').addEventListener('change', async (ev) => {
+  const v = ev.target.value;
+  if (!v) return;
+  const body = homeEngine === 'edge' ? { edge_voice: v } : { tts_voice: v, tts_engine: 'qwen' };
+  const cfg = document.getElementById('cfgTtsVoice');
+  if (homeEngine !== 'edge' && cfg && [...cfg.options].some(o => o.value === v)) cfg.value = v;
+  try {
+    await fetch('/ai-config', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+  } catch (e) { /* 存不上也不该挡住出片 */ }
+});
+
+refreshHomeVoices();
+// ── 在线更新（2026-12-27）：启动自动查一次 + 顶栏「检查更新」/「发现新版·立即更新」 ──
+let updBusy = false, updApplying = false;
+let updState = { cur: '', latest: '', pid: '', notes: '' };
+const updBtn = document.getElementById('updateBtn');
+const updPill = document.getElementById('updatePill');
+function paintUpdate(text, clickable) {
+  if (!text) { updPill.hidden = true; return; }
+  updPill.hidden = false;
+  updPill.disabled = !clickable;
+  updPill.textContent = text;
+}
+async function checkUpdate(force) {
+  if (updBusy || updApplying) return;
+  updBusy = true;
+  if (force) { updBtn.disabled = true; updBtn.textContent = '检查中…'; }
+  try {
+    const r = await (await fetch('/update-check' + (force ? '?force=1' : ''), { cache: 'no-store' })).json();
+    if (!r.ok) {
+      if (force) alert(r.msg || '检查更新失败');
+      return;
+    }
+    updState.cur = r.current || '';
+    updState.latest = r.latest || '';
+    updState.pid = String(r.pid || '');
+    updState.notes = r.notes || '';
+    if (r.has_update) {
+      paintUpdate('发现 v' + r.latest + ' · 立即更新', true);
+      if (force) {
+        if (confirm('发现新版本 v' + r.latest + '（当前 v' + r.current + '）\n' +
+                    (r.notes ? r.notes + '\n\n' : '') + '现在更新吗？更新后服务会自动重启。')) {
+          await applyUpdate();
+        }
+      }
+    } else {
+      paintUpdate('', false);
+      if (force) alert('已是最新版本（v' + r.current + '）');
+    }
+  } catch (e) {
+    if (force) alert('检查更新失败：' + e.message);
+  } finally {
+    updBusy = false;
+    if (force) { updBtn.disabled = false; updBtn.textContent = '检查更新'; }
+  }
+}
+async function applyUpdate() {
+  if (updApplying || !updState.latest) return;
+  updApplying = true;
+  paintUpdate('正在下载更新…', false);
+  const oldPid = updState.pid;
+  let r = null;
+  try {
+    r = await (await fetch('/update-apply', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ version: updState.latest })
+    })).json();
+  } catch (e) {
+    r = { ok: true };   // 服务可能已经重启把连接掐了，交给下面轮询判断
+  }
+  if (r && r.ok === false) {
+    alert(r.msg || '更新失败');
+    updApplying = false;
+    paintUpdate('发现 v' + updState.latest + ' · 立即更新', true);
+    return;
+  }
+  if (r && r.restart === false) {
+    // 只更新了题库/标签这类不用重启服务的文件：直接刷新页面就能用上
+    paintUpdate('更新完成，刷新中…', false);
+    setTimeout(() => location.reload(), 300);
+    return;
+  }
+  paintUpdate('更新完成，重启中…', false);
+  pollRestarted(oldPid, Date.now());
+}
+async function pollRestarted(oldPid, t0) {
+  // 等新服务起来：/update-ping 的 pid 和更新前不一样才算重启成功
+  try {
+    const resp = await fetch('/update-ping?t=' + Date.now(), { cache: 'no-store' });
+    if (resp.ok) {
+      const d = await resp.json();
+      if (d && d.ok && String(d.pid) !== oldPid) { location.reload(); return; }
+    }
+  } catch (e) { /* 服务正在重启，连接不上是正常的 */ }
+  if (Date.now() - t0 > 25000) {
+    alert('更新文件已写入，但服务没有自动重启。\n请双击桌面「常识补给站」图标重新打开（启动器会自动用上新版本）。');
+    updApplying = false;
+    return;
+  }
+  setTimeout(() => pollRestarted(oldPid, t0), 1500);
+}
+updPill.onclick = () => {
+  if (updApplying || !updState.latest) return;
+  if (confirm('发现新版本 v' + updState.latest + '（当前 v' + updState.cur + '）\n现在更新？更新后服务会自动重启。')) {
+    applyUpdate();
+  }
+};
+updBtn.onclick = () => checkUpdate(true);
+// 启动自动查：没新版什么都不显示；断网/被墙查不到也不弹窗打扰
+setTimeout(() => { if (!updApplying) checkUpdate(false); }, 900);
+// 设置页保存后，首页要跟着换列表
+document.getElementById('cfgSave').addEventListener('click', () => {
+  setTimeout(refreshHomeVoices, 1200);
+});
+setInterval(refreshHomeVoices, 30000);
+</script>
+</body>
+</html>
