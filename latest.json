@@ -1,7 +1,7 @@
 {
- "version": "1.42.16",
+ "version": "1.42.17",
  "released": "2026-12-27",
- "notes": "在线更新：GitHub 更新仓库 + 启动自动检查 + 顶栏「检查更新」/「立即更新」",
+ "notes": "在线更新：只更新题库/数据时不再白等重启；需要重启才等 pid 变化",
  "files": {
   "PROJECT-MAP.md": {
    "sha256": "ff87121fc9b5ab8babaa04c796f7a180fc547f55b8fca6705f3cc70bad5483a4",
@@ -262,8 +262,8 @@
    "repo": "files/data/caption.py"
   },
   "data/changelog.jsonl": {
-   "sha256": "b6b7656ec00133b806a140ce85efe6432a7a35a9c04c0001364768f157a0fb67",
-   "size": 151781,
+   "sha256": "07de2588c9dd3db1fc8b33b66bc712cf798749344f79f65cd439ba276c2b9c56",
+   "size": 152648,
    "enc": "text",
    "repo": "files/data/changelog.jsonl"
   },
@@ -868,8 +868,8 @@
    "repo": "files/data/topic-unified.json"
   },
   "data/ui.html": {
-   "sha256": "61e8e5755692ab6dc12811b4adab4113ac7d430c76c2914870ce1d8a209097b7",
-   "size": 109553,
+   "sha256": "5df5fff6baa2358e8006b50334a1dd1cc16f9c0aa41040337766ad2b72ac2baa",
+   "size": 109809,
    "enc": "text",
    "repo": "files/data/ui.html"
   },
@@ -880,8 +880,8 @@
    "repo": "files/data/unified.json"
   },
   "data/updater.py": {
-   "sha256": "9ac016c3bd97a4030b2026a802a08120c2d886003a558c03e66640abb22685ca",
-   "size": 11229,
+   "sha256": "2550bc3afc04780296b33aebad39a4cd283b71f0797dd0b891a6e3fe98d28d1c",
+   "size": 11936,
    "enc": "text",
    "repo": "files/data/updater.py"
   },
