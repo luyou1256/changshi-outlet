@@ -70,6 +70,11 @@ _pref = {'base': ''}
 _cache = {'ts': 0.0, 'data': None}
 _cache_lock = threading.Lock()
 
+# 与 launch.py 的 CODE_FILES 保持一致：这些文件改了才需要重启服务
+RESTART_FILES = ('server.py', 'caption.py', 'opening.py', 'pick.py',
+                 'make_topic.py', 'make_stems.py', 'ai_client.py', 'ai_options.py',
+                 'point_dedup.py', 'ledger.py', 'step_wrap.py', 'ui.html')
+
 
 def bases_of(bases=None):
     if bases is not None:
@@ -257,8 +262,12 @@ def apply(bases=None, expected=''):
             f.write(latest + '\n')
     except Exception:
         pass
+    # 只有改了「服务启动时载入内存的代码」才需要重启服务；只更新题库/标签/文档时
+    # 直接重载页面即可（跟着 launch.py 的 CODE_FILES 走，否则 launch 不会判旧）。
+    # 2026-12-27：data-only 更新如果回 restart=True，前端等 pid 变化会白等 25 秒。
+    need_restart = any(('data/' + w) in written for w in RESTART_FILES)
     return {'ok': True, 'version': latest, 'current': cur, 'files': written,
-            'count': len(written), 'restart': bool(written)}
+            'count': len(written), 'restart': need_restart}
 
 
 def restart(no_open=True):

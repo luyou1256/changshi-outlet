@@ -2310,6 +2310,12 @@ async function applyUpdate() {
     paintUpdate('发现 v' + updState.latest + ' · 立即更新', true);
     return;
   }
+  if (r && r.restart === false) {
+    // 只更新了题库/标签这类不用重启服务的文件：直接刷新页面就能用上
+    paintUpdate('更新完成，刷新中…', false);
+    setTimeout(() => location.reload(), 300);
+    return;
+  }
   paintUpdate('更新完成，重启中…', false);
   pollRestarted(oldPid, Date.now());
 }
