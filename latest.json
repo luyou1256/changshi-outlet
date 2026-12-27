@@ -1,7 +1,7 @@
 {
- "version": "1.42.17",
+ "version": "1.42.18",
  "released": "2026-12-27",
- "notes": "在线更新：只更新题库/数据时不再白等重启；需要重启才等 pid 变化",
+ "notes": "全量部署包上传 GitHub Release；新电脑下载即装，旧电脑继续增量更新",
  "files": {
   "PROJECT-MAP.md": {
    "sha256": "ff87121fc9b5ab8babaa04c796f7a180fc547f55b8fca6705f3cc70bad5483a4",
@@ -10,10 +10,10 @@
    "repo": "releases/v1.42.17/files/PROJECT-MAP.md"
   },
   "README-部署.md": {
-   "sha256": "9bb3e65aa5181dd4d387fa8ecc956335cadf0e066c85a6d189741285b5f3ce15",
-   "size": 3302,
+   "sha256": "8ab6aa92fc6d173d961dabe014b4b47effae1ce6a84fb87be5b4ddaf6726b364",
+   "size": 5269,
    "enc": "text",
-   "repo": "releases/v1.42.17/files/README-部署.md"
+   "repo": "releases/v1.42.18/files/README-部署.md"
   },
   "requirements.txt": {
    "sha256": "ff4996cc75cf085ecf1b4a0ff3585171d534f8b31d24aa0cda14e21e3c797f73",
@@ -262,10 +262,10 @@
    "repo": "releases/v1.42.17/files/data/caption.py"
   },
   "data/changelog.jsonl": {
-   "sha256": "07de2588c9dd3db1fc8b33b66bc712cf798749344f79f65cd439ba276c2b9c56",
-   "size": 152648,
+   "sha256": "e71ef8c91c9d7d1d421a9e5f28312d59af15a9d8f211797a49116743bc18ebba",
+   "size": 154363,
    "enc": "text",
-   "repo": "releases/v1.42.17/files/data/changelog.jsonl"
+   "repo": "releases/v1.42.18/files/data/changelog.jsonl"
   },
   "data/classics-unified.json": {
    "sha256": "6dcd375d8384fb2177ff2c5f25ef940b84c6b0df926d91671f756e669caec745",
