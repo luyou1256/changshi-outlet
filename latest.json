@@ -7,1039 +7,1039 @@
    "sha256": "ff87121fc9b5ab8babaa04c796f7a180fc547f55b8fca6705f3cc70bad5483a4",
    "size": 10314,
    "enc": "text",
-   "repo": "files/PROJECT-MAP.md"
+   "repo": "releases/v1.42.17/files/PROJECT-MAP.md"
   },
   "README-部署.md": {
    "sha256": "9bb3e65aa5181dd4d387fa8ecc956335cadf0e066c85a6d189741285b5f3ce15",
    "size": 3302,
    "enc": "text",
-   "repo": "files/README-部署.md"
+   "repo": "releases/v1.42.17/files/README-部署.md"
   },
   "requirements.txt": {
    "sha256": "ff4996cc75cf085ecf1b4a0ff3585171d534f8b31d24aa0cda14e21e3c797f73",
    "size": 540,
    "enc": "text",
-   "repo": "files/requirements.txt"
+   "repo": "releases/v1.42.17/files/requirements.txt"
   },
   "avatar-changshi.png": {
    "sha256": "e0dfdadd98c6a02760cd933f7d20d5eff4f3ca852f52d99a3073bd34992b81ef",
    "size": 234914,
    "enc": "b64",
-   "repo": "files/avatar-changshi.png.b64"
+   "repo": "releases/v1.42.17/files/avatar-changshi.png.b64"
   },
   "video-frames.html": {
    "sha256": "e27ee5f54b37de0c36673c135fcdcaa8968f966522154c3ce84554a297bf415c",
    "size": 73474,
    "enc": "text",
-   "repo": "files/video-frames.html"
+   "repo": "releases/v1.42.17/files/video-frames.html"
   },
   "start.bat": {
    "sha256": "24d224adbeb73a4736521d5c735b3e651f6f18616a62f2f213424d3cde4f32c4",
    "size": 696,
    "enc": "text",
-   "repo": "files/start.bat"
+   "repo": "releases/v1.42.17/files/start.bat"
   },
   "setup.bat": {
    "sha256": "0fd2a0525d05ded2acae371c92dc14328374fa983a35900951b2ea602153c06d",
    "size": 612,
    "enc": "text",
-   "repo": "files/setup.bat"
+   "repo": "releases/v1.42.17/files/setup.bat"
   },
   "docs/DEV-SPEC.md": {
    "sha256": "dab371eebea8532241d56c0cd815b9d922e8692e6edbfad77a229a49881f88a7",
    "size": 26916,
    "enc": "text",
-   "repo": "files/docs/DEV-SPEC.md"
+   "repo": "releases/v1.42.17/files/docs/DEV-SPEC.md"
   },
   "docs/IDEA-vps-monitor.md": {
    "sha256": "474c7d62d688f5fcae18395637b25769ef3cc57e9b77e5b49959726e8a937112",
    "size": 6173,
    "enc": "text",
-   "repo": "files/docs/IDEA-vps-monitor.md"
+   "repo": "releases/v1.42.17/files/docs/IDEA-vps-monitor.md"
   },
   "data/_cleanup.py": {
    "sha256": "9b04de8c3ab5b5e5156a70ba524a88b97fd5e984fc39077c689f49be2c30720b",
    "size": 5374,
    "enc": "text",
-   "repo": "files/data/_cleanup.py"
+   "repo": "releases/v1.42.17/files/data/_cleanup.py"
   },
   "data/_dy_search.py": {
    "sha256": "cc333be4da2052037017c2ff59e0cc2329a2d991e74f4c8147fb2e3dae595156",
    "size": 1365,
    "enc": "text",
-   "repo": "files/data/_dy_search.py"
+   "repo": "releases/v1.42.17/files/data/_dy_search.py"
   },
   "data/_emperor28.json": {
    "sha256": "aa396829d76539e09064778255a4c56fba5315f93405eb6a2ec96d896af1f2b9",
    "size": 2851,
    "enc": "text",
-   "repo": "files/data/_emperor28.json"
+   "repo": "releases/v1.42.17/files/data/_emperor28.json"
   },
   "data/_import_731.py": {
    "sha256": "dd136b6550be06090deaa76fd51caa86cdc3f85a95e47f9541f3e67c9bb98fb1",
    "size": 14341,
    "enc": "text",
-   "repo": "files/data/_import_731.py"
+   "repo": "releases/v1.42.17/files/data/_import_731.py"
   },
   "data/_import_bridge2.py": {
    "sha256": "9993d61921d8db73a1b44dc4f8d530e0538111c10c2c3a75cecf38883fec3b88",
    "size": 11218,
    "enc": "text",
-   "repo": "files/data/_import_bridge2.py"
+   "repo": "releases/v1.42.17/files/data/_import_bridge2.py"
   },
   "data/_import_emperor.py": {
    "sha256": "053ec9f002091cdc4bffc8e4544fea19b07e14938ae770e0fd8ca6df432ab851",
    "size": 7220,
    "enc": "text",
-   "repo": "files/data/_import_emperor.py"
+   "repo": "releases/v1.42.17/files/data/_import_emperor.py"
   },
   "data/_import_jpcar.py": {
    "sha256": "3f13aebf64c3a77197a8332c651ce5c6beba2aecf1a9656883700f410b6c364b",
    "size": 8417,
    "enc": "text",
-   "repo": "files/data/_import_jpcar.py"
+   "repo": "releases/v1.42.17/files/data/_import_jpcar.py"
   },
   "data/_import_jpcrime.py": {
    "sha256": "6edb5089c597d137b992d5d018402ced816e818029f68c1c7c0d1e190d50d6c4",
    "size": 8983,
    "enc": "text",
-   "repo": "files/data/_import_jpcrime.py"
+   "repo": "releases/v1.42.17/files/data/_import_jpcrime.py"
   },
   "data/_import_solar.py": {
    "sha256": "6ee44e73e4f0d32d9517d5a6294a9d45268f66aad30231ab8d8a3919e93f7198",
    "size": 6180,
    "enc": "text",
-   "repo": "files/data/_import_solar.py"
+   "repo": "releases/v1.42.17/files/data/_import_solar.py"
   },
   "data/_import_ws_anti.py": {
    "sha256": "bc484f34a346d307fc7fb6d8f84d986154f600b9e2c125e2c0b973af9ea2fd93",
    "size": 7514,
    "enc": "text",
-   "repo": "files/data/_import_ws_anti.py"
+   "repo": "releases/v1.42.17/files/data/_import_ws_anti.py"
   },
   "data/_solar30.json": {
    "sha256": "ad7de0608bbfabcd9c04c932836222e306ede120156d26cef6e26d1aee05979a",
    "size": 2893,
    "enc": "text",
-   "repo": "files/data/_solar30.json"
+   "repo": "releases/v1.42.17/files/data/_solar30.json"
   },
   "data/_tag_dup_1225.py": {
    "sha256": "3fa89c9f3d99081bc971ff32e1a27468e780696ecf1eb7f7a8c7b4bc76fddc00",
    "size": 1960,
    "enc": "text",
-   "repo": "files/data/_tag_dup_1225.py"
+   "repo": "releases/v1.42.17/files/data/_tag_dup_1225.py"
   },
   "data/_tag_dup_more_1225.py": {
    "sha256": "14e582e355c79c7dadac2de93378c48310094f01bf528577532659ca60f1dbe4",
    "size": 4233,
    "enc": "text",
-   "repo": "files/data/_tag_dup_more_1225.py"
+   "repo": "releases/v1.42.17/files/data/_tag_dup_more_1225.py"
   },
   "data/_task_done.txt": {
    "sha256": "7e85a9ca59841d64d3a9d3246cae4a7fbc0adb6204f0a6939fc68e567b8c6bca",
    "size": 12,
    "enc": "text",
-   "repo": "files/data/_task_done.txt"
+   "repo": "releases/v1.42.17/files/data/_task_done.txt"
   },
   "data/ai_check.py": {
    "sha256": "fb0ac2165d125d719ebabb17d9c0f8e0d04a508b78c157f4c314c8d4c3ca0343",
    "size": 5905,
    "enc": "text",
-   "repo": "files/data/ai_check.py"
+   "repo": "releases/v1.42.17/files/data/ai_check.py"
   },
   "data/ai_check_line.py": {
    "sha256": "855d162a1f87c1c0ed4a832f305664ee8048436753127063091710237612028a",
    "size": 2922,
    "enc": "text",
-   "repo": "files/data/ai_check_line.py"
+   "repo": "releases/v1.42.17/files/data/ai_check_line.py"
   },
   "data/ai_check_poem.py": {
    "sha256": "54e3140b164d891fe6b42fa669b861df9ae974f6ac7ba73d8f337b13a0b86724",
    "size": 3882,
    "enc": "text",
-   "repo": "files/data/ai_check_poem.py"
+   "repo": "releases/v1.42.17/files/data/ai_check_poem.py"
   },
   "data/ai_client.py": {
    "sha256": "3341246ecf7c4fe0893e889c02aa49136cb574c01a2b707e6163d7d94a613b89",
    "size": 8442,
    "enc": "text",
-   "repo": "files/data/ai_client.py"
+   "repo": "releases/v1.42.17/files/data/ai_client.py"
   },
   "data/ai_cost.py": {
    "sha256": "a2f145d06d40021bd9fb04ae4ffee4f86c90c0efed32520bf2d028626a60fac9",
    "size": 3132,
    "enc": "text",
-   "repo": "files/data/ai_cost.py"
+   "repo": "releases/v1.42.17/files/data/ai_cost.py"
   },
   "data/ai_expl.py": {
    "sha256": "88e59ce4f77776b60bdc07b137c88ea487ccf82acbaa41ebe1cc7abf92cf604d",
    "size": 5617,
    "enc": "text",
-   "repo": "files/data/ai_expl.py"
+   "repo": "releases/v1.42.17/files/data/ai_expl.py"
   },
   "data/ai_fill.py": {
    "sha256": "85d7be4b64535d4cff56fea24b00f2e132e5773e98f8e30abbec5a1b92842d65",
    "size": 3926,
    "enc": "text",
-   "repo": "files/data/ai_fill.py"
+   "repo": "releases/v1.42.17/files/data/ai_fill.py"
   },
   "data/ai_options.py": {
    "sha256": "fdc16c0b31175f295c530b0af479c915560703220d3e09e1fa33a61ebb8e9c4e",
    "size": 5384,
    "enc": "text",
-   "repo": "files/data/ai_options.py"
+   "repo": "releases/v1.42.17/files/data/ai_options.py"
   },
   "data/ai_opts_huizong.py": {
    "sha256": "ba49c0e08f17a8e80e1cfda0943d40a12d6da52af53b8a815d5e0c0834d5fe9b",
    "size": 7963,
    "enc": "text",
-   "repo": "files/data/ai_opts_huizong.py"
+   "repo": "releases/v1.42.17/files/data/ai_opts_huizong.py"
   },
   "data/ai_opts_jiaguo.py": {
    "sha256": "9a77721ed5cafbe0b9cb31eb0a3e7b577bc98c37d320b3337cdc5255d342e9fc",
    "size": 6511,
    "enc": "text",
-   "repo": "files/data/ai_opts_jiaguo.py"
+   "repo": "releases/v1.42.17/files/data/ai_opts_jiaguo.py"
   },
   "data/audit_huizong.py": {
    "sha256": "45ca295903de2b61a1e3e8937e8a03f5b504ac3fcc1be87240b73935302f618b",
    "size": 3776,
    "enc": "text",
-   "repo": "files/data/audit_huizong.py"
+   "repo": "releases/v1.42.17/files/data/audit_huizong.py"
   },
   "data/audit_jiaguo.py": {
    "sha256": "bf3e670d64770e049515eca87cb020cca001674462c42f933f132aab5a02de0b",
    "size": 4155,
    "enc": "text",
-   "repo": "files/data/audit_jiaguo.py"
+   "repo": "releases/v1.42.17/files/data/audit_jiaguo.py"
   },
   "data/bank-drop.json": {
    "sha256": "aa3908cb4c8eaddd458b942c79ac1fcb12d62b0b4ad134246776cf2058df49e1",
    "size": 1178,
    "enc": "text",
-   "repo": "files/data/bank-drop.json"
+   "repo": "releases/v1.42.17/files/data/bank-drop.json"
   },
   "data/bank-level.json": {
    "sha256": "c932c6595221ebc0cf8fea9d3f23bb5d006352ce352ba7de6886370b085943ee",
    "size": 43396,
    "enc": "text",
-   "repo": "files/data/bank-level.json"
+   "repo": "releases/v1.42.17/files/data/bank-level.json"
   },
   "data/bank-tags.json": {
    "sha256": "5e7b7d4a1623393aed1c327a97e15536681175592c9dccdf71a5aabc5a4e85cf",
    "size": 469523,
    "enc": "text",
-   "repo": "files/data/bank-tags.json"
+   "repo": "releases/v1.42.17/files/data/bank-tags.json"
   },
   "data/bank_fix.py": {
    "sha256": "57d593fb9dfa632db5bfd2401eaf96d19882554e2aa849c276dc143a0fe580b5",
    "size": 5260,
    "enc": "text",
-   "repo": "files/data/bank_fix.py"
+   "repo": "releases/v1.42.17/files/data/bank_fix.py"
   },
   "data/bench_models.py": {
    "sha256": "04d21062972f285aa79a52560cdd13d9273b93f03e558d5c420fa7e2981fb5d4",
    "size": 5282,
    "enc": "text",
-   "repo": "files/data/bench_models.py"
+   "repo": "releases/v1.42.17/files/data/bench_models.py"
   },
   "data/bg.py": {
    "sha256": "b0accce99507fe1de4a55a5a7dfdc84040b7db766e0b3bdc6506900faa2fcf86",
    "size": 5325,
    "enc": "text",
-   "repo": "files/data/bg.py"
+   "repo": "releases/v1.42.17/files/data/bg.py"
   },
   "data/build.py": {
    "sha256": "5e4ed8f8d9627d4445093b8873c60f65ed7aa072e8c697c92a7b1dcb67783b81",
    "size": 3500,
    "enc": "text",
-   "repo": "files/data/build.py"
+   "repo": "releases/v1.42.17/files/data/build.py"
   },
   "data/caption.py": {
    "sha256": "437d1879fee1dcc8914b528cb9bdbe26df7c04cf75d36703d2a963b61215a380",
    "size": 11080,
    "enc": "text",
-   "repo": "files/data/caption.py"
+   "repo": "releases/v1.42.17/files/data/caption.py"
   },
   "data/changelog.jsonl": {
    "sha256": "07de2588c9dd3db1fc8b33b66bc712cf798749344f79f65cd439ba276c2b9c56",
    "size": 152648,
    "enc": "text",
-   "repo": "files/data/changelog.jsonl"
+   "repo": "releases/v1.42.17/files/data/changelog.jsonl"
   },
   "data/classics-unified.json": {
    "sha256": "6dcd375d8384fb2177ff2c5f25ef940b84c6b0df926d91671f756e669caec745",
    "size": 75799,
    "enc": "text",
-   "repo": "files/data/classics-unified.json"
+   "repo": "releases/v1.42.17/files/data/classics-unified.json"
   },
   "data/classics.py": {
    "sha256": "569d8e4de9b72c0d553d35b9e3786b4fd0605889faf23098caba71a22fb8863d",
    "size": 10990,
    "enc": "text",
-   "repo": "files/data/classics.py"
+   "repo": "releases/v1.42.17/files/data/classics.py"
   },
   "data/clean.py": {
    "sha256": "efdac9e276bf0dfc6a72b95e708f1f7e16e81a07de09cc912c951b5436b8c8de",
    "size": 6274,
    "enc": "text",
-   "repo": "files/data/clean.py"
+   "repo": "releases/v1.42.17/files/data/clean.py"
   },
   "data/dedup.py": {
    "sha256": "753479a71c0aec680b711924905961cb96754656aca65f639115f6ff178747e8",
    "size": 3808,
    "enc": "text",
-   "repo": "files/data/dedup.py"
+   "repo": "releases/v1.42.17/files/data/dedup.py"
   },
   "data/demo-pick.json": {
    "sha256": "6a7b320943ebc7de99748e2e622999cd2c455ef795500349b68f81e1b49eb3aa",
    "size": 4065,
    "enc": "text",
-   "repo": "files/data/demo-pick.json"
+   "repo": "releases/v1.42.17/files/data/demo-pick.json"
   },
   "data/douyin-unified.json": {
    "sha256": "cf0d148ee9659e979f42ee19d9262ecca5d9f3f588159fa2b6b0d256f769aceb",
    "size": 28393,
    "enc": "text",
-   "repo": "files/data/douyin-unified.json"
+   "repo": "releases/v1.42.17/files/data/douyin-unified.json"
   },
   "data/expl-fix.json": {
    "sha256": "d81adc65c0f1ff5de6936d9a30032339ec40dd4c0e96af11087a4a0861525144",
    "size": 21379,
    "enc": "text",
-   "repo": "files/data/expl-fix.json"
+   "repo": "releases/v1.42.17/files/data/expl-fix.json"
   },
   "data/facts-sample.json": {
    "sha256": "2acef1c9f6d2c805d06caccac99e3c9aa0569173d5b41338242e67d735c6b684",
    "size": 7891,
    "enc": "text",
-   "repo": "files/data/facts-sample.json"
+   "repo": "releases/v1.42.17/files/data/facts-sample.json"
   },
   "data/facts-unified.json": {
    "sha256": "88be5855d5e9d87afd8f113162e24b6f3b90b0cde0f3a576b7eb7d384e55cb15",
    "size": 71456,
    "enc": "text",
-   "repo": "files/data/facts-unified.json"
+   "repo": "releases/v1.42.17/files/data/facts-unified.json"
   },
   "data/facts.py": {
    "sha256": "c8911b744d2be1fc7e1d81555881be132fc363e79e06da2ffea34244b5708338",
    "size": 23687,
    "enc": "text",
-   "repo": "files/data/facts.py"
+   "repo": "releases/v1.42.17/files/data/facts.py"
   },
   "data/ffutil.py": {
    "sha256": "62ff7fe51b430e905fb49a3e4afbcfc03c690f0d995d0807aea653bdf5d8fa12",
    "size": 1521,
    "enc": "text",
-   "repo": "files/data/ffutil.py"
+   "repo": "releases/v1.42.17/files/data/ffutil.py"
   },
   "data/fix-batch.json": {
    "sha256": "92bb6fa6351f5c0a31a286b48cf781afba321a1581a2ef3ac6bbcdfd4c06dcb5",
    "size": 10886,
    "enc": "text",
-   "repo": "files/data/fix-batch.json"
+   "repo": "releases/v1.42.17/files/data/fix-batch.json"
   },
   "data/fix-done-1.json": {
    "sha256": "b985e871ec63811370af75c14a70872a25d06cd34568377febac0c0449af456a",
    "size": 18538,
    "enc": "text",
-   "repo": "files/data/fix-done-1.json"
+   "repo": "releases/v1.42.17/files/data/fix-done-1.json"
   },
   "data/fix-done-2.json": {
    "sha256": "dffe2df8efcd3a812780066054a5103e70e8c4345aa8b16b4298ef601d67db21",
    "size": 17236,
    "enc": "text",
-   "repo": "files/data/fix-done-2.json"
+   "repo": "releases/v1.42.17/files/data/fix-done-2.json"
   },
   "data/fix-done-3.json": {
    "sha256": "03250f81ba38d6ed359f3be5ff44d776a001f568ebbcc898c4261fb99e1e1886",
    "size": 12276,
    "enc": "text",
-   "repo": "files/data/fix-done-3.json"
+   "repo": "releases/v1.42.17/files/data/fix-done-3.json"
   },
   "data/fix_expl.py": {
    "sha256": "d9e5a72bc1cde77776d0ba6de6db57e2ec291ab4826dfe3304afbb3a9f0faf85",
    "size": 3710,
    "enc": "text",
-   "repo": "files/data/fix_expl.py"
+   "repo": "releases/v1.42.17/files/data/fix_expl.py"
   },
   "data/gen_options.py": {
    "sha256": "289ab4d78d1d4b61ee92cee3548c58f646e869f1c0882d31d1223fb84bc17e79",
    "size": 3222,
    "enc": "text",
-   "repo": "files/data/gen_options.py"
+   "repo": "releases/v1.42.17/files/data/gen_options.py"
   },
   "data/gen_thumbs.py": {
    "sha256": "13b6e30ed77f521ddb611b1129f358811ee64c667d0f4ac06a77573b5b51c5f7",
    "size": 3816,
    "enc": "text",
-   "repo": "files/data/gen_thumbs.py"
+   "repo": "releases/v1.42.17/files/data/gen_thumbs.py"
   },
   "data/grab-disputed.json": {
    "sha256": "c97269f5648087743adec2a9ae133bbb0aab172641f46e0cf46e9d435692c1af",
    "size": 749,
    "enc": "text",
-   "repo": "files/data/grab-disputed.json"
+   "repo": "releases/v1.42.17/files/data/grab-disputed.json"
   },
   "data/grab-dropped.json": {
    "sha256": "44b190318d470722e82cd167f2060ad4704e931ef7c15b18e7c6b80fd2ff2193",
    "size": 2689,
    "enc": "text",
-   "repo": "files/data/grab-dropped.json"
+   "repo": "releases/v1.42.17/files/data/grab-dropped.json"
   },
   "data/grab.py": {
    "sha256": "61ba18e1dbe7ac1ccba3ed9bc33b489b45415638239476ae3e4730aedcc49db7",
    "size": 26358,
    "enc": "text",
-   "repo": "files/data/grab.py"
+   "repo": "releases/v1.42.17/files/data/grab.py"
   },
   "data/huizong-audit.json": {
    "sha256": "4c3caf8e0383ec91661f318d8ecfd3a8c4aa5bee76464cb8ab7147a34a5fe1df",
    "size": 15480,
    "enc": "text",
-   "repo": "files/data/huizong-audit.json"
+   "repo": "releases/v1.42.17/files/data/huizong-audit.json"
   },
   "data/huizong-bank.json": {
    "sha256": "0147ab192dcc2dd3a8963786965dd9dc699366735aca4a527f8afe6de99a1c35",
    "size": 360955,
    "enc": "text",
-   "repo": "files/data/huizong-bank.json"
+   "repo": "releases/v1.42.17/files/data/huizong-bank.json"
   },
   "data/huizong-opts.json": {
    "sha256": "e43d9f966c863539c0d185fe922fee6ebcb22ec0ee72a9236f78b1bbfa363c37",
    "size": 220979,
    "enc": "text",
-   "repo": "files/data/huizong-opts.json"
+   "repo": "releases/v1.42.17/files/data/huizong-opts.json"
   },
   "data/huizong-raw.json": {
    "sha256": "a5ee152e91352b5738ab48464051327d3719b053c9bf10679f2764d1373f39a2",
    "size": 608295,
    "enc": "text",
-   "repo": "files/data/huizong-raw.json"
+   "repo": "releases/v1.42.17/files/data/huizong-raw.json"
   },
   "data/huizong-unified.json": {
    "sha256": "477a77721eca142706ac1abebeb593a19bee856eaf63362f7fe949f619c8a7b8",
    "size": 592806,
    "enc": "text",
-   "repo": "files/data/huizong-unified.json"
+   "repo": "releases/v1.42.17/files/data/huizong-unified.json"
   },
   "data/icon.ico": {
    "sha256": "2d1743a39f2440a5b684d8cb0e672719cdbe55ec34e85faf559699084e788045",
    "size": 27914,
    "enc": "b64",
-   "repo": "files/data/icon.ico.b64"
+   "repo": "releases/v1.42.17/files/data/icon.ico.b64"
   },
   "data/import_huizong.py": {
    "sha256": "5e7f116a1f9d5ffa540fad4d0e9f5df49442d68f4953613050f90bf7d0af0beb",
    "size": 9406,
    "enc": "text",
-   "repo": "files/data/import_huizong.py"
+   "repo": "releases/v1.42.17/files/data/import_huizong.py"
   },
   "data/import_jiaguo.py": {
    "sha256": "8e1e6d2ce6f326f897a608a0b3c70b59206f718add42a4bef7409235a479df11",
    "size": 14228,
    "enc": "text",
-   "repo": "files/data/import_jiaguo.py"
+   "repo": "releases/v1.42.17/files/data/import_jiaguo.py"
   },
   "data/import_k12.py": {
    "sha256": "ce442158480d7c905e52783e45f37d7a6a65448a080158a56381e832f6c3811a",
    "size": 6223,
    "enc": "text",
-   "repo": "files/data/import_k12.py"
+   "repo": "releases/v1.42.17/files/data/import_k12.py"
   },
   "data/import_mh.py": {
    "sha256": "77376db8c5a521f97649538096f655606a707e41997d78a545e2382c1cd8aebc",
    "size": 4811,
    "enc": "text",
-   "repo": "files/data/import_mh.py"
+   "repo": "releases/v1.42.17/files/data/import_mh.py"
   },
   "data/importer.py": {
    "sha256": "258dfc5d08e883fd012cec3a563098880e36d8004bb946221d115ee147bbac0c",
    "size": 4709,
    "enc": "text",
-   "repo": "files/data/importer.py"
+   "repo": "releases/v1.42.17/files/data/importer.py"
   },
   "data/jiaguo-audit.json": {
    "sha256": "e2ad0f85c63ad0d7ec3490c4e6d7e9bc9a4560f0b1895b23c4975ad45ff2f7db",
    "size": 7037,
    "enc": "text",
-   "repo": "files/data/jiaguo-audit.json"
+   "repo": "releases/v1.42.17/files/data/jiaguo-audit.json"
   },
   "data/jiaguo-bank.json": {
    "sha256": "9e27a8ec8b100e62b00716cea1fb86bf22a68048750411c6bc64243169a96cd2",
    "size": 70009,
    "enc": "text",
-   "repo": "files/data/jiaguo-bank.json"
+   "repo": "releases/v1.42.17/files/data/jiaguo-bank.json"
   },
   "data/jiaguo-opts.json": {
    "sha256": "18e9a7f08b9bdb01447313546bad74fcf4c9bc18289cf91cfe20729015f29acc",
    "size": 69881,
    "enc": "text",
-   "repo": "files/data/jiaguo-opts.json"
+   "repo": "releases/v1.42.17/files/data/jiaguo-opts.json"
   },
   "data/jiaguo-raw.json": {
    "sha256": "0414d58d0b90c4d6551c709abdede6ed251c411325be7a522db2ce67b1759650",
    "size": 136919,
    "enc": "text",
-   "repo": "files/data/jiaguo-raw.json"
+   "repo": "releases/v1.42.17/files/data/jiaguo-raw.json"
   },
   "data/jiaguo-unified.json": {
    "sha256": "c704906c301beaa6f75c495cf9d634bd186785ce52743d68e47861c844d8d97e",
    "size": 200106,
    "enc": "text",
-   "repo": "files/data/jiaguo-unified.json"
+   "repo": "releases/v1.42.17/files/data/jiaguo-unified.json"
   },
   "data/judge-bank.json": {
    "sha256": "0b20d6e7b94cef7fc9dc3ab1e89c32ae55ad5cb2507ccfc28754f2fdd346742d",
    "size": 517614,
    "enc": "text",
-   "repo": "files/data/judge-bank.json"
+   "repo": "releases/v1.42.17/files/data/judge-bank.json"
   },
   "data/k12-bank.json": {
    "sha256": "ee2d20f58696e7a04a9932b9cdb06f82e56a9f50e188b8c3015a3e6663d77859",
    "size": 734224,
    "enc": "text",
-   "repo": "files/data/k12-bank.json"
+   "repo": "releases/v1.42.17/files/data/k12-bank.json"
   },
   "data/k12-unified.json": {
    "sha256": "c56d6c882338188e9be5508afe37a66d2c2412e2abc346822bf7a6d90b64df54",
    "size": 999758,
    "enc": "text",
-   "repo": "files/data/k12-unified.json"
+   "repo": "releases/v1.42.17/files/data/k12-unified.json"
   },
   "data/launch.py": {
    "sha256": "7112eba039c1f84da7c59a056e5d5027a2e8db13ad7bb70aee816576f5839fb8",
    "size": 10338,
    "enc": "text",
-   "repo": "files/data/launch.py"
+   "repo": "releases/v1.42.17/files/data/launch.py"
   },
   "data/ledger.py": {
    "sha256": "74cc3776df69811df900bdbbcdcbc37d29227d4d241d40301ed1889581c9258c",
    "size": 7660,
    "enc": "text",
-   "repo": "files/data/ledger.py"
+   "repo": "releases/v1.42.17/files/data/ledger.py"
   },
   "data/level.py": {
    "sha256": "7b7db34bd2083402b53256194e8d4089267c03c20da65c51be981581fa1b0ce4",
    "size": 4844,
    "enc": "text",
-   "repo": "files/data/level.py"
+   "repo": "releases/v1.42.17/files/data/level.py"
   },
   "data/libai-unified.json": {
    "sha256": "1c85b845cb3cfb6b999cd84f3ead859920e5ab869b09ab3607f7f56fb9605154",
    "size": 14504,
    "enc": "text",
-   "repo": "files/data/libai-unified.json"
+   "repo": "releases/v1.42.17/files/data/libai-unified.json"
   },
   "data/make_cover.py": {
    "sha256": "b4b0d37372753d298dc4c306d5dc77d551562d23352199e384ace69713d889dc",
    "size": 6424,
    "enc": "text",
-   "repo": "files/data/make_cover.py"
+   "repo": "releases/v1.42.17/files/data/make_cover.py"
   },
   "data/make_frames.py": {
    "sha256": "3776a574187369a47852a42d75cf4ebab24b91158905aa234e3b4426457d65e1",
    "size": 25068,
    "enc": "text",
-   "repo": "files/data/make_frames.py"
+   "repo": "releases/v1.42.17/files/data/make_frames.py"
   },
   "data/make_gallery.py": {
    "sha256": "4422ea48b33eef6e2cc5a65600c145b293bab8051bd54140d345da446c0406a5",
    "size": 3448,
    "enc": "text",
-   "repo": "files/data/make_gallery.py"
+   "repo": "releases/v1.42.17/files/data/make_gallery.py"
   },
   "data/make_sfx.py": {
    "sha256": "bc0e630ea127b1bf889df2211ce55446751d5149a51474e863bbbd5e32093bc4",
    "size": 1970,
    "enc": "text",
-   "repo": "files/data/make_sfx.py"
+   "repo": "releases/v1.42.17/files/data/make_sfx.py"
   },
   "data/make_shortcut.py": {
    "sha256": "4dcf5aa8045621df93e562fee1acfcc48c584e7deba80c85972cc4e9006b375b",
    "size": 3006,
    "enc": "text",
-   "repo": "files/data/make_shortcut.py"
+   "repo": "releases/v1.42.17/files/data/make_shortcut.py"
   },
   "data/make_stems.py": {
    "sha256": "2ab581c683b6b1c56b61d144b7a9da43889c4aeef7e056e326889a5bafdc2ae1",
    "size": 15148,
    "enc": "text",
-   "repo": "files/data/make_stems.py"
+   "repo": "releases/v1.42.17/files/data/make_stems.py"
   },
   "data/make_topic.py": {
    "sha256": "7796fee4c49707c0cb231f193120c3ffc0efd9bbe6c76307bea74a8415c0ccf9",
    "size": 76782,
    "enc": "text",
-   "repo": "files/data/make_topic.py"
+   "repo": "releases/v1.42.17/files/data/make_topic.py"
   },
   "data/make_video.py": {
    "sha256": "261a946aae2428a55bbd96e71eb4b9c8016e84573332073f659f9c4b1a67696c",
    "size": 16190,
    "enc": "text",
-   "repo": "files/data/make_video.py"
+   "repo": "releases/v1.42.17/files/data/make_video.py"
   },
   "data/make_voices.py": {
    "sha256": "a516c93c73768f34d235e2e3e49a512ea5682e862104793c6d693d06287a18f9",
    "size": 2891,
    "enc": "text",
-   "repo": "files/data/make_voices.py"
+   "repo": "releases/v1.42.17/files/data/make_voices.py"
   },
   "data/merge.py": {
    "sha256": "cefea89d36705c6d752acbe0a22049c262898582e3324797d5e5f3ef93b5061a",
    "size": 4444,
    "enc": "text",
-   "repo": "files/data/merge.py"
+   "repo": "releases/v1.42.17/files/data/merge.py"
   },
   "data/merge_huizong.py": {
    "sha256": "21423fe11579ce40c37b3870caeca99fbe72db61cceb1eba3050d167a6e3f45f",
    "size": 13290,
    "enc": "text",
-   "repo": "files/data/merge_huizong.py"
+   "repo": "releases/v1.42.17/files/data/merge_huizong.py"
   },
   "data/merge_jiaguo.py": {
    "sha256": "a8f9b394a26e871f27f9ec8793b31b47718271fb0174fbc5f29ace3c6f367d2a",
    "size": 2776,
    "enc": "text",
-   "repo": "files/data/merge_jiaguo.py"
+   "repo": "releases/v1.42.17/files/data/merge_jiaguo.py"
   },
   "data/merge_mh.py": {
    "sha256": "e7611d33fcbb8e4e60b035e8f403c6443a31a38cee5a749915a5de431378ee58",
    "size": 3923,
    "enc": "text",
-   "repo": "files/data/merge_mh.py"
+   "repo": "releases/v1.42.17/files/data/merge_mh.py"
   },
   "data/merge_song.py": {
    "sha256": "de8c2bd36cc10f486e20299b5c55674543706aa38291413c1f9cd45fed042f96",
    "size": 4956,
    "enc": "text",
-   "repo": "files/data/merge_song.py"
+   "repo": "releases/v1.42.17/files/data/merge_song.py"
   },
   "data/mh-bank.json": {
    "sha256": "c3520d3d61538252ec1dbacb09df605a15aa1244e808aa9ad79eafaf6a494ffc",
    "size": 543619,
    "enc": "text",
-   "repo": "files/data/mh-bank.json"
+   "repo": "releases/v1.42.17/files/data/mh-bank.json"
   },
   "data/mh-demo.json": {
    "sha256": "cd636508a513e04411bd71d514a6e4651ea330f2c0e83b3903a106a31e2014c2",
    "size": 3981,
    "enc": "text",
-   "repo": "files/data/mh-demo.json"
+   "repo": "releases/v1.42.17/files/data/mh-demo.json"
   },
   "data/mh-sample.json": {
    "sha256": "215f3b5675341917e03bf6d855231ad4044b937727c9ce7d6f6454b378be04a0",
    "size": 7648,
    "enc": "text",
-   "repo": "files/data/mh-sample.json"
+   "repo": "releases/v1.42.17/files/data/mh-sample.json"
   },
   "data/mh-unified.json": {
    "sha256": "3f1cc62ccc1c2426002ad5a5e8ec233b09532f34f8810861b112230b8f53c419",
    "size": 687651,
    "enc": "text",
-   "repo": "files/data/mh-unified.json"
+   "repo": "releases/v1.42.17/files/data/mh-unified.json"
   },
   "data/motifs.py": {
    "sha256": "70935f6a6c07ddfd3414cba160ee2ccde4b50889d226ae7f22f7822154f13a2d",
    "size": 18926,
    "enc": "text",
-   "repo": "files/data/motifs.py"
+   "repo": "releases/v1.42.17/files/data/motifs.py"
   },
   "data/net.py": {
    "sha256": "d2871dbbec2eb2536b92093bd6c9fb519f00ab02fcc7a0a178ce1f5e1f8a377d",
    "size": 2973,
    "enc": "text",
-   "repo": "files/data/net.py"
+   "repo": "releases/v1.42.17/files/data/net.py"
   },
   "data/opening.py": {
    "sha256": "cd73fb5d101602b4f6a3137042ec73b17d1a424d6d936376c3ddc74f86dcc0ea",
    "size": 7562,
    "enc": "text",
-   "repo": "files/data/opening.py"
+   "repo": "releases/v1.42.17/files/data/opening.py"
   },
   "data/parse_huizong.py": {
    "sha256": "0ee4533c3879c8e87c4eeb4580c9dcdf028e8145fd40989d4e9f213809fd385d",
    "size": 4097,
    "enc": "text",
-   "repo": "files/data/parse_huizong.py"
+   "repo": "releases/v1.42.17/files/data/parse_huizong.py"
   },
   "data/parse_jiaguo.py": {
    "sha256": "79a17ac572a0325a538ea8a7fae7dcdb017a2a00a2703c6c606cbd7bd1bbb3aa",
    "size": 6699,
    "enc": "text",
-   "repo": "files/data/parse_jiaguo.py"
+   "repo": "releases/v1.42.17/files/data/parse_jiaguo.py"
   },
   "data/pick.py": {
    "sha256": "ae8d4aacd40081be04bb580a6e2663706eb307e80e51b817b5930d46e4f5848a",
    "size": 68239,
    "enc": "text",
-   "repo": "files/data/pick.py"
+   "repo": "releases/v1.42.17/files/data/pick.py"
   },
   "data/pick_worker.py": {
    "sha256": "9b351793f8501c62a33c2c840fd0b3cf374f2e37d94b68fee0b5aadcadb669ec",
    "size": 9726,
    "enc": "text",
-   "repo": "files/data/pick_worker.py"
+   "repo": "releases/v1.42.17/files/data/pick_worker.py"
   },
   "data/pickdir.ps1": {
    "sha256": "e2c1619031db01daf31f9755d4cc1d79e8e63c416c4b2dafb450b3142ecbfa92",
    "size": 420,
    "enc": "text",
-   "repo": "files/data/pickdir.ps1"
+   "repo": "releases/v1.42.17/files/data/pickdir.ps1"
   },
   "data/pipeline.py": {
    "sha256": "ec54c71c1b6e02336ba821c76fdb7126adb100423cf64e40777630a8b4f88deb",
    "size": 11641,
    "enc": "text",
-   "repo": "files/data/pipeline.py"
+   "repo": "releases/v1.42.17/files/data/pipeline.py"
   },
   "data/poem-check.json": {
    "sha256": "b72b66222e7efbb69f0307167e98fffcf7ea361e3b850b4a56430e6222415e18",
    "size": 12590,
    "enc": "text",
-   "repo": "files/data/poem-check.json"
+   "repo": "releases/v1.42.17/files/data/poem-check.json"
   },
   "data/poem-line-check.json": {
    "sha256": "00a2173c7e5b55f6f113968dcb5999f503cb64524c8c0664202842b22c712ee0",
    "size": 6726,
    "enc": "text",
-   "repo": "files/data/poem-line-check.json"
+   "repo": "releases/v1.42.17/files/data/poem-line-check.json"
   },
   "data/poem-unified.json": {
    "sha256": "74f6ca03dec32a696917bafb6dcad2987e34e5228dcf3591b3c678e3c22d6691",
    "size": 84990,
    "enc": "text",
-   "repo": "files/data/poem-unified.json"
+   "repo": "releases/v1.42.17/files/data/poem-unified.json"
   },
   "data/poem_expl.py": {
    "sha256": "7abb5d472869a94b6b7851dadc4e11a37ae35910ee05a9f273d8c2ada22476dc",
    "size": 6771,
    "enc": "text",
-   "repo": "files/data/poem_expl.py"
+   "repo": "releases/v1.42.17/files/data/poem_expl.py"
   },
   "data/poem_gen.py": {
    "sha256": "c9a68fab5fa1e78c1a976ae9ca557c8b62e3f96a5636199446c2b2d1d44e2916",
    "size": 18148,
    "enc": "text",
-   "repo": "files/data/poem_gen.py"
+   "repo": "releases/v1.42.17/files/data/poem_gen.py"
   },
   "data/point_dedup.py": {
    "sha256": "5f52a9de193a911ccb29a7663ad69ce6881ca32b3808495dc2145c025fa05751",
    "size": 7428,
    "enc": "text",
-   "repo": "files/data/point_dedup.py"
+   "repo": "releases/v1.42.17/files/data/point_dedup.py"
   },
   "data/quiz-bank.json": {
    "sha256": "20b5723c768f51c1137135473a57f129f3dfce8545b867c97d37c3fea50285d1",
    "size": 1971407,
    "enc": "text",
-   "repo": "files/data/quiz-bank.json"
+   "repo": "releases/v1.42.17/files/data/quiz-bank.json"
   },
   "data/render_themes.py": {
    "sha256": "da812e3844fa74941b13a9627d567958d260e94d3d0e123010fe0d72b8363b79",
    "size": 6193,
    "enc": "text",
-   "repo": "files/data/render_themes.py"
+   "repo": "releases/v1.42.17/files/data/render_themes.py"
   },
   "data/rescue-opts.json": {
    "sha256": "d91e8bd25fa55bfca7bea04bcb742810cee528138c537729b522e726a1e907fa",
    "size": 8597,
    "enc": "text",
-   "repo": "files/data/rescue-opts.json"
+   "repo": "releases/v1.42.17/files/data/rescue-opts.json"
   },
   "data/rescue-unified.json": {
    "sha256": "5964ac49aedf638f0be2c78ed6dd8d6f963509ce1794013b85a7c1ec0a15ba53",
    "size": 18107,
    "enc": "text",
-   "repo": "files/data/rescue-unified.json"
+   "repo": "releases/v1.42.17/files/data/rescue-unified.json"
   },
   "data/rescue.py": {
    "sha256": "c7e2d47987eb698f3deff70724f0776556ccb2f09df7242644b92f6119f98a0e",
    "size": 15111,
    "enc": "text",
-   "repo": "files/data/rescue.py"
+   "repo": "releases/v1.42.17/files/data/rescue.py"
   },
   "data/retry_huizong.py": {
    "sha256": "9095941aaadeeff889ff2b6d326b17c3fb04876d98092140b0aa88e39b5fdbbc",
    "size": 3228,
    "enc": "text",
-   "repo": "files/data/retry_huizong.py"
+   "repo": "releases/v1.42.17/files/data/retry_huizong.py"
   },
   "data/retry_single.py": {
    "sha256": "f6714ea4518b8b9dc20437df662bd7c66802373a7a28eb4b96240b52a8df7cfe",
    "size": 2522,
    "enc": "text",
-   "repo": "files/data/retry_single.py"
+   "repo": "releases/v1.42.17/files/data/retry_single.py"
   },
   "data/server.py": {
    "sha256": "3e50f7c43680887a3f6adb8b24853763f8c153a32f0a8d9e929524a27d64c9ff",
    "size": 86301,
    "enc": "text",
-   "repo": "files/data/server.py"
+   "repo": "releases/v1.42.17/files/data/server.py"
   },
   "data/settings.py": {
    "sha256": "2453576978059a2dec3aa8e2b4d85f6c44459f67296e898597d5a3e6f30f3b9a",
    "size": 2214,
    "enc": "text",
-   "repo": "files/data/settings.py"
+   "repo": "releases/v1.42.17/files/data/settings.py"
   },
   "data/shot_py.py": {
    "sha256": "a499dcc737202d2b919e2e696be59c36acedc8fd28ee7bb659ef0264b066ded1",
    "size": 17964,
    "enc": "text",
-   "repo": "files/data/shot_py.py"
+   "repo": "releases/v1.42.17/files/data/shot_py.py"
   },
   "data/song-bank.json": {
    "sha256": "2504f87c13c8d7ae5e6d07ac56f5ea6832607b00fdc6afffa2515a427f48c956",
    "size": 44471,
    "enc": "text",
-   "repo": "files/data/song-bank.json"
+   "repo": "releases/v1.42.17/files/data/song-bank.json"
   },
   "data/song-cn.json": {
    "sha256": "1f728508f3e36ae8e829f8c11bbc0a19b913c0e2a13686d2d6804f397aa075fa",
    "size": 7440,
    "enc": "text",
-   "repo": "files/data/song-cn.json"
+   "repo": "releases/v1.42.17/files/data/song-cn.json"
   },
   "data/song-sample.json": {
    "sha256": "44f16c7d6de957f17b94a46e4e33373ffd2947d2747aea884896e69361199adc",
    "size": 6086,
    "enc": "text",
-   "repo": "files/data/song-sample.json"
+   "repo": "releases/v1.42.17/files/data/song-sample.json"
   },
   "data/song-unified.json": {
    "sha256": "29667a5419dc1a02edaedde41c9d021a9489cc425a5ec26c166692d27a013696",
    "size": 112495,
    "enc": "text",
-   "repo": "files/data/song-unified.json"
+   "repo": "releases/v1.42.17/files/data/song-unified.json"
   },
   "data/song_cn.py": {
    "sha256": "80cf2896a1a2ca21603ded57610ae94b6f71a465e1655536d5e48f638c02b0bf",
    "size": 4373,
    "enc": "text",
-   "repo": "files/data/song_cn.py"
+   "repo": "releases/v1.42.17/files/data/song_cn.py"
   },
   "data/song_gen.py": {
    "sha256": "46dd8e84f177d94e6ad2e070c5347966ae00b8e79c458b919c3fe9484618ed01",
    "size": 7927,
    "enc": "text",
-   "repo": "files/data/song_gen.py"
+   "repo": "releases/v1.42.17/files/data/song_gen.py"
   },
   "data/song_wiki.py": {
    "sha256": "8beedcdd443075e8463200ce2767f57828a1ac796367ba95b7e71c208e109335",
    "size": 6908,
    "enc": "text",
-   "repo": "files/data/song_wiki.py"
+   "repo": "releases/v1.42.17/files/data/song_wiki.py"
   },
   "data/step_wrap.py": {
    "sha256": "45ebd356d2aa8f763bf0443d88dc6256f98a48dd015d745b5ca9c8030d2a94f7",
    "size": 679,
    "enc": "text",
-   "repo": "files/data/step_wrap.py"
+   "repo": "releases/v1.42.17/files/data/step_wrap.py"
   },
   "data/tag_bank.py": {
    "sha256": "03981b52958f82656f7f25cc84c4a765c4aa56aecbc16b0a17a3ca9cdc9390b1",
    "size": 13566,
    "enc": "text",
-   "repo": "files/data/tag_bank.py"
+   "repo": "releases/v1.42.17/files/data/tag_bank.py"
   },
   "data/taste.py": {
    "sha256": "deeeec00ecbb48520c5d51529304720ecf13ad658eee166c65966da20fb145cd",
    "size": 6043,
    "enc": "text",
-   "repo": "files/data/taste.py"
+   "repo": "releases/v1.42.17/files/data/taste.py"
   },
   "data/themes.html": {
    "sha256": "471fd315602b0415b6174f933fddb5a3620e8083a98afaf4d926b57b96e59ffe",
    "size": 4899,
    "enc": "text",
-   "repo": "files/data/themes.html"
+   "repo": "releases/v1.42.17/files/data/themes.html"
   },
   "data/themes.py": {
    "sha256": "98142899633d405c30605464e40f3b42ebd356d40e566daa6d2914c7b402955e",
    "size": 13654,
    "enc": "text",
-   "repo": "files/data/themes.py"
+   "repo": "releases/v1.42.17/files/data/themes.py"
   },
   "data/topic-unified.json": {
    "sha256": "740cdeb172df2bff229bdafd968e6a2e860e985c7b42e337ecdd655b3eb080ef",
    "size": 840097,
    "enc": "text",
-   "repo": "files/data/topic-unified.json"
+   "repo": "releases/v1.42.17/files/data/topic-unified.json"
   },
   "data/ui.html": {
    "sha256": "5df5fff6baa2358e8006b50334a1dd1cc16f9c0aa41040337766ad2b72ac2baa",
    "size": 109809,
    "enc": "text",
-   "repo": "files/data/ui.html"
+   "repo": "releases/v1.42.17/files/data/ui.html"
   },
   "data/unified.json": {
    "sha256": "9d64ec08d6bdfd4ed3c5adb6db9ea887ef206b89ee7b91be38888c33192a94c8",
    "size": 2233671,
    "enc": "text",
-   "repo": "files/data/unified.json"
+   "repo": "releases/v1.42.17/files/data/unified.json"
   },
   "data/updater.py": {
-   "sha256": "2550bc3afc04780296b33aebad39a4cd283b71f0797dd0b891a6e3fe98d28d1c",
-   "size": 11936,
+   "sha256": "a7ddec90ec3bb41487600943766a176f27629ac00818701b2481ad70e0872bc8",
+   "size": 13369,
    "enc": "text",
-   "repo": "files/data/updater.py"
+   "repo": "releases/v1.42.17/files/data/updater.py"
   },
   "data/version.py": {
    "sha256": "50f5318c239951be431c416b87afa556b01704d91b99478c1f30bedb3154623c",
    "size": 3811,
    "enc": "text",
-   "repo": "files/data/version.py"
+   "repo": "releases/v1.42.17/files/data/version.py"
   },
   "data/video-quiz.json": {
    "sha256": "5ed6eb8788fd4c7a065259f5a7ab95addc0f7397f2c65e698738ea7f06319705",
    "size": 1381,
    "enc": "text",
-   "repo": "files/data/video-quiz.json"
+   "repo": "releases/v1.42.17/files/data/video-quiz.json"
   },
   "data/worker_daemon.py": {
    "sha256": "f209165ed709a99aa173f864bf56a1fa325930e53c49511c6d3ea699b9297ebc",
    "size": 5190,
    "enc": "text",
-   "repo": "files/data/worker_daemon.py"
+   "repo": "releases/v1.42.17/files/data/worker_daemon.py"
   },
   "data/previews/shot/chalkboard.png": {
    "sha256": "47725a5c8bc60a5c59357a5768e7167179502b965dfdda11e6351548a06c5365",
    "size": 148856,
    "enc": "b64",
-   "repo": "files/data/previews/shot/chalkboard.png.b64"
+   "repo": "releases/v1.42.17/files/data/previews/shot/chalkboard.png.b64"
   },
   "data/previews/shot/doodle.png": {
    "sha256": "0fcfa506048a0f144ad326c8f645dd36edcb0094e72353e7ca4b10951142a6e0",
    "size": 160790,
    "enc": "b64",
-   "repo": "files/data/previews/shot/doodle.png.b64"
+   "repo": "releases/v1.42.17/files/data/previews/shot/doodle.png.b64"
   },
   "data/previews/shot/gufeng.png": {
    "sha256": "b2b1188ee5d498d11917e021d93ba855d6ae162be7831c6d7cc78e28be7e8df7",
    "size": 148944,
    "enc": "b64",
-   "repo": "files/data/previews/shot/gufeng.png.b64"
+   "repo": "releases/v1.42.17/files/data/previews/shot/gufeng.png.b64"
   },
   "data/previews/shot/ink.png": {
    "sha256": "94cf3d6d09003650ffd98a8719cdb51039d2b8bf1d759cf751889781d29439f2",
    "size": 326544,
    "enc": "b64",
-   "repo": "files/data/previews/shot/ink.png.b64"
+   "repo": "releases/v1.42.17/files/data/previews/shot/ink.png.b64"
   },
   "data/previews/shot/neumorph.png": {
    "sha256": "866fa6f59c4aa7ae4ed5bd1a562fbb1961324d50d8096b4d3bcdb5d0c92a7352",
    "size": 391515,
    "enc": "b64",
-   "repo": "files/data/previews/shot/neumorph.png.b64"
+   "repo": "releases/v1.42.17/files/data/previews/shot/neumorph.png.b64"
   },
   "data/previews/shot/nianhua.png": {
    "sha256": "7d89e2850397eb6567e8885e3401595d9f0902464480c8778ed33d973947821a",
    "size": 130106,
    "enc": "b64",
-   "repo": "files/data/previews/shot/nianhua.png.b64"
+   "repo": "releases/v1.42.17/files/data/previews/shot/nianhua.png.b64"
   },
   "data/previews/shot/papercraft.png": {
    "sha256": "691d19333ad1fa118e8cfc1201ca1420b286a8fb8402d80575e57f97118eea09",
    "size": 125827,
    "enc": "b64",
-   "repo": "files/data/previews/shot/papercraft.png.b64"
+   "repo": "releases/v1.42.17/files/data/previews/shot/papercraft.png.b64"
   },
   "data/previews/shot/swiss.png": {
    "sha256": "3caf55ce68082b9440a79637ca7d1fc3ea8c0056efea65dcba957be43c732c5d",
    "size": 115067,
    "enc": "b64",
-   "repo": "files/data/previews/shot/swiss.png.b64"
+   "repo": "releases/v1.42.17/files/data/previews/shot/swiss.png.b64"
   },
   "data/previews/thumb/chalkboard.jpg": {
    "sha256": "6edc20c5d76120b22656f00ec7850ae1be21a60e86e8e0fe9528ae6c83fe9625",
    "size": 17582,
    "enc": "b64",
-   "repo": "files/data/previews/thumb/chalkboard.jpg.b64"
+   "repo": "releases/v1.42.17/files/data/previews/thumb/chalkboard.jpg.b64"
   },
   "data/previews/thumb/doodle.jpg": {
    "sha256": "9b1a9f2f938a3389ff443fa4b20730be4a7d803c1c638a4cb3c1d7ab49f42335",
    "size": 20604,
    "enc": "b64",
-   "repo": "files/data/previews/thumb/doodle.jpg.b64"
+   "repo": "releases/v1.42.17/files/data/previews/thumb/doodle.jpg.b64"
   },
   "data/previews/thumb/gufeng.jpg": {
    "sha256": "d59e42c08c92fac1ffafc50e1bb608c54c8d034861e6dc94ed90c08fbc887efc",
    "size": 14017,
    "enc": "b64",
-   "repo": "files/data/previews/thumb/gufeng.jpg.b64"
+   "repo": "releases/v1.42.17/files/data/previews/thumb/gufeng.jpg.b64"
   },
   "data/previews/thumb/ink.jpg": {
    "sha256": "9bccc466b81b90a62482309ac3e467bb02c29fb1aecdc795dd917c4c31f8fa70",
    "size": 14915,
    "enc": "b64",
-   "repo": "files/data/previews/thumb/ink.jpg.b64"
+   "repo": "releases/v1.42.17/files/data/previews/thumb/ink.jpg.b64"
   },
   "data/previews/thumb/neumorph.jpg": {
    "sha256": "d8ab272282845c6b516b0a5a41b3a739c16bfb2c848cb20c78127826d52e0140",
    "size": 14549,
    "enc": "b64",
-   "repo": "files/data/previews/thumb/neumorph.jpg.b64"
+   "repo": "releases/v1.42.17/files/data/previews/thumb/neumorph.jpg.b64"
   },
   "data/previews/thumb/nianhua.jpg": {
    "sha256": "dcbed194e0b4419087882fbc00c93cd6eafb23ad46efb7ec1f4305e3c83a8e67",
    "size": 21839,
    "enc": "b64",
-   "repo": "files/data/previews/thumb/nianhua.jpg.b64"
+   "repo": "releases/v1.42.17/files/data/previews/thumb/nianhua.jpg.b64"
   },
   "data/previews/thumb/papercraft.jpg": {
    "sha256": "585f5de8bbe07214bfbebb161ab7f8287ddb6e3752298346662d707be5461adb",
    "size": 18239,
    "enc": "b64",
-   "repo": "files/data/previews/thumb/papercraft.jpg.b64"
+   "repo": "releases/v1.42.17/files/data/previews/thumb/papercraft.jpg.b64"
   },
   "data/previews/thumb/swiss.jpg": {
    "sha256": "bf1ad7bfc931077f25fb0d1f540cc036b319458366734a2cb22d7b4a2b278869",
    "size": 16345,
    "enc": "b64",
-   "repo": "files/data/previews/thumb/swiss.jpg.b64"
+   "repo": "releases/v1.42.17/files/data/previews/thumb/swiss.jpg.b64"
   },
   "data/sfx/countdown-ding.wav": {
    "sha256": "50f20f6b8a3f1f2f6073c344902205e65da5311e4f1ec02d3ae145e806e47ea8",
    "size": 317564,
    "enc": "b64",
-   "repo": "files/data/sfx/countdown-ding.wav.b64"
+   "repo": "releases/v1.42.17/files/data/sfx/countdown-ding.wav.b64"
   },
   "data/sfx/countdown.mp3": {
    "sha256": "d744060940aa88a009917807f08c8ee875f2b74d7363355fb56a27be46c8331c",
    "size": 61693,
    "enc": "b64",
-   "repo": "files/data/sfx/countdown.mp3.b64"
+   "repo": "releases/v1.42.17/files/data/sfx/countdown.mp3.b64"
   },
   "data/sfx/countdown2.mp3": {
    "sha256": "4a2086aa827696f99bcc46c247dcb567874d8a894f691f08150665185f310c7c",
    "size": 41317,
    "enc": "b64",
-   "repo": "files/data/sfx/countdown2.mp3.b64"
+   "repo": "releases/v1.42.17/files/data/sfx/countdown2.mp3.b64"
   },
   "data/sfx/countdown3.wav": {
    "sha256": "72313764bb49858685acd5c22eb7744e73bc8f523077586d632b006419303642",
    "size": 264644,
    "enc": "b64",
-   "repo": "files/data/sfx/countdown3.wav.b64"
+   "repo": "releases/v1.42.17/files/data/sfx/countdown3.wav.b64"
   },
   "data/sfx/ding.mp3": {
    "sha256": "2793389107b386b8f75041a5ed22dbf167df355ae76dc5d9ea921d0539352cee",
    "size": 28256,
    "enc": "b64",
-   "repo": "files/data/sfx/ding.mp3.b64"
+   "repo": "releases/v1.42.17/files/data/sfx/ding.mp3.b64"
   },
   "data/sfx/ding.wav": {
    "sha256": "de15f4cefc6eb4be48053617a8e4d63a0f1eacbd74c4651245217ee17385bc83",
    "size": 44144,
    "enc": "b64",
-   "repo": "files/data/sfx/ding.wav.b64"
+   "repo": "releases/v1.42.17/files/data/sfx/ding.wav.b64"
   },
   "data/sfx/tick.wav": {
    "sha256": "6b7f5b177a42743cb6a48f27f3103fe66dce2e03e60c059b644f61d416b34157",
    "size": 6658,
    "enc": "b64",
-   "repo": "files/data/sfx/tick.wav.b64"
+   "repo": "releases/v1.42.17/files/data/sfx/tick.wav.b64"
   }
  }
 }
