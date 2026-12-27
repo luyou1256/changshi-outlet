@@ -1,0 +1,552 @@
+{
+ "君不见黄河之水天上来": {
+  "line": "天生我材必有用",
+  "kind": "唐",
+  "author_now": "李白",
+  "title_now": "将进酒",
+  "ok": true,
+  "author": "李白",
+  "title": "将进酒",
+  "note": ""
+ },
+ "锦瑟无端五十弦": {
+  "line": "此情可待成追忆",
+  "kind": "唐",
+  "author_now": "李商隐",
+  "title_now": "锦瑟",
+  "ok": true,
+  "author": "李商隐",
+  "title": "锦瑟",
+  "note": "无误"
+ },
+ "秦时明月汉时关": {
+  "line": "秦时明月汉时关",
+  "kind": "唐",
+  "author_now": "王昌龄",
+  "title_now": "出塞",
+  "ok": true,
+  "author": "王昌龄",
+  "title": "出塞",
+  "note": ""
+ },
+ "前不见古人": {
+  "line": "前不见古人",
+  "kind": "唐",
+  "author_now": "陈子昂",
+  "title_now": "登幽州台歌",
+  "ok": true,
+  "author": "陈子昂",
+  "title": "登幽州台歌",
+  "note": ""
+ },
+ "君问归期未有期": {
+  "line": "何当共剪西窗烛",
+  "kind": "唐",
+  "author_now": "李商隐",
+  "title_now": "夜雨寄北",
+  "ok": true,
+  "author": "李商隐",
+  "title": "夜雨寄北",
+  "note": ""
+ },
+ "黄砂直上白云间": {
+  "line": "一片孤城万仞山",
+  "kind": "唐",
+  "author_now": "王之涣",
+  "title_now": "凉州词",
+  "ok": true,
+  "author": "王之涣",
+  "title": "凉州词",
+  "note": ""
+ },
+ "春眠不觉晓": {
+  "line": "春眠不觉晓",
+  "kind": "唐",
+  "author_now": "孟浩然",
+  "title_now": "春晓",
+  "ok": true,
+  "author": "孟浩然",
+  "title": "春晓",
+  "note": ""
+ },
+ "烟笼寒水月笼沙": {
+  "line": "商女不知亡国恨",
+  "kind": "唐",
+  "author_now": "杜牧",
+  "title_now": "泊秦淮",
+  "ok": true,
+  "author": "杜牧",
+  "title": "泊秦淮",
+  "note": ""
+ },
+ "相见时难别亦难": {
+  "line": "春蚕到死丝方尽",
+  "kind": "唐",
+  "author_now": "李商隐",
+  "title_now": "无题",
+  "ok": true,
+  "author": "李商隐",
+  "title": "无题",
+  "note": ""
+ },
+ "葡萄美酒夜光杯": {
+  "line": "葡萄美酒夜光杯",
+  "kind": "唐",
+  "author_now": "王翰",
+  "title_now": "凉州词",
+  "ok": true,
+  "author": "王翰",
+  "title": "凉州词",
+  "note": ""
+ },
+ "昨夜星辰昨夜风": {
+  "line": "心有灵犀一点通",
+  "kind": "唐",
+  "author_now": "李商隐",
+  "title_now": "无题二首",
+  "ok": true,
+  "author": "李商隐",
+  "title": "无题二首",
+  "note": ""
+ },
+ "月黑雁飞高": {
+  "line": "欲将轻骑逐",
+  "kind": "唐",
+  "author_now": "卢纶",
+  "title_now": "和张仆射塞下曲",
+  "ok": true,
+  "author": "卢纶",
+  "title": "和张仆射塞下曲",
+  "note": ""
+ },
+ "空山新雨后": {
+  "line": "空山新雨后",
+  "kind": "唐",
+  "author_now": "王维",
+  "title_now": "山居秋暝",
+  "ok": true,
+  "author": "王维",
+  "title": "山居秋暝",
+  "note": ""
+ },
+ "独在异乡为异客": {
+  "line": "独在异乡为异客",
+  "kind": "唐",
+  "author_now": "王维",
+  "title_now": "九月九日忆山东兄弟",
+  "ok": true,
+  "author": "王维",
+  "title": "九月九日忆山东兄弟",
+  "note": ""
+ },
+ "渭城朝雨浥轻尘": {
+  "line": "劝君更尽一杯酒",
+  "kind": "唐",
+  "author_now": "王维",
+  "title_now": "送元二使安西",
+  "ok": true,
+  "author": "王维",
+  "title": "送元二使安西",
+  "note": ""
+ },
+ "少小离家老大回": {
+  "line": "少小离家老大回",
+  "kind": "唐",
+  "author_now": "贺知章",
+  "title_now": "回乡偶书",
+  "ok": true,
+  "author": "贺知章",
+  "title": "回乡偶书",
+  "note": ""
+ },
+ "昔人已乘白云去": {
+  "line": "黄鹤一去不复返",
+  "kind": "唐",
+  "author_now": "崔颢",
+  "title_now": "黄鹤楼",
+  "ok": true,
+  "author": "崔颢",
+  "title": "黄鹤楼",
+  "note": ""
+ },
+ "寒雨连天夜入湖": {
+  "line": "洛阳亲友如相问",
+  "kind": "唐",
+  "author_now": "王昌龄",
+  "title_now": "芙蓉楼送辛渐",
+  "ok": true,
+  "author": "王昌龄",
+  "title": "芙蓉楼送辛渐",
+  "note": ""
+ },
+ "汉皇重色思倾国": {
+  "line": "在天愿作比翼鸟",
+  "kind": "唐",
+  "author_now": "白居易",
+  "title_now": "长恨歌",
+  "ok": true,
+  "author": "白居易",
+  "title": "长恨歌",
+  "note": ""
+ },
+ "浔阳江头夜送客": {
+  "line": "千呼万唤始出来",
+  "kind": "唐",
+  "author_now": "白居易",
+  "title_now": "琵琶行",
+  "ok": true,
+  "author": "白居易",
+  "title": "琵琶行",
+  "note": ""
+ },
+ "离离原上草": {
+  "line": "野火烧不尽",
+  "kind": "唐",
+  "author_now": "白居易",
+  "title_now": "赋得古原草送别",
+  "ok": true,
+  "author": "白居易",
+  "title": "赋得古原草送别",
+  "note": ""
+ },
+ "国破山河在": {
+  "line": "国破山河在",
+  "kind": "唐",
+  "author_now": "杜甫",
+  "title_now": "春望",
+  "ok": true,
+  "author": "杜甫",
+  "title": "春望",
+  "note": ""
+ },
+ "千山鸟飞绝": {
+  "line": "千山鸟飞绝",
+  "kind": "唐",
+  "author_now": "柳宗元",
+  "title_now": "江雪",
+  "ok": true,
+  "author": "柳宗元",
+  "title": "江雪",
+  "note": ""
+ },
+ "松下问童子": {
+  "line": "松下问童子",
+  "kind": "唐",
+  "author_now": "贾岛",
+  "title_now": "寻隐者不遇",
+  "ok": true,
+  "author": "贾岛",
+  "title": "寻隐者不遇",
+  "note": ""
+ },
+ "丞相祠堂何处寻": {
+  "line": "出师未捷身先死",
+  "kind": "唐",
+  "author_now": "杜甫",
+  "title_now": "蜀相",
+  "ok": true,
+  "author": "杜甫",
+  "title": "蜀相",
+  "note": ""
+ },
+ "戍鼓断人行": {
+  "line": "露从今夜白",
+  "kind": "唐",
+  "author_now": "杜甫",
+  "title_now": "月夜忆舍弟",
+  "ok": true,
+  "author": "杜甫",
+  "title": "月夜忆舍弟",
+  "note": ""
+ },
+ "风急天高猨啸哀": {
+  "line": "无边落木萧萧下",
+  "kind": "唐",
+  "author_now": "杜甫",
+  "title_now": "登高",
+  "ok": true,
+  "author": "杜甫",
+  "title": "登高",
+  "note": ""
+ },
+ "城阙辅三秦": {
+  "line": "海内存知己",
+  "kind": "唐",
+  "author_now": "王勃",
+  "title_now": "送杜少府之任蜀州",
+  "ok": true,
+  "author": "王勃",
+  "title": "送杜少府之任蜀州",
+  "note": ""
+ },
+ "海上生明月": {
+  "line": "海上生明月",
+  "kind": "唐",
+  "author_now": "张九龄",
+  "title_now": "望月怀远",
+  "ok": true,
+  "author": "张九龄",
+  "title": "望月怀远",
+  "note": ""
+ },
+ "白日依山尽": {
+  "line": "白日依山尽",
+  "kind": "唐",
+  "author_now": "王之涣",
+  "title_now": "登鹳雀楼",
+  "ok": true,
+  "author": "王之涣",
+  "title": "登鹳雀楼",
+  "note": ""
+ },
+ "岱宗夫如何": {
+  "line": "会当凌绝顶",
+  "kind": "唐",
+  "author_now": "杜甫",
+  "title_now": "望岳",
+  "ok": true,
+  "author": "杜甫",
+  "title": "望岳",
+  "note": ""
+ },
+ "谓城朝雨浥轻尘": {
+  "line": "劝君更尽一杯酒",
+  "kind": "唐",
+  "author_now": "王维",
+  "title_now": "送元二使安西",
+  "ok": true,
+  "author": "王维",
+  "title": "送元二使安西",
+  "note": ""
+ },
+ "慈母手中线": {
+  "line": "慈母手中线",
+  "kind": "唐",
+  "author_now": "孟郊",
+  "title_now": "游子吟",
+  "ok": true,
+  "author": "孟郊",
+  "title": "游子吟",
+  "note": ""
+ },
+ "朱雀桥边野草花": {
+  "line": "旧时王谢堂前燕",
+  "kind": "唐",
+  "author_now": "刘禹锡",
+  "title_now": "乌衣巷",
+  "ok": true,
+  "author": "刘禹锡",
+  "title": "乌衣巷",
+  "note": ""
+ },
+ "独怜幽草涧边生": {
+  "line": "春潮带雨晚来急",
+  "kind": "唐",
+  "author_now": "韦应物",
+  "title_now": "滁州西涧",
+  "ok": true,
+  "author": "韦应物",
+  "title": "滁州西涧",
+  "note": ""
+ },
+ "月落乌啼霜满天": {
+  "line": "月落乌啼霜满天",
+  "kind": "唐",
+  "author_now": "张继",
+  "title_now": "枫桥夜泊",
+  "ok": true,
+  "author": "张继",
+  "title": "枫桥夜泊",
+  "note": ""
+ },
+ "金樽清酒斗十千": {
+  "line": "长风破浪会有时",
+  "kind": "唐",
+  "author_now": "李白",
+  "title_now": "行路难",
+  "ok": true,
+  "author": "李白",
+  "title": "行路难",
+  "note": ""
+ },
+ "北风卷地白草折": {
+  "line": "千树万树梨花开",
+  "kind": "唐",
+  "author_now": "岑参",
+  "title_now": "白雪歌送武判官归京",
+  "ok": true,
+  "author": "岑参",
+  "title": "白雪歌送武判官归京",
+  "note": ""
+ },
+ "海客谈瀛洲": {
+  "line": "安能摧眉折腰事权贵",
+  "kind": "唐",
+  "author_now": "李白",
+  "title_now": "梦游天姥吟留别",
+  "ok": true,
+  "author": "李白",
+  "title": "梦游天姥吟留别",
+  "note": ""
+ },
+ "床前明月光": {
+  "line": "床前明月光",
+  "kind": "唐",
+  "author_now": "李白",
+  "title_now": "静夜思",
+  "ok": true,
+  "author": "李白",
+  "title": "静夜思",
+  "note": ""
+ },
+ "花间一壶酒": {
+  "line": "举杯邀明月",
+  "kind": "唐",
+  "author_now": "李白",
+  "title_now": "月下独酌四首",
+  "ok": true,
+  "author": "李白",
+  "title": "月下独酌四首",
+  "note": ""
+ },
+ "弃我去者昨日之日不可留": {
+  "line": "抽刀断水水更流",
+  "kind": "唐",
+  "author_now": "李白",
+  "title_now": "宣州谢朓楼饯别校书叔云",
+  "ok": true,
+  "author": "李白",
+  "title": "宣州谢朓楼饯别校书叔云",
+  "note": ""
+ },
+ "金尊清酒斗十千": {
+  "line": "长风破浪会有时",
+  "kind": "唐",
+  "author_now": "李白",
+  "title_now": "行路难",
+  "ok": true,
+  "author": "李白",
+  "title": "行路难",
+  "note": ""
+ },
+ "朝辞白帝彩云间": {
+  "line": "轻舟已过万重山",
+  "kind": "唐",
+  "author_now": "李白",
+  "title_now": "早发白帝城",
+  "ok": true,
+  "author": "李白",
+  "title": "早发白帝城",
+  "note": ""
+ },
+ "劝君莫惜金缕衣": {
+  "line": "劝君莫惜金缕衣",
+  "kind": "唐",
+  "author_now": "",
+  "title_now": "金缕衣",
+  "ok": false,
+  "author": "杜秋娘",
+  "title": "金缕衣",
+  "note": "作者未填，此诗通行多署杜秋娘。"
+ },
+ "黄河远上白云间": {
+  "line": "黄河远上白云间",
+  "kind": "唐",
+  "author_now": "王之涣",
+  "title_now": "凉州词",
+  "ok": true,
+  "author": "王之涣",
+  "title": "凉州词",
+  "note": ""
+ },
+ "明月几时有": {
+  "line": "但愿人长久",
+  "kind": "宋",
+  "author_now": "苏轼",
+  "title_now": "水调歌头",
+  "ok": true,
+  "author": "苏轼",
+  "title": "水调歌头",
+  "note": ""
+ },
+ "梦后楼台高锁": {
+  "line": "落花人独立",
+  "kind": "宋",
+  "author_now": "晏几道",
+  "title_now": "临江仙",
+  "ok": true,
+  "author": "晏几道",
+  "title": "临江仙",
+  "note": "正确"
+ },
+ "怒发冲冠": {
+  "line": "三十功名尘与土",
+  "kind": "宋",
+  "author_now": "岳飞",
+  "title_now": "满江红",
+  "ok": true,
+  "author": "岳飞",
+  "title": "满江红",
+  "note": ""
+ },
+ "寒蝉凄切": {
+  "line": "今宵酒醒何处",
+  "kind": "宋",
+  "author_now": "柳永",
+  "title_now": "雨霖铃",
+  "ok": true,
+  "author": "柳永",
+  "title": "雨霖铃",
+  "note": ""
+ },
+ "一曲新词酒一杯": {
+  "line": "无可奈何花落去",
+  "kind": "宋",
+  "author_now": "晏殊",
+  "title_now": "浣溪沙",
+  "ok": true,
+  "author": "晏殊",
+  "title": "浣溪沙",
+  "note": ""
+ },
+ "寻寻觅觅": {
+  "line": "寻寻觅觅",
+  "kind": "宋",
+  "author_now": "李清照",
+  "title_now": "声声慢",
+  "ok": true,
+  "author": "李清照",
+  "title": "声声慢",
+  "note": ""
+ },
+ "东风夜放花千树": {
+  "line": "众里寻他千百度",
+  "kind": "宋",
+  "author_now": "辛弃疾",
+  "title_now": "青玉案",
+  "ok": true,
+  "author": "辛弃疾",
+  "title": "青玉案",
+  "note": ""
+ },
+ "伫倚危楼风细细": {
+  "line": "衣带渐宽终不悔",
+  "kind": "宋",
+  "author_now": "柳永",
+  "title_now": "凤栖梧・蝶恋花",
+  "ok": true,
+  "author": "柳永",
+  "title": "蝶恋花",
+  "note": ""
+ },
+ "十年生死两茫茫": {
+  "line": "十年生死两茫茫",
+  "kind": "宋",
+  "author_now": "苏轼",
+  "title_now": "江神子・江城子",
+  "ok": false,
+  "author": "苏轼",
+  "title": "江城子·乙卯正月二十日夜记梦",
+  "note": "篇名应为《江城子·乙卯正月二十日夜记梦》或《江城子》"
+ }
+}

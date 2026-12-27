@@ -1,0 +1,106 @@
+[
+ {
+  "stem": "建文帝朱允炆的结局是什么？",
+  "opts": [
+   "出家为僧",
+   "自焚身亡",
+   "兵败被俘",
+   "不知所踪"
+  ],
+  "ans": "D",
+  "aweme_id": "7688201208988814634",
+  "author": "",
+  "desc": "",
+  "t": 39.7,
+  "ai": {
+   "stem_ok": true,
+   "stem_issue": "",
+   "answer_ok": false,
+   "ans_confidence": 0.45,
+   "expl_ok": false,
+   "verdict": "drop",
+   "reason": "结局本身有争议，B自焚身亡与D不知所踪都能成立，单选答案不唯一",
+   "expl_new": "正史记载宫中起火，建文帝下落成谜，至今没有定论。",
+   "error": ""
+  },
+  "dup": null
+ },
+ {
+  "stem": "戚继光除了抗倭，还在北方做了什么？",
+  "opts": [
+   "下西洋",
+   "平定辽东",
+   "修长城",
+   "镇守蓟州"
+  ],
+  "ans": "D",
+  "aweme_id": "7688201208988814634",
+  "author": "",
+  "desc": "",
+  "t": 77.7,
+  "ai": {
+   "stem_ok": true,
+   "stem_issue": "",
+   "answer_ok": false,
+   "ans_confidence": 0.45,
+   "expl_ok": false,
+   "verdict": "drop",
+   "reason": "C修长城与D镇守蓟州都符合史实且相互重叠，单选答案不唯一",
+   "expl_new": "戚继光抗倭后调去北方守蓟州，还在那儿修了长城。",
+   "error": ""
+  },
+  "dup": null
+ },
+ {
+  "stem": "谁与孙悟空大战三百余合不分胜负？",
+  "opts": [
+   "二郎神",
+   "巨灵神",
+   "哪吒",
+   "托塔天王"
+  ],
+  "ans": "A",
+  "aweme_id": "7702688341187104009",
+  "author": "",
+  "desc": "",
+  "t": 44.7,
+  "ai": {
+   "stem_ok": true,
+   "stem_issue": "",
+   "answer_ok": false,
+   "ans_confidence": 0.45,
+   "expl_ok": false,
+   "verdict": "drop",
+   "reason": "原著中孙悟空与哪吒大战三十回合不分胜负，与二郎神是三百余合，题干回合数与选项对应存疑，答案难以确定",
+   "expl_new": "哪吒跟悟空打了三十回合没分出输赢，二郎神那场是三百多回合。",
+   "error": ""
+  },
+  "dup": null
+ },
+ {
+  "stem": "金光寺塔上被孙悟空捉住的鲇鱼怪是谁？",
+  "opts": [
+   "灞波儿奔",
+   "有来有去",
+   "奔波儿灞",
+   "精细鬼儿"
+  ],
+  "ans": "C",
+  "aweme_id": "7702688341187104009",
+  "author": "",
+  "desc": "",
+  "t": 192.7,
+  "ai": {
+   "stem_ok": true,
+   "stem_issue": "",
+   "answer_ok": false,
+   "ans_confidence": 0.85,
+   "expl_ok": false,
+   "verdict": "drop",
+   "reason": "标注答案C（奔波儿灞）实为黑鱼精，鲇鱼怪应为A（灞波儿奔），答案标错",
+   "expl_new": "塔上捉住俩妖精，鲇鱼怪叫奔波儿灞，黑鱼精才叫灞波儿奔。",
+   "error": ""
+  },
+  "dup": null
+ }
+]
