@@ -1,7 +1,7 @@
 {
- "version": "1.42.18",
+ "version": "1.42.19",
  "released": "2026-12-27",
- "notes": "全量部署包上传 GitHub Release；新电脑下载即装，旧电脑继续增量更新",
+ "notes": "在线更新下载中文文件名（README-部署.md）全部线路报 UnicodeEncodeError",
  "files": {
   "PROJECT-MAP.md": {
    "sha256": "ff87121fc9b5ab8babaa04c796f7a180fc547f55b8fca6705f3cc70bad5483a4",
@@ -262,10 +262,10 @@
    "repo": "releases/v1.42.17/files/data/caption.py"
   },
   "data/changelog.jsonl": {
-   "sha256": "e71ef8c91c9d7d1d421a9e5f28312d59af15a9d8f211797a49116743bc18ebba",
-   "size": 154363,
+   "sha256": "7231eaf6224e593bce3ba375dd0e07094a1122c748a914427c093dd01f0dedc1",
+   "size": 155521,
    "enc": "text",
-   "repo": "releases/v1.42.18/files/data/changelog.jsonl"
+   "repo": "releases/v1.42.19/files/data/changelog.jsonl"
   },
   "data/classics-unified.json": {
    "sha256": "6dcd375d8384fb2177ff2c5f25ef940b84c6b0df926d91671f756e669caec745",
@@ -508,10 +508,10 @@
    "repo": "releases/v1.42.17/files/data/k12-unified.json"
   },
   "data/launch.py": {
-   "sha256": "7112eba039c1f84da7c59a056e5d5027a2e8db13ad7bb70aee816576f5839fb8",
-   "size": 10338,
+   "sha256": "e7a179046ddd92ec17a85be858c8e78ae7d03e3e379a804aff110801da05764d",
+   "size": 10367,
    "enc": "text",
-   "repo": "releases/v1.42.17/files/data/launch.py"
+   "repo": "releases/v1.42.19/files/data/launch.py"
   },
   "data/ledger.py": {
    "sha256": "74cc3776df69811df900bdbbcdcbc37d29227d4d241d40301ed1889581c9258c",
@@ -868,10 +868,10 @@
    "repo": "releases/v1.42.17/files/data/topic-unified.json"
   },
   "data/ui.html": {
-   "sha256": "5df5fff6baa2358e8006b50334a1dd1cc16f9c0aa41040337766ad2b72ac2baa",
-   "size": 109809,
+   "sha256": "9047d356261cf6dcfac31060bce2d18edc294e7137eb0a261dcd7935566a9435",
+   "size": 109931,
    "enc": "text",
-   "repo": "releases/v1.42.17/files/data/ui.html"
+   "repo": "releases/v1.42.19/files/data/ui.html"
   },
   "data/unified.json": {
    "sha256": "9d64ec08d6bdfd4ed3c5adb6db9ea887ef206b89ee7b91be38888c33192a94c8",
@@ -880,10 +880,10 @@
    "repo": "releases/v1.42.17/files/data/unified.json"
   },
   "data/updater.py": {
-   "sha256": "a7ddec90ec3bb41487600943766a176f27629ac00818701b2481ad70e0872bc8",
-   "size": 13369,
+   "sha256": "e3569f3806d4bb58e7c22ac0865c31bc5b4b78f296fdfd0a31bcffee471c4939",
+   "size": 14183,
    "enc": "text",
-   "repo": "releases/v1.42.17/files/data/updater.py"
+   "repo": "releases/v1.42.19/files/data/updater.py"
   },
   "data/version.py": {
    "sha256": "50f5318c239951be431c416b87afa556b01704d91b99478c1f30bedb3154623c",
