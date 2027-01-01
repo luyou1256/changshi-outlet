@@ -3,35 +3,23 @@
  "released": "2027-01-01",
  "notes": "",
  "files": {
-  "requirements.txt": {
-   "sha256": "ff4996cc75cf085ecf1b4a0ff3585171d534f8b31d24aa0cda14e21e3c797f73",
-   "size": 540,
+  "PROJECT-MAP.md": {
+   "sha256": "ff87121fc9b5ab8babaa04c796f7a180fc547f55b8fca6705f3cc70bad5483a4",
+   "size": 10314,
    "enc": "text",
-   "repo": "releases/v1.42.17/files/requirements.txt"
+   "repo": "releases/v1.42.17/files/PROJECT-MAP.md"
+  },
+  "README-部署.md": {
+   "sha256": "8ab6aa92fc6d173d961dabe014b4b47effae1ce6a84fb87be5b4ddaf6726b364",
+   "size": 5269,
+   "enc": "text",
+   "repo": "releases/v1.42.18/files/README-部署.md"
   },
   "avatar-changshi.png": {
    "sha256": "e0dfdadd98c6a02760cd933f7d20d5eff4f3ca852f52d99a3073bd34992b81ef",
    "size": 234914,
    "enc": "b64",
    "repo": "releases/v1.42.17/files/avatar-changshi.png.b64"
-  },
-  "video-frames.html": {
-   "sha256": "3dd64eedf7a03b6cebff015b9f3c54d29a9f1b43b93986e6da987a05aa085f80",
-   "size": 73203,
-   "enc": "text",
-   "repo": "releases/v1.42.33/files/video-frames.html"
-  },
-  "start.bat": {
-   "sha256": "24d224adbeb73a4736521d5c735b3e651f6f18616a62f2f213424d3cde4f32c4",
-   "size": 696,
-   "enc": "text",
-   "repo": "releases/v1.42.17/files/start.bat"
-  },
-  "setup.bat": {
-   "sha256": "0fd2a0525d05ded2acae371c92dc14328374fa983a35900951b2ea602153c06d",
-   "size": 612,
-   "enc": "text",
-   "repo": "releases/v1.42.17/files/setup.bat"
   },
   "data/_cleanup.py": {
    "sha256": "9b04de8c3ab5b5e5156a70ba524a88b97fd5e984fc39077c689f49be2c30720b",
@@ -735,6 +723,102 @@
    "enc": "text",
    "repo": "releases/v1.42.17/files/data/point_dedup.py"
   },
+  "data/previews/shot/chalkboard.png": {
+   "sha256": "47725a5c8bc60a5c59357a5768e7167179502b965dfdda11e6351548a06c5365",
+   "size": 148856,
+   "enc": "b64",
+   "repo": "releases/v1.42.17/files/data/previews/shot/chalkboard.png.b64"
+  },
+  "data/previews/shot/doodle.png": {
+   "sha256": "0fcfa506048a0f144ad326c8f645dd36edcb0094e72353e7ca4b10951142a6e0",
+   "size": 160790,
+   "enc": "b64",
+   "repo": "releases/v1.42.17/files/data/previews/shot/doodle.png.b64"
+  },
+  "data/previews/shot/gufeng.png": {
+   "sha256": "b2b1188ee5d498d11917e021d93ba855d6ae162be7831c6d7cc78e28be7e8df7",
+   "size": 148944,
+   "enc": "b64",
+   "repo": "releases/v1.42.17/files/data/previews/shot/gufeng.png.b64"
+  },
+  "data/previews/shot/ink.png": {
+   "sha256": "94cf3d6d09003650ffd98a8719cdb51039d2b8bf1d759cf751889781d29439f2",
+   "size": 326544,
+   "enc": "b64",
+   "repo": "releases/v1.42.17/files/data/previews/shot/ink.png.b64"
+  },
+  "data/previews/shot/neumorph.png": {
+   "sha256": "866fa6f59c4aa7ae4ed5bd1a562fbb1961324d50d8096b4d3bcdb5d0c92a7352",
+   "size": 391515,
+   "enc": "b64",
+   "repo": "releases/v1.42.17/files/data/previews/shot/neumorph.png.b64"
+  },
+  "data/previews/shot/nianhua.png": {
+   "sha256": "7d89e2850397eb6567e8885e3401595d9f0902464480c8778ed33d973947821a",
+   "size": 130106,
+   "enc": "b64",
+   "repo": "releases/v1.42.17/files/data/previews/shot/nianhua.png.b64"
+  },
+  "data/previews/shot/papercraft.png": {
+   "sha256": "691d19333ad1fa118e8cfc1201ca1420b286a8fb8402d80575e57f97118eea09",
+   "size": 125827,
+   "enc": "b64",
+   "repo": "releases/v1.42.17/files/data/previews/shot/papercraft.png.b64"
+  },
+  "data/previews/shot/swiss.png": {
+   "sha256": "3caf55ce68082b9440a79637ca7d1fc3ea8c0056efea65dcba957be43c732c5d",
+   "size": 115067,
+   "enc": "b64",
+   "repo": "releases/v1.42.17/files/data/previews/shot/swiss.png.b64"
+  },
+  "data/previews/thumb/chalkboard.jpg": {
+   "sha256": "6edc20c5d76120b22656f00ec7850ae1be21a60e86e8e0fe9528ae6c83fe9625",
+   "size": 17582,
+   "enc": "b64",
+   "repo": "releases/v1.42.17/files/data/previews/thumb/chalkboard.jpg.b64"
+  },
+  "data/previews/thumb/doodle.jpg": {
+   "sha256": "9b1a9f2f938a3389ff443fa4b20730be4a7d803c1c638a4cb3c1d7ab49f42335",
+   "size": 20604,
+   "enc": "b64",
+   "repo": "releases/v1.42.17/files/data/previews/thumb/doodle.jpg.b64"
+  },
+  "data/previews/thumb/gufeng.jpg": {
+   "sha256": "d59e42c08c92fac1ffafc50e1bb608c54c8d034861e6dc94ed90c08fbc887efc",
+   "size": 14017,
+   "enc": "b64",
+   "repo": "releases/v1.42.17/files/data/previews/thumb/gufeng.jpg.b64"
+  },
+  "data/previews/thumb/ink.jpg": {
+   "sha256": "9bccc466b81b90a62482309ac3e467bb02c29fb1aecdc795dd917c4c31f8fa70",
+   "size": 14915,
+   "enc": "b64",
+   "repo": "releases/v1.42.17/files/data/previews/thumb/ink.jpg.b64"
+  },
+  "data/previews/thumb/neumorph.jpg": {
+   "sha256": "d8ab272282845c6b516b0a5a41b3a739c16bfb2c848cb20c78127826d52e0140",
+   "size": 14549,
+   "enc": "b64",
+   "repo": "releases/v1.42.17/files/data/previews/thumb/neumorph.jpg.b64"
+  },
+  "data/previews/thumb/nianhua.jpg": {
+   "sha256": "dcbed194e0b4419087882fbc00c93cd6eafb23ad46efb7ec1f4305e3c83a8e67",
+   "size": 21839,
+   "enc": "b64",
+   "repo": "releases/v1.42.17/files/data/previews/thumb/nianhua.jpg.b64"
+  },
+  "data/previews/thumb/papercraft.jpg": {
+   "sha256": "585f5de8bbe07214bfbebb161ab7f8287ddb6e3752298346662d707be5461adb",
+   "size": 18239,
+   "enc": "b64",
+   "repo": "releases/v1.42.17/files/data/previews/thumb/papercraft.jpg.b64"
+  },
+  "data/previews/thumb/swiss.jpg": {
+   "sha256": "bf1ad7bfc931077f25fb0d1f540cc036b319458366734a2cb22d7b4a2b278869",
+   "size": 16345,
+   "enc": "b64",
+   "repo": "releases/v1.42.17/files/data/previews/thumb/swiss.jpg.b64"
+  },
   "data/quiz-bank.json": {
    "sha256": "20b5723c768f51c1137135473a57f129f3dfce8545b867c97d37c3fea50285d1",
    "size": 1971407,
@@ -788,6 +872,48 @@
    "size": 2214,
    "enc": "text",
    "repo": "releases/v1.42.17/files/data/settings.py"
+  },
+  "data/sfx/countdown-ding.wav": {
+   "sha256": "50f20f6b8a3f1f2f6073c344902205e65da5311e4f1ec02d3ae145e806e47ea8",
+   "size": 317564,
+   "enc": "b64",
+   "repo": "releases/v1.42.17/files/data/sfx/countdown-ding.wav.b64"
+  },
+  "data/sfx/countdown.mp3": {
+   "sha256": "d744060940aa88a009917807f08c8ee875f2b74d7363355fb56a27be46c8331c",
+   "size": 61693,
+   "enc": "b64",
+   "repo": "releases/v1.42.17/files/data/sfx/countdown.mp3.b64"
+  },
+  "data/sfx/countdown2.mp3": {
+   "sha256": "4a2086aa827696f99bcc46c247dcb567874d8a894f691f08150665185f310c7c",
+   "size": 41317,
+   "enc": "b64",
+   "repo": "releases/v1.42.17/files/data/sfx/countdown2.mp3.b64"
+  },
+  "data/sfx/countdown3.wav": {
+   "sha256": "72313764bb49858685acd5c22eb7744e73bc8f523077586d632b006419303642",
+   "size": 264644,
+   "enc": "b64",
+   "repo": "releases/v1.42.17/files/data/sfx/countdown3.wav.b64"
+  },
+  "data/sfx/ding.mp3": {
+   "sha256": "2793389107b386b8f75041a5ed22dbf167df355ae76dc5d9ea921d0539352cee",
+   "size": 28256,
+   "enc": "b64",
+   "repo": "releases/v1.42.17/files/data/sfx/ding.mp3.b64"
+  },
+  "data/sfx/ding.wav": {
+   "sha256": "de15f4cefc6eb4be48053617a8e4d63a0f1eacbd74c4651245217ee17385bc83",
+   "size": 44144,
+   "enc": "b64",
+   "repo": "releases/v1.42.17/files/data/sfx/ding.wav.b64"
+  },
+  "data/sfx/tick.wav": {
+   "sha256": "6b7f5b177a42743cb6a48f27f3103fe66dce2e03e60c059b644f61d416b34157",
+   "size": 6658,
+   "enc": "b64",
+   "repo": "releases/v1.42.17/files/data/sfx/tick.wav.b64"
   },
   "data/shot_py.py": {
    "sha256": "a499dcc737202d2b919e2e696be59c36acedc8fd28ee7bb659ef0264b066ded1",
@@ -909,143 +1035,41 @@
    "enc": "text",
    "repo": "releases/v1.42.17/files/data/worker_daemon.py"
   },
-  "data/previews/shot/chalkboard.png": {
-   "sha256": "47725a5c8bc60a5c59357a5768e7167179502b965dfdda11e6351548a06c5365",
-   "size": 148856,
-   "enc": "b64",
-   "repo": "releases/v1.42.17/files/data/previews/shot/chalkboard.png.b64"
+  "docs/DEV-SPEC.md": {
+   "sha256": "dab371eebea8532241d56c0cd815b9d922e8692e6edbfad77a229a49881f88a7",
+   "size": 26916,
+   "enc": "text",
+   "repo": "releases/v1.42.17/files/docs/DEV-SPEC.md"
   },
-  "data/previews/shot/doodle.png": {
-   "sha256": "0fcfa506048a0f144ad326c8f645dd36edcb0094e72353e7ca4b10951142a6e0",
-   "size": 160790,
-   "enc": "b64",
-   "repo": "releases/v1.42.17/files/data/previews/shot/doodle.png.b64"
+  "docs/IDEA-vps-monitor.md": {
+   "sha256": "474c7d62d688f5fcae18395637b25769ef3cc57e9b77e5b49959726e8a937112",
+   "size": 6173,
+   "enc": "text",
+   "repo": "releases/v1.42.17/files/docs/IDEA-vps-monitor.md"
   },
-  "data/previews/shot/gufeng.png": {
-   "sha256": "b2b1188ee5d498d11917e021d93ba855d6ae162be7831c6d7cc78e28be7e8df7",
-   "size": 148944,
-   "enc": "b64",
-   "repo": "releases/v1.42.17/files/data/previews/shot/gufeng.png.b64"
+  "requirements.txt": {
+   "sha256": "ff4996cc75cf085ecf1b4a0ff3585171d534f8b31d24aa0cda14e21e3c797f73",
+   "size": 540,
+   "enc": "text",
+   "repo": "releases/v1.42.17/files/requirements.txt"
   },
-  "data/previews/shot/ink.png": {
-   "sha256": "94cf3d6d09003650ffd98a8719cdb51039d2b8bf1d759cf751889781d29439f2",
-   "size": 326544,
-   "enc": "b64",
-   "repo": "releases/v1.42.17/files/data/previews/shot/ink.png.b64"
+  "setup.bat": {
+   "sha256": "0fd2a0525d05ded2acae371c92dc14328374fa983a35900951b2ea602153c06d",
+   "size": 612,
+   "enc": "text",
+   "repo": "releases/v1.42.17/files/setup.bat"
   },
-  "data/previews/shot/neumorph.png": {
-   "sha256": "866fa6f59c4aa7ae4ed5bd1a562fbb1961324d50d8096b4d3bcdb5d0c92a7352",
-   "size": 391515,
-   "enc": "b64",
-   "repo": "releases/v1.42.17/files/data/previews/shot/neumorph.png.b64"
+  "start.bat": {
+   "sha256": "24d224adbeb73a4736521d5c735b3e651f6f18616a62f2f213424d3cde4f32c4",
+   "size": 696,
+   "enc": "text",
+   "repo": "releases/v1.42.17/files/start.bat"
   },
-  "data/previews/shot/nianhua.png": {
-   "sha256": "7d89e2850397eb6567e8885e3401595d9f0902464480c8778ed33d973947821a",
-   "size": 130106,
-   "enc": "b64",
-   "repo": "releases/v1.42.17/files/data/previews/shot/nianhua.png.b64"
-  },
-  "data/previews/shot/papercraft.png": {
-   "sha256": "691d19333ad1fa118e8cfc1201ca1420b286a8fb8402d80575e57f97118eea09",
-   "size": 125827,
-   "enc": "b64",
-   "repo": "releases/v1.42.17/files/data/previews/shot/papercraft.png.b64"
-  },
-  "data/previews/shot/swiss.png": {
-   "sha256": "3caf55ce68082b9440a79637ca7d1fc3ea8c0056efea65dcba957be43c732c5d",
-   "size": 115067,
-   "enc": "b64",
-   "repo": "releases/v1.42.17/files/data/previews/shot/swiss.png.b64"
-  },
-  "data/previews/thumb/chalkboard.jpg": {
-   "sha256": "6edc20c5d76120b22656f00ec7850ae1be21a60e86e8e0fe9528ae6c83fe9625",
-   "size": 17582,
-   "enc": "b64",
-   "repo": "releases/v1.42.17/files/data/previews/thumb/chalkboard.jpg.b64"
-  },
-  "data/previews/thumb/doodle.jpg": {
-   "sha256": "9b1a9f2f938a3389ff443fa4b20730be4a7d803c1c638a4cb3c1d7ab49f42335",
-   "size": 20604,
-   "enc": "b64",
-   "repo": "releases/v1.42.17/files/data/previews/thumb/doodle.jpg.b64"
-  },
-  "data/previews/thumb/gufeng.jpg": {
-   "sha256": "d59e42c08c92fac1ffafc50e1bb608c54c8d034861e6dc94ed90c08fbc887efc",
-   "size": 14017,
-   "enc": "b64",
-   "repo": "releases/v1.42.17/files/data/previews/thumb/gufeng.jpg.b64"
-  },
-  "data/previews/thumb/ink.jpg": {
-   "sha256": "9bccc466b81b90a62482309ac3e467bb02c29fb1aecdc795dd917c4c31f8fa70",
-   "size": 14915,
-   "enc": "b64",
-   "repo": "releases/v1.42.17/files/data/previews/thumb/ink.jpg.b64"
-  },
-  "data/previews/thumb/neumorph.jpg": {
-   "sha256": "d8ab272282845c6b516b0a5a41b3a739c16bfb2c848cb20c78127826d52e0140",
-   "size": 14549,
-   "enc": "b64",
-   "repo": "releases/v1.42.17/files/data/previews/thumb/neumorph.jpg.b64"
-  },
-  "data/previews/thumb/nianhua.jpg": {
-   "sha256": "dcbed194e0b4419087882fbc00c93cd6eafb23ad46efb7ec1f4305e3c83a8e67",
-   "size": 21839,
-   "enc": "b64",
-   "repo": "releases/v1.42.17/files/data/previews/thumb/nianhua.jpg.b64"
-  },
-  "data/previews/thumb/papercraft.jpg": {
-   "sha256": "585f5de8bbe07214bfbebb161ab7f8287ddb6e3752298346662d707be5461adb",
-   "size": 18239,
-   "enc": "b64",
-   "repo": "releases/v1.42.17/files/data/previews/thumb/papercraft.jpg.b64"
-  },
-  "data/previews/thumb/swiss.jpg": {
-   "sha256": "bf1ad7bfc931077f25fb0d1f540cc036b319458366734a2cb22d7b4a2b278869",
-   "size": 16345,
-   "enc": "b64",
-   "repo": "releases/v1.42.17/files/data/previews/thumb/swiss.jpg.b64"
-  },
-  "data/sfx/countdown-ding.wav": {
-   "sha256": "50f20f6b8a3f1f2f6073c344902205e65da5311e4f1ec02d3ae145e806e47ea8",
-   "size": 317564,
-   "enc": "b64",
-   "repo": "releases/v1.42.17/files/data/sfx/countdown-ding.wav.b64"
-  },
-  "data/sfx/countdown.mp3": {
-   "sha256": "d744060940aa88a009917807f08c8ee875f2b74d7363355fb56a27be46c8331c",
-   "size": 61693,
-   "enc": "b64",
-   "repo": "releases/v1.42.17/files/data/sfx/countdown.mp3.b64"
-  },
-  "data/sfx/countdown2.mp3": {
-   "sha256": "4a2086aa827696f99bcc46c247dcb567874d8a894f691f08150665185f310c7c",
-   "size": 41317,
-   "enc": "b64",
-   "repo": "releases/v1.42.17/files/data/sfx/countdown2.mp3.b64"
-  },
-  "data/sfx/countdown3.wav": {
-   "sha256": "72313764bb49858685acd5c22eb7744e73bc8f523077586d632b006419303642",
-   "size": 264644,
-   "enc": "b64",
-   "repo": "releases/v1.42.17/files/data/sfx/countdown3.wav.b64"
-  },
-  "data/sfx/ding.mp3": {
-   "sha256": "2793389107b386b8f75041a5ed22dbf167df355ae76dc5d9ea921d0539352cee",
-   "size": 28256,
-   "enc": "b64",
-   "repo": "releases/v1.42.17/files/data/sfx/ding.mp3.b64"
-  },
-  "data/sfx/ding.wav": {
-   "sha256": "de15f4cefc6eb4be48053617a8e4d63a0f1eacbd74c4651245217ee17385bc83",
-   "size": 44144,
-   "enc": "b64",
-   "repo": "releases/v1.42.17/files/data/sfx/ding.wav.b64"
-  },
-  "data/sfx/tick.wav": {
-   "sha256": "6b7f5b177a42743cb6a48f27f3103fe66dce2e03e60c059b644f61d416b34157",
-   "size": 6658,
-   "enc": "b64",
-   "repo": "releases/v1.42.17/files/data/sfx/tick.wav.b64"
+  "video-frames.html": {
+   "sha256": "3dd64eedf7a03b6cebff015b9f3c54d29a9f1b43b93986e6da987a05aa085f80",
+   "size": 73203,
+   "enc": "text",
+   "repo": "releases/v1.42.33/files/video-frames.html"
   }
  }
 }
