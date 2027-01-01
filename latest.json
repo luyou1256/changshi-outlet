@@ -1,13 +1,13 @@
 {
- "version": "1.42.34",
+ "version": "1.42.35",
  "released": "2027-01-02",
- "notes": "",
+ "notes": "服务三个进程再次被整组静默结束；改用系统计划任务每5分钟看门自动拉起。v1.42.35",
  "files": {
   "PROJECT-MAP.md": {
-   "sha256": "c5a2c6f5cf6b7d321700d77da4623fb0049d51c0b0d284638172f6df43539929",
-   "size": 12559,
+   "sha256": "1cb0bc003a75e35e20980cc4e2bc524c8e8e76c3935334bcff52a1654901cc56",
+   "size": 12783,
    "enc": "text",
-   "repo": "releases/v1.42.32/files/PROJECT-MAP.md"
+   "repo": "releases/v1.42.35/files/PROJECT-MAP.md"
   },
   "README-部署.md": {
    "sha256": "50338e0bbaf821380282c1c8f56997d9a929a8c0e659a4a955c0a9b40422ed0c",
@@ -292,10 +292,10 @@
    "repo": "releases/v1.42.17/files/data/caption.py"
   },
   "data/changelog.jsonl": {
-   "sha256": "fd56056d314a56411c65913cc13ab08016e498a71a1e9446c41519d3eeb1ebed",
-   "size": 174787,
+   "sha256": "f6c0591ae99c47eeb6b66759576cd1ac4e7612732a6d1fd3a9a162bf15a8788b",
+   "size": 175553,
    "enc": "text",
-   "repo": "releases/v1.42.34/files/data/changelog.jsonl"
+   "repo": "releases/v1.42.35/files/data/changelog.jsonl"
   },
   "data/classics-unified.json": {
    "sha256": "6dcd375d8384fb2177ff2c5f25ef940b84c6b0df926d91671f756e669caec745",
