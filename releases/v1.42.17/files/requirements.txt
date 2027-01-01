@@ -1,0 +1,11 @@
+# 出片台的第三方依赖。环境被重置过两次，留一份清单好恢复：
+#   python -m pip install -r requirements.txt
+# WorkBuddy 换 Python 运行时（如升级到 5.12.1）时，site-packages 会被清空，
+# 表现是 make_video.py 报 ModuleNotFoundError: No module named 'edge_tts'。
+edge-tts==7.3.1
+imageio-ffmpeg==0.8.2
+pillow==13.0.0
+opencc-python-reimplemented==0.1.7
+
+# 只给本地测试用（跑 ui.html 的端到端检查），出片不需要：
+#   playwright（chromium 用系统 Edge：channel='msedge'）
