@@ -1,7 +1,7 @@
 {
- "version": "1.42.36",
+ "version": "1.42.37",
  "released": "2027-01-02",
- "notes": "世界之最标签池扩充 106→367：231 道存量题补标签 + 30 道冷门新题入库，修 1 道行测题解析。v1.42.36",
+ "notes": "发布文案标签改版：固定 #快问快答 #知识科普 + 本期主题词 + 2 个考点词。v1.42.37",
  "files": {
   "PROJECT-MAP.md": {
    "sha256": "1cb0bc003a75e35e20980cc4e2bc524c8e8e76c3935334bcff52a1654901cc56",
@@ -28,10 +28,10 @@
    "repo": "releases/v1.42.17/files/avatar-changshi.png.b64"
   },
   "video-frames.html": {
-   "sha256": "5623e80238916d8002840495a334752478bf0dad0acc4622af7418f91d099c82",
-   "size": 73136,
+   "sha256": "0da0c4ce5388cf3015a21465a1af8b5f9b29550b33372387a83021c85202c517",
+   "size": 74424,
    "enc": "text",
-   "repo": "releases/v1.42.36/files/video-frames.html"
+   "repo": "releases/v1.42.37/files/video-frames.html"
   },
   "start.bat": {
    "sha256": "24d224adbeb73a4736521d5c735b3e651f6f18616a62f2f213424d3cde4f32c4",
@@ -310,16 +310,16 @@
    "repo": "releases/v1.42.17/files/data/build.py"
   },
   "data/caption.py": {
-   "sha256": "437d1879fee1dcc8914b528cb9bdbe26df7c04cf75d36703d2a963b61215a380",
-   "size": 11080,
+   "sha256": "a7087730db98a74192a7b89b59f0b22503c05eee5d08a6680c72a475bbc600c0",
+   "size": 11770,
    "enc": "text",
-   "repo": "releases/v1.42.17/files/data/caption.py"
+   "repo": "releases/v1.42.37/files/data/caption.py"
   },
   "data/changelog.jsonl": {
-   "sha256": "777dd433feb7708fd7764ebc83d2ff44f8619b7fdccfb598524e2e865c1dbed7",
-   "size": 176735,
+   "sha256": "e7d4a35a12dfe05ebc934fe95bdcd97ba01829e9c9d3539499dcf411697d0798",
+   "size": 177545,
    "enc": "text",
-   "repo": "releases/v1.42.36/files/data/changelog.jsonl"
+   "repo": "releases/v1.42.37/files/data/changelog.jsonl"
   },
   "data/classics-unified.json": {
    "sha256": "6dcd375d8384fb2177ff2c5f25ef940b84c6b0df926d91671f756e669caec745",
