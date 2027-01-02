@@ -1,0 +1,833 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>本期画面</title><style>
+:root{--bg:#0b0d10;--card:#14181d;--ink:#f4f5f7;--ink-2:#9aa3ad;--ink-3:#666e78;
+--hot:#f07b3f;--ok:#3ecf8e;--gold:#e8b954;
+--sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+--stem:#2A2520;--tag-bg:#FFFFFF;--tag-line:#B4432E;--tag-ink:#B4432E;--idx:#8A7B68;--opt-bg:#DFCDAD;--opt-line:#CFBB98;--opt-ink:#2A2520;--k-bg:#F6F2E9;--k-ink:#B4432E;--right-bg:#B4432E;--right-line:#9A3524;--right-ink:#FDF8EE;--right-k-bg:#FDF8EE;--right-k-ink:#B4432E;--right-glow:rgba(180,67,46,.30);--expl:#6A5C4C;--acc:#B4432E;--motif:#B4432E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;font-family:var(--sans);-webkit-font-smoothing:antialiased;
+display:flex;flex-direction:column;align-items:center}
+/* 竖屏铺满时左右会被裁掉一截：1080×1920 塞进 1080×2400 要放大 1.25 倍，
+   左右各切掉 135px。所以右边距不能只在视频坐标里算——188px 算着安全，
+   到手机上只剩约 100px，正好压住点赞那排按钮。
+   240px 在最宽的机型（19.5:9）上也还有 170 左右，碰不到。 */
+.q{width:1080px;height:1920px;flex:0 0 auto;background:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271080%27%20height%3D%271920%27%20viewBox%3D%270%200%201080%201920%27%3E%0A%3Crect%20width%3D%271080%27%20height%3D%271920%27%20fill%3D%27%23F6F2E9%27/%3E%0A%3Cg%20fill%3D%27%23000%27%3E%0A%20%20%3Cellipse%20cx%3D%27180%27%20cy%3D%27120%27%20rx%3D%27220%27%20ry%3D%27120%27%20opacity%3D%27.022%27/%3E%0A%20%20%3Cellipse%20cx%3D%27900%27%20cy%3D%271760%27%20rx%3D%27240%27%20ry%3D%27130%27%20opacity%3D%27.018%27/%3E%0A%3C/g%3E%0A%3Cg%20transform%3D%27translate%28892%2C96%29%20scale%28.78%29%27%20fill%3D%27none%27%20stroke%3D%27%23B4432E%27%20stroke-width%3D%278%27%20opacity%3D%27.75%27%3E%0A%20%20%3Cpath%20d%3D%27M40%200%20h64%20l40%2040%20v64%20l-40%2040%20h-64%20l-40%20-40%20v-64%20z%27/%3E%0A%20%20%3Cpath%20d%3D%27M56%2034%20h48%20M56%2054%20h32%20M56%2074%20h44%27%20stroke-width%3D%275%27/%3E%0A%3C/g%3E%0A%3Cpath%20d%3D%27M0%201880%20H1080%27%20stroke%3D%27%23B4432E%27%20stroke-width%3D%276%27%20opacity%3D%27.3%27/%3E%0A%3C/svg%3E");
+padding:180px 240px 420px 90px;display:flex;flex-direction:column;
+justify-content:space-between;position:relative;overflow:hidden}
+.q>*{position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;flex:0 0 auto}
+/* 题目帧顶栏只剩题号，靠左对齐；封面帧还有左右两个标签，保持两端 */
+.q:not(.hook) .top{justify-content:flex-start}
+.tag{font-size:30px;letter-spacing:.14em;color:var(--tag-ink);background:var(--tag-bg);
+border:1px solid var(--tag-line);border-radius:999px;padding:12px 28px}
+.idx{font-size:34px;letter-spacing:.1em;color:var(--idx);font-variant-numeric:tabular-nums}
+/* 右上角常驻引导（2026-12-01）。挂在 .q 的伪元素上，所有帧自动都有：
+   开场、题面、答案、结尾一视同仁，而且位置写死在这儿，
+   题面帧切答案帧时不会跳。
+   颜色不用 var(--acc)：八个主题的强调色差太远（水墨是青、涂鸦 #2B2B2B 几乎是黑的），
+   放到涂鸦主题上等于隐形。
+   也不能用「深底金字」：实测八个主题里六个是浅色背景（剪纸/瑞士/新拟态/年画/
+   涂鸦/古风），深灰胶囊压在米白底上发脏，金字又发暗，一眼看不出。
+   所以改成实心金底 + 深褐字，自带高亮，深浅背景上都抢眼，对比度约 9:1。
+   位置在 padding-top(180px) 上方，不压题干；右边对齐内容右边界（240px），
+   竖屏放大 1.25 倍左右各裁 135px 之后仍离裁切线 100 多 px。 */
+.q::after{content:'每日一期 · 关注不迷路';
+/* top 必须卡在「主题图形底边(约 125)」和「顶栏 .top 顶边(180)」之间，
+   118 会压住右上角那个图形（实测开场帧的笔被盖住一半），130 刚好躲开。 */
+position:absolute;top:138px;right:240px;
+font-size:24px;letter-spacing:.06em;line-height:1;
+color:#FFFFFF;background:rgba(18,18,18,.82);
+border:1px solid rgba(232,185,84,.9);border-radius:999px;
+padding:7px 18px;white-space:nowrap;pointer-events:none}
+/* 几何账（实测）：主题图形底边 136、顶栏顶边 180，中间只有 44px。
+   角标 24px 字 + 上下 padding 7 + 边框 2 = 40，卡在 138~178，上下各留 2px。
+   再大就会压图形或题号。 */
+.stem{display:flex;flex-direction:column;justify-content:flex-end;
+font-weight:500;line-height:1.42;color:var(--stem);font-family:var(--font,inherit)}
+.stem span{display:block;width:100%;text-wrap:pretty}
+.stem b{color:var(--acc);font-weight:600}
+.stem{flex:0 0 auto}
+.stem.s{font-size:72px;min-height:160px}
+.stem.m{font-size:62px;min-height:180px}
+.stem.l{font-size:52px;min-height:200px}
+.type-judge .stem.s{font-size:84px;min-height:300px}
+.type-judge .stem.m{font-size:68px;min-height:300px}
+.type-judge .stem.l{font-size:58px;min-height:300px}
+/* 选项区高度固定（4×176 + 3×28 = 788），不跟着解析的字数变——
+   解析只出现在答案帧，要是让选项区去吸收剩余空间，题面帧和答案帧的框高会不一样，
+   切换那一下整排框会跳。 */
+.opts{display:flex;flex-direction:column;gap:26px;flex:0 0 auto}
+/* 边框统一 3px：答案帧正确项要是改 border-width，那一个框会比别的框高 2px，
+   整排跟着挪，题面帧和答案帧就对不上了。 */
+.opt{position:relative;display:flex;align-items:center;gap:30px;background:var(--opt-bg);
+border:3px solid var(--opt-line);border-radius:24px;padding:40px 34px;min-height:200px;flex:0 0 auto}
+.opt .k{flex:0 0 auto;width:72px;height:72px;border-radius:18px;background:var(--k-bg);
+color:var(--k-ink);font-size:38px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.opt .v{font-size:54px;line-height:1.28;color:var(--opt-ink);font-family:var(--font,inherit)}
+/* 揭晓答案不再把正确项撑大：题面帧和答案帧的排布一模一样，切换时不跳。
+   突出靠描边、外发光、轻微放大（transform 不占位）和一个对勾。 */
+.q.reveal .opt{opacity:.38}
+.q.reveal .opt.right{opacity:1;background:var(--right-bg);border-color:var(--right-line);
+border-width:3px;box-shadow:0 0 0 6px var(--right-glow),0 0 60px var(--right-glow);
+transform:scale(1.02)}
+.q.reveal .opt.right .k{background:var(--right-k-bg);color:var(--right-k-ink)}
+.q.reveal .opt.right .v{color:var(--right-ink);font-weight:600}
+.q.reveal .opt.right::after{content:'✓';position:absolute;right:36px;top:50%;
+transform:translateY(-50%);font-size:46px;font-weight:700;color:var(--acc)}
+/* 判断题只有两个选项，框撑满一屏会瘦成长条（773×359，看着像两扇门）。
+   限高 600，剩下的空间交给上下间隙。 */
+.picks{display:flex;gap:32px;flex:1 1 auto;min-height:400px;max-height:600px}
+.pick{flex:1 1 0;min-height:400px;border-radius:30px;background:var(--opt-bg);
+border:3px solid var(--opt-line);position:relative;display:flex;
+align-items:center;justify-content:center}
+.pick .k{position:absolute;left:34px;top:30px;font-size:36px;font-weight:600;color:var(--idx)}
+.pick .v{font-size:116px;font-weight:600;color:var(--opt-ink);letter-spacing:.08em;font-family:var(--font,inherit)}
+.q.reveal .pick{opacity:.38}
+.q.reveal .pick.right{opacity:1;background:var(--right-bg);border-color:var(--right-line);
+border-width:3px;box-shadow:0 0 0 6px var(--right-glow),0 0 60px var(--right-glow)}
+.q.reveal .pick.right::after{content:'✓';position:absolute;right:28px;top:24px;
+font-size:46px;font-weight:700;color:var(--acc)}
+.q.reveal .pick.right .k{color:var(--acc)}
+.q.reveal .pick.right .v{color:var(--right-ink)}
+/* 解析区高度也钉死：题面帧那里是空的，但必须占同样的位置，
+   否则两帧的剩余空间不一样，选项区上下会挪 */
+.foot{flex:0 0 auto;min-height:96px}
+.meter{display:flex;align-items:center;gap:20px}
+.meter .label{font-size:26px;letter-spacing:.2em;color:var(--ink-3)}
+.dots{display:flex;gap:12px}
+.dots i{width:16px;height:16px;border-radius:50%;background:var(--hot);display:block}
+.prog{margin-left:auto;font-size:26px;letter-spacing:.1em;color:var(--ink-3);
+font-variant-numeric:tabular-nums}
+.expl{font-size:35px;line-height:1.42;color:var(--expl);font-family:var(--font,inherit)}
+.expl b{color:var(--acc);font-weight:600}
+.hud{flex:0 0 auto;display:flex;border-top:1px solid #ffffff12;padding-top:18px}
+.hud .r{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px}
+.hud .r b{font-size:23px;font-weight:600;letter-spacing:.04em}
+.hud .r i{font-size:18px;font-style:normal;color:#565d66;font-variant-numeric:tabular-nums}
+.hook .hookmid{display:flex;flex-direction:column;justify-content:center;flex:1 1 auto}
+.hook .hl1{font-size:110px;line-height:1.24;font-weight:600;color:var(--stem);letter-spacing:.01em}
+.hook .hl2{margin-top:38px;font-size:42px;line-height:1.5;color:var(--acc);letter-spacing:.02em}
+/* 主题小图形：上面 3 个（标题上方），下面 5 个（进度条下方）。
+   宽度跟题干、选项对齐（750px），两端撑满；颜色压到 .24，看得见但不抢眼。 */
+.mol{position:absolute;left:90px;width:750px;display:flex;align-items:center;
+justify-content:space-between;color:var(--motif,var(--acc));
+pointer-events:none;line-height:0;opacity:.24}
+.mol.top{top:32px}
+.mol.bot{bottom:288px}
+.mol .mo{display:block}
+/* 倒计时进度条：解析下面 12px，宽 750 与选项对齐，高 6px 圆头 */
+.cd{position:absolute;left:90px;bottom:404px;width:750px;height:6px;border-radius:3px;
+background:color-mix(in srgb,var(--motif,var(--acc)) 18%,transparent);overflow:hidden}
+.cd i{display:block;height:100%;width:0;border-radius:3px;
+background:var(--motif,var(--acc))}
+
+/* ── 横版 16:9（2026-12-09 加）─────────────────────────
+   竖版是纵向堆叠（题干→选项→解析），横版宽度够，改成左右分栏：
+   左列题干 + 解析，右列四个选项。高度只有 1080，字号整体收一档。
+   图形和进度条的位置是按竖版坐标写死的，横版直接关掉——
+   .mol 是纯装饰，.cd 是竖版的进度条（横版用 make_video 的 drawbox 那条）。 */
+/* 布局按用户给的参考图（2026-12-09）：题干居中两行大字，
+   选项 2×2 网格居中，右边留出抖音点赞/收藏那排按钮的位置。
+   参考图右侧按钮约占 15%，这里 padding-right 给到 340px（1920 的 17.7%）。 */
+.q.land{width:1920px;height:1080px;padding:112px 340px 40px 90px;
+display:flex;flex-direction:column;justify-content:flex-start;align-items:center;
+text-align:center;overflow:hidden;
+/* 主题背景都是按 1080×1920 画的 SVG（年画、黑板的边框尤其明显）。
+   横版 1920×1080 不约束尺寸的话会平铺重复，红色边框会竖着出现好几道。
+   拉伸填满：只有一圈，代价是边框线粗细略不均。 */
+background-size:100% 100%;background-repeat:no-repeat}
+.q.land .top{position:absolute;top:52px;left:90px}
+.q.land .stem{justify-content:center;align-items:center;text-align:center;
+min-height:0;max-width:100%;padding-top:0}
+.q.land .stem span{text-align:center}
+.q.land .stem.s{font-size:96px;min-height:0;line-height:1.28}
+.q.land .stem.m{font-size:84px;min-height:0;line-height:1.3}
+.q.land .stem.l{font-size:72px;min-height:0;line-height:1.34}
+.q.land .type-judge .stem.s,.q.land .type-judge .stem.m,
+.q.land .type-judge .stem.l{font-size:78px;min-height:0}
+/* 四个选项 2×2，不是竖排——参考图就是这个形状。
+   行间距给到 44，题干到选项给到 84，压掉四周的空白。 */
+.q.land .opts{display:grid;grid-template-columns:1fr 1fr;gap:52px 40px;
+width:100%;margin-top:150px;flex:0 0 auto}
+.q.land .opt{min-height:0;padding:38px 30px;gap:26px;justify-content:flex-start;
+text-align:left}
+.q.land .opt .k{width:64px;height:64px;font-size:34px}
+.q.land .opt .v{font-size:60px}
+.q.land .opt.right::after{right:26px}
+/* 选项文字长（超过 8 字）时改成一列四排：2×2 会把长选项挤成两行，
+   卡片高度不一，整块歪掉。四排每条单行，反而整齐。
+   判断在 frame() 里做，命中就给 .opts 加 c1 类。 */
+.q.land .opts.c1{grid-template-columns:1fr;gap:22px}
+.q.land .opts.c1 .opt{padding:18px 30px}
+.q.land .opts.c1 .opt .v{font-size:52px}
+.q.land .picks{width:100%;max-height:none;min-height:0;margin-top:84px;
+gap:40px;flex:0 0 auto;height:300px}
+.q.land .pick{min-height:0}
+.q.land .pick .v{font-size:110px}
+/* 解析在题干和选项下面居中，字号收一档，别抢题干 */
+.q.land .foot{min-height:0;margin-top:40px;flex:0 0 auto;max-width:100%}
+.q.land .expl{font-size:38px;line-height:1.5;text-align:center}
+/* 角标挪到内容右边界，不压抖音按钮区 */
+.q.land::after{top:52px;right:340px}
+/* 年画的内框拉伸后落在 92px，而内容默认从 90px 起，正好压线。
+   单独给它让出位置：左边距 90→150，标题跟着右移一点，但整块还在画面中间。 */
+.q.land.theme-nianhua{padding-left:150px;padding-right:340px}
+.q.land.theme-nianhua::after{right:340px}
+/* 封面帧横版：一行大字居中 */
+.q.land.hook{display:flex;flex-direction:column;justify-content:center;
+padding:80px 340px 80px 90px}
+.q.land.hook .hookmid{flex:0 0 auto}
+.q.land.hook .hl1{font-size:96px;text-align:center}
+.q.land .mol,.q.land .cd{display:none}
+/* 右上角常驻引导：横版不裁边，直接贴右上 */
+.q.land::after{top:88px;right:120px}
+/* 封面帧横版：一行大字居中 */
+.q.land.hook{display:flex;flex-direction:column;justify-content:center;
+padding:80px 140px}
+.q.land.hook .hookmid{flex:0 0 auto}
+.q.land.hook .hl1{font-size:96px;text-align:center}
+
+.opt,.pick{border-width:0;border-radius:14px}
+.q.reveal .opt{opacity:.55}
+.q.reveal .opt.right::after{color:#FDF8EE}
+
+</style></head><body><article class="q theme-swiss"><div class="top"><span class="idx">第 01 题</span></div><div class="mol top"><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 24h60M20 78h60"/>
+<path d="M16 18v12M84 18v12M16 72v12M84 72v12"/>
+<path d="M34 24v54M66 24v54"/>
+<path d="M34 24h32"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M41 20h18v10H41z"/>
+<rect x="24" y="30" width="52" height="42" rx="4"/>
+<path d="M18 78h64"/>
+<path d="M38 45h24M38 57h14"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M66 20l14 14-32 32-14-14z"/>
+<path d="M34 52l14 14-10 10H20z"/>
+</svg></div><div class="cd"><i style="width:0%"></i></div><div class="mol bot"><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 34c-8-6-20-8-28-6v44c8-2 20 0 28 6 8-6 20-8 28-6V28c-8-2-20 0-28 6z"/>
+<path d="M50 34v44"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 62V36l12 11 12-17 12 17 12-11v26z"/>
+<path d="M26 62h48M38 68h24"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 12v44"/>
+<path d="M42 56h16"/>
+<path d="M45 56v20h10V56"/>
+<path d="M50 76v12"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M28 42a22 22 0 0 1 44 0z"/>
+<path d="M50 42v34M42 80h16"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="50" cy="54" rx="22" ry="24"/>
+<path d="M50 30V18M42 18h16"/>
+<path d="M28 54h44"/>
+<path d="M42 78h16M50 78v12"/>
+</svg></div><div class="stem s"><span>请问南京大屠杀惨案发生在哪一年？</span></div><div class="opts"><div class="opt"><span class="k">A</span><span class="v">1937年</span></div><div class="opt"><span class="k">B</span><span class="v">1938年</span></div><div class="opt"><span class="k">C</span><span class="v">1935年</span></div><div class="opt"><span class="k">D</span><span class="v">1936年</span></div></div><div class="foot"><div class="expl"></div></div></article><article class="q reveal theme-swiss"><div class="top"><span class="idx">第 01 题</span></div><div class="mol top"><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 24h60M20 78h60"/>
+<path d="M16 18v12M84 18v12M16 72v12M84 72v12"/>
+<path d="M34 24v54M66 24v54"/>
+<path d="M34 24h32"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M41 20h18v10H41z"/>
+<rect x="24" y="30" width="52" height="42" rx="4"/>
+<path d="M18 78h64"/>
+<path d="M38 45h24M38 57h14"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M66 20l14 14-32 32-14-14z"/>
+<path d="M34 52l14 14-10 10H20z"/>
+</svg></div><div class="cd"><i style="width:0%"></i></div><div class="mol bot"><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 34c-8-6-20-8-28-6v44c8-2 20 0 28 6 8-6 20-8 28-6V28c-8-2-20 0-28 6z"/>
+<path d="M50 34v44"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 62V36l12 11 12-17 12 17 12-11v26z"/>
+<path d="M26 62h48M38 68h24"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 12v44"/>
+<path d="M42 56h16"/>
+<path d="M45 56v20h10V56"/>
+<path d="M50 76v12"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M28 42a22 22 0 0 1 44 0z"/>
+<path d="M50 42v34M42 80h16"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="50" cy="54" rx="22" ry="24"/>
+<path d="M50 30V18M42 18h16"/>
+<path d="M28 54h44"/>
+<path d="M42 78h16M50 78v12"/>
+</svg></div><div class="stem s"><span>请问南京大屠杀惨案发生在哪一年？</span></div><div class="opts"><div class="opt right"><span class="k">A</span><span class="v">1937年</span></div><div class="opt"><span class="k">B</span><span class="v">1938年</span></div><div class="opt"><span class="k">C</span><span class="v">1935年</span></div><div class="opt"><span class="k">D</span><span class="v">1936年</span></div></div><div class="foot"><div class="expl">侵华日军在1937年12月攻占南京后制造了南京大屠杀。</div></div></article><article class="q theme-swiss"><div class="top"><span class="idx">第 02 题</span></div><div class="mol top"><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 24h60M20 78h60"/>
+<path d="M16 18v12M84 18v12M16 72v12M84 72v12"/>
+<path d="M34 24v54M66 24v54"/>
+<path d="M34 24h32"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M41 20h18v10H41z"/>
+<rect x="24" y="30" width="52" height="42" rx="4"/>
+<path d="M18 78h64"/>
+<path d="M38 45h24M38 57h14"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M66 20l14 14-32 32-14-14z"/>
+<path d="M34 52l14 14-10 10H20z"/>
+</svg></div><div class="cd"><i style="width:0%"></i></div><div class="mol bot"><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 34c-8-6-20-8-28-6v44c8-2 20 0 28 6 8-6 20-8 28-6V28c-8-2-20 0-28 6z"/>
+<path d="M50 34v44"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 62V36l12 11 12-17 12 17 12-11v26z"/>
+<path d="M26 62h48M38 68h24"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 12v44"/>
+<path d="M42 56h16"/>
+<path d="M45 56v20h10V56"/>
+<path d="M50 76v12"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M28 42a22 22 0 0 1 44 0z"/>
+<path d="M50 42v34M42 80h16"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="50" cy="54" rx="22" ry="24"/>
+<path d="M50 30V18M42 18h16"/>
+<path d="M28 54h44"/>
+<path d="M42 78h16M50 78v12"/>
+</svg></div><div class="stem s"><span>南京审判战犯军事法庭认定的遇难同胞人数是？</span></div><div class="opts"><div class="opt"><span class="k">A</span><span class="v">30万人以上</span></div><div class="opt"><span class="k">B</span><span class="v">20万人以上</span></div><div class="opt"><span class="k">C</span><span class="v">10万人以上</span></div><div class="opt"><span class="k">D</span><span class="v">50万人以上</span></div></div><div class="foot"><div class="expl"></div></div></article><article class="q reveal theme-swiss"><div class="top"><span class="idx">第 02 题</span></div><div class="mol top"><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 24h60M20 78h60"/>
+<path d="M16 18v12M84 18v12M16 72v12M84 72v12"/>
+<path d="M34 24v54M66 24v54"/>
+<path d="M34 24h32"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M41 20h18v10H41z"/>
+<rect x="24" y="30" width="52" height="42" rx="4"/>
+<path d="M18 78h64"/>
+<path d="M38 45h24M38 57h14"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M66 20l14 14-32 32-14-14z"/>
+<path d="M34 52l14 14-10 10H20z"/>
+</svg></div><div class="cd"><i style="width:0%"></i></div><div class="mol bot"><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 34c-8-6-20-8-28-6v44c8-2 20 0 28 6 8-6 20-8 28-6V28c-8-2-20 0-28 6z"/>
+<path d="M50 34v44"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 62V36l12 11 12-17 12 17 12-11v26z"/>
+<path d="M26 62h48M38 68h24"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 12v44"/>
+<path d="M42 56h16"/>
+<path d="M45 56v20h10V56"/>
+<path d="M50 76v12"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M28 42a22 22 0 0 1 44 0z"/>
+<path d="M50 42v34M42 80h16"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="50" cy="54" rx="22" ry="24"/>
+<path d="M50 30V18M42 18h16"/>
+<path d="M28 54h44"/>
+<path d="M42 78h16M50 78v12"/>
+</svg></div><div class="stem s"><span>南京审判战犯军事法庭认定的遇难同胞人数是？</span></div><div class="opts"><div class="opt right"><span class="k">A</span><span class="v">30万人以上</span></div><div class="opt"><span class="k">B</span><span class="v">20万人以上</span></div><div class="opt"><span class="k">C</span><span class="v">10万人以上</span></div><div class="opt"><span class="k">D</span><span class="v">50万人以上</span></div></div><div class="foot"><div class="expl">南京审判战犯军事法庭认定，遇难同胞总数在30万人以上。</div></div></article><article class="q theme-swiss"><div class="top"><span class="idx">第 03 题</span></div><div class="mol top"><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 24h60M20 78h60"/>
+<path d="M16 18v12M84 18v12M16 72v12M84 72v12"/>
+<path d="M34 24v54M66 24v54"/>
+<path d="M34 24h32"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M41 20h18v10H41z"/>
+<rect x="24" y="30" width="52" height="42" rx="4"/>
+<path d="M18 78h64"/>
+<path d="M38 45h24M38 57h14"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M66 20l14 14-32 32-14-14z"/>
+<path d="M34 52l14 14-10 10H20z"/>
+</svg></div><div class="cd"><i style="width:0%"></i></div><div class="mol bot"><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 34c-8-6-20-8-28-6v44c8-2 20 0 28 6 8-6 20-8 28-6V28c-8-2-20 0-28 6z"/>
+<path d="M50 34v44"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 62V36l12 11 12-17 12 17 12-11v26z"/>
+<path d="M26 62h48M38 68h24"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 12v44"/>
+<path d="M42 56h16"/>
+<path d="M45 56v20h10V56"/>
+<path d="M50 76v12"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M28 42a22 22 0 0 1 44 0z"/>
+<path d="M50 42v34M42 80h16"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="50" cy="54" rx="22" ry="24"/>
+<path d="M50 30V18M42 18h16"/>
+<path d="M28 54h44"/>
+<path d="M42 78h16M50 78v12"/>
+</svg></div><div class="stem s"><span>南京大屠杀持续了大约多少周时间？</span></div><div class="opts"><div class="opt"><span class="k">A</span><span class="v">四周</span></div><div class="opt"><span class="k">B</span><span class="v">六周</span></div><div class="opt"><span class="k">C</span><span class="v">八周</span></div><div class="opt"><span class="k">D</span><span class="v">三周</span></div></div><div class="foot"><div class="expl"></div></div></article><article class="q reveal theme-swiss"><div class="top"><span class="idx">第 03 题</span></div><div class="mol top"><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 24h60M20 78h60"/>
+<path d="M16 18v12M84 18v12M16 72v12M84 72v12"/>
+<path d="M34 24v54M66 24v54"/>
+<path d="M34 24h32"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M41 20h18v10H41z"/>
+<rect x="24" y="30" width="52" height="42" rx="4"/>
+<path d="M18 78h64"/>
+<path d="M38 45h24M38 57h14"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M66 20l14 14-32 32-14-14z"/>
+<path d="M34 52l14 14-10 10H20z"/>
+</svg></div><div class="cd"><i style="width:0%"></i></div><div class="mol bot"><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 34c-8-6-20-8-28-6v44c8-2 20 0 28 6 8-6 20-8 28-6V28c-8-2-20 0-28 6z"/>
+<path d="M50 34v44"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 62V36l12 11 12-17 12 17 12-11v26z"/>
+<path d="M26 62h48M38 68h24"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 12v44"/>
+<path d="M42 56h16"/>
+<path d="M45 56v20h10V56"/>
+<path d="M50 76v12"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M28 42a22 22 0 0 1 44 0z"/>
+<path d="M50 42v34M42 80h16"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="50" cy="54" rx="22" ry="24"/>
+<path d="M50 30V18M42 18h16"/>
+<path d="M28 54h44"/>
+<path d="M42 78h16M50 78v12"/>
+</svg></div><div class="stem s"><span>南京大屠杀持续了大约多少周时间？</span></div><div class="opts"><div class="opt"><span class="k">A</span><span class="v">四周</span></div><div class="opt right"><span class="k">B</span><span class="v">六周</span></div><div class="opt"><span class="k">C</span><span class="v">八周</span></div><div class="opt"><span class="k">D</span><span class="v">三周</span></div></div><div class="foot"><div class="expl">南京大屠杀自1937年12月13日始，持续约六周，故六周为史实定论。</div></div></article><article class="q theme-swiss"><div class="top"><span class="idx">第 04 题</span></div><div class="mol top"><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 24h60M20 78h60"/>
+<path d="M16 18v12M84 18v12M16 72v12M84 72v12"/>
+<path d="M34 24v54M66 24v54"/>
+<path d="M34 24h32"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M41 20h18v10H41z"/>
+<rect x="24" y="30" width="52" height="42" rx="4"/>
+<path d="M18 78h64"/>
+<path d="M38 45h24M38 57h14"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M66 20l14 14-32 32-14-14z"/>
+<path d="M34 52l14 14-10 10H20z"/>
+</svg></div><div class="cd"><i style="width:0%"></i></div><div class="mol bot"><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 34c-8-6-20-8-28-6v44c8-2 20 0 28 6 8-6 20-8 28-6V28c-8-2-20 0-28 6z"/>
+<path d="M50 34v44"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 62V36l12 11 12-17 12 17 12-11v26z"/>
+<path d="M26 62h48M38 68h24"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 12v44"/>
+<path d="M42 56h16"/>
+<path d="M45 56v20h10V56"/>
+<path d="M50 76v12"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M28 42a22 22 0 0 1 44 0z"/>
+<path d="M50 42v34M42 80h16"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="50" cy="54" rx="22" ry="24"/>
+<path d="M50 30V18M42 18h16"/>
+<path d="M28 54h44"/>
+<path d="M42 78h16M50 78v12"/>
+</svg></div><div class="stem s"><span>东京审判开庭审理日本战犯是在哪一年？</span></div><div class="opts"><div class="opt"><span class="k">A</span><span class="v">1945年</span></div><div class="opt"><span class="k">B</span><span class="v">1946年</span></div><div class="opt"><span class="k">C</span><span class="v">1948年</span></div><div class="opt"><span class="k">D</span><span class="v">1947年</span></div></div><div class="foot"><div class="expl"></div></div></article><article class="q reveal theme-swiss"><div class="top"><span class="idx">第 04 题</span></div><div class="mol top"><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 24h60M20 78h60"/>
+<path d="M16 18v12M84 18v12M16 72v12M84 72v12"/>
+<path d="M34 24v54M66 24v54"/>
+<path d="M34 24h32"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M41 20h18v10H41z"/>
+<rect x="24" y="30" width="52" height="42" rx="4"/>
+<path d="M18 78h64"/>
+<path d="M38 45h24M38 57h14"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M66 20l14 14-32 32-14-14z"/>
+<path d="M34 52l14 14-10 10H20z"/>
+</svg></div><div class="cd"><i style="width:0%"></i></div><div class="mol bot"><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 34c-8-6-20-8-28-6v44c8-2 20 0 28 6 8-6 20-8 28-6V28c-8-2-20 0-28 6z"/>
+<path d="M50 34v44"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 62V36l12 11 12-17 12 17 12-11v26z"/>
+<path d="M26 62h48M38 68h24"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 12v44"/>
+<path d="M42 56h16"/>
+<path d="M45 56v20h10V56"/>
+<path d="M50 76v12"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M28 42a22 22 0 0 1 44 0z"/>
+<path d="M50 42v34M42 80h16"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="50" cy="54" rx="22" ry="24"/>
+<path d="M50 30V18M42 18h16"/>
+<path d="M28 54h44"/>
+<path d="M42 78h16M50 78v12"/>
+</svg></div><div class="stem s"><span>东京审判开庭审理日本战犯是在哪一年？</span></div><div class="opts"><div class="opt"><span class="k">A</span><span class="v">1945年</span></div><div class="opt right"><span class="k">B</span><span class="v">1946年</span></div><div class="opt"><span class="k">C</span><span class="v">1948年</span></div><div class="opt"><span class="k">D</span><span class="v">1947年</span></div></div><div class="foot"><div class="expl">远东国际军事法庭于1946年5月在东京开庭，1948年宣判。</div></div></article><article class="q theme-swiss"><div class="top"><span class="idx">第 05 题</span></div><div class="mol top"><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 24h60M20 78h60"/>
+<path d="M16 18v12M84 18v12M16 72v12M84 72v12"/>
+<path d="M34 24v54M66 24v54"/>
+<path d="M34 24h32"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M41 20h18v10H41z"/>
+<rect x="24" y="30" width="52" height="42" rx="4"/>
+<path d="M18 78h64"/>
+<path d="M38 45h24M38 57h14"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M66 20l14 14-32 32-14-14z"/>
+<path d="M34 52l14 14-10 10H20z"/>
+</svg></div><div class="cd"><i style="width:0%"></i></div><div class="mol bot"><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 34c-8-6-20-8-28-6v44c8-2 20 0 28 6 8-6 20-8 28-6V28c-8-2-20 0-28 6z"/>
+<path d="M50 34v44"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 62V36l12 11 12-17 12 17 12-11v26z"/>
+<path d="M26 62h48M38 68h24"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 12v44"/>
+<path d="M42 56h16"/>
+<path d="M45 56v20h10V56"/>
+<path d="M50 76v12"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M28 42a22 22 0 0 1 44 0z"/>
+<path d="M50 42v34M42 80h16"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="50" cy="54" rx="22" ry="24"/>
+<path d="M50 30V18M42 18h16"/>
+<path d="M28 54h44"/>
+<path d="M42 78h16M50 78v12"/>
+</svg></div><div class="stem s"><span>南京大屠杀遇难同胞纪念馆建在南京哪处遗址？</span></div><div class="opts"><div class="opt"><span class="k">A</span><span class="v">江东门</span></div><div class="opt"><span class="k">B</span><span class="v">光华门</span></div><div class="opt"><span class="k">C</span><span class="v">中山门</span></div><div class="opt"><span class="k">D</span><span class="v">中华门</span></div></div><div class="foot"><div class="expl"></div></div></article><article class="q reveal theme-swiss"><div class="top"><span class="idx">第 05 题</span></div><div class="mol top"><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 24h60M20 78h60"/>
+<path d="M16 18v12M84 18v12M16 72v12M84 72v12"/>
+<path d="M34 24v54M66 24v54"/>
+<path d="M34 24h32"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M41 20h18v10H41z"/>
+<rect x="24" y="30" width="52" height="42" rx="4"/>
+<path d="M18 78h64"/>
+<path d="M38 45h24M38 57h14"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M66 20l14 14-32 32-14-14z"/>
+<path d="M34 52l14 14-10 10H20z"/>
+</svg></div><div class="cd"><i style="width:0%"></i></div><div class="mol bot"><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 34c-8-6-20-8-28-6v44c8-2 20 0 28 6 8-6 20-8 28-6V28c-8-2-20 0-28 6z"/>
+<path d="M50 34v44"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 62V36l12 11 12-17 12 17 12-11v26z"/>
+<path d="M26 62h48M38 68h24"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 12v44"/>
+<path d="M42 56h16"/>
+<path d="M45 56v20h10V56"/>
+<path d="M50 76v12"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M28 42a22 22 0 0 1 44 0z"/>
+<path d="M50 42v34M42 80h16"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="50" cy="54" rx="22" ry="24"/>
+<path d="M50 30V18M42 18h16"/>
+<path d="M28 54h44"/>
+<path d="M42 78h16M50 78v12"/>
+</svg></div><div class="stem s"><span>南京大屠杀遇难同胞纪念馆建在南京哪处遗址？</span></div><div class="opts"><div class="opt right"><span class="k">A</span><span class="v">江东门</span></div><div class="opt"><span class="k">B</span><span class="v">光华门</span></div><div class="opt"><span class="k">C</span><span class="v">中山门</span></div><div class="opt"><span class="k">D</span><span class="v">中华门</span></div></div><div class="foot"><div class="expl">纪念馆建于江东门，此处是侵华日军南京大屠杀遇难同胞从葬地之一。</div></div></article><article class="q theme-swiss"><div class="top"><span class="idx">第 06 题</span></div><div class="mol top"><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 24h60M20 78h60"/>
+<path d="M16 18v12M84 18v12M16 72v12M84 72v12"/>
+<path d="M34 24v54M66 24v54"/>
+<path d="M34 24h32"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M41 20h18v10H41z"/>
+<rect x="24" y="30" width="52" height="42" rx="4"/>
+<path d="M18 78h64"/>
+<path d="M38 45h24M38 57h14"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M66 20l14 14-32 32-14-14z"/>
+<path d="M34 52l14 14-10 10H20z"/>
+</svg></div><div class="cd"><i style="width:0%"></i></div><div class="mol bot"><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 34c-8-6-20-8-28-6v44c8-2 20 0 28 6 8-6 20-8 28-6V28c-8-2-20 0-28 6z"/>
+<path d="M50 34v44"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 62V36l12 11 12-17 12 17 12-11v26z"/>
+<path d="M26 62h48M38 68h24"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 12v44"/>
+<path d="M42 56h16"/>
+<path d="M45 56v20h10V56"/>
+<path d="M50 76v12"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M28 42a22 22 0 0 1 44 0z"/>
+<path d="M50 42v34M42 80h16"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="50" cy="54" rx="22" ry="24"/>
+<path d="M50 30V18M42 18h16"/>
+<path d="M28 54h44"/>
+<path d="M42 78h16M50 78v12"/>
+</svg></div><div class="stem s"><span>侵华日军攻占南京的部队最高指挥官是谁？</span></div><div class="opts"><div class="opt"><span class="k">A</span><span class="v">冈村宁次</span></div><div class="opt"><span class="k">B</span><span class="v">松井石根</span></div><div class="opt"><span class="k">C</span><span class="v">东条英机</span></div><div class="opt"><span class="k">D</span><span class="v">土肥原贤二</span></div></div><div class="foot"><div class="expl"></div></div></article><article class="q reveal theme-swiss"><div class="top"><span class="idx">第 06 题</span></div><div class="mol top"><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 24h60M20 78h60"/>
+<path d="M16 18v12M84 18v12M16 72v12M84 72v12"/>
+<path d="M34 24v54M66 24v54"/>
+<path d="M34 24h32"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M41 20h18v10H41z"/>
+<rect x="24" y="30" width="52" height="42" rx="4"/>
+<path d="M18 78h64"/>
+<path d="M38 45h24M38 57h14"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M66 20l14 14-32 32-14-14z"/>
+<path d="M34 52l14 14-10 10H20z"/>
+</svg></div><div class="cd"><i style="width:0%"></i></div><div class="mol bot"><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 34c-8-6-20-8-28-6v44c8-2 20 0 28 6 8-6 20-8 28-6V28c-8-2-20 0-28 6z"/>
+<path d="M50 34v44"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 62V36l12 11 12-17 12 17 12-11v26z"/>
+<path d="M26 62h48M38 68h24"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 12v44"/>
+<path d="M42 56h16"/>
+<path d="M45 56v20h10V56"/>
+<path d="M50 76v12"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M28 42a22 22 0 0 1 44 0z"/>
+<path d="M50 42v34M42 80h16"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="50" cy="54" rx="22" ry="24"/>
+<path d="M50 30V18M42 18h16"/>
+<path d="M28 54h44"/>
+<path d="M42 78h16M50 78v12"/>
+</svg></div><div class="stem s"><span>侵华日军攻占南京的部队最高指挥官是谁？</span></div><div class="opts"><div class="opt"><span class="k">A</span><span class="v">冈村宁次</span></div><div class="opt right"><span class="k">B</span><span class="v">松井石根</span></div><div class="opt"><span class="k">C</span><span class="v">东条英机</span></div><div class="opt"><span class="k">D</span><span class="v">土肥原贤二</span></div></div><div class="foot"><div class="expl">松井石根时任华中方面军司令官，直接指挥了攻占南京的作战。</div></div></article><article class="q theme-swiss"><div class="top"><span class="idx">第 07 题</span></div><div class="mol top"><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 24h60M20 78h60"/>
+<path d="M16 18v12M84 18v12M16 72v12M84 72v12"/>
+<path d="M34 24v54M66 24v54"/>
+<path d="M34 24h32"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M41 20h18v10H41z"/>
+<rect x="24" y="30" width="52" height="42" rx="4"/>
+<path d="M18 78h64"/>
+<path d="M38 45h24M38 57h14"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M66 20l14 14-32 32-14-14z"/>
+<path d="M34 52l14 14-10 10H20z"/>
+</svg></div><div class="cd"><i style="width:0%"></i></div><div class="mol bot"><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 34c-8-6-20-8-28-6v44c8-2 20 0 28 6 8-6 20-8 28-6V28c-8-2-20 0-28 6z"/>
+<path d="M50 34v44"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 62V36l12 11 12-17 12 17 12-11v26z"/>
+<path d="M26 62h48M38 68h24"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 12v44"/>
+<path d="M42 56h16"/>
+<path d="M45 56v20h10V56"/>
+<path d="M50 76v12"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M28 42a22 22 0 0 1 44 0z"/>
+<path d="M50 42v34M42 80h16"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="50" cy="54" rx="22" ry="24"/>
+<path d="M50 30V18M42 18h16"/>
+<path d="M28 54h44"/>
+<path d="M42 78h16M50 78v12"/>
+</svg></div><div class="stem l"><span>请问南京大屠杀期间，设立南京安全区保护大量中国难民的国际委员会主席是？</span></div><div class="opts"><div class="opt"><span class="k">A</span><span class="v">魏特琳</span></div><div class="opt"><span class="k">B</span><span class="v">约翰·马吉</span></div><div class="opt"><span class="k">C</span><span class="v">许传音</span></div><div class="opt"><span class="k">D</span><span class="v">约翰·拉贝</span></div></div><div class="foot"><div class="expl"></div></div></article><article class="q reveal theme-swiss"><div class="top"><span class="idx">第 07 题</span></div><div class="mol top"><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 24h60M20 78h60"/>
+<path d="M16 18v12M84 18v12M16 72v12M84 72v12"/>
+<path d="M34 24v54M66 24v54"/>
+<path d="M34 24h32"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M41 20h18v10H41z"/>
+<rect x="24" y="30" width="52" height="42" rx="4"/>
+<path d="M18 78h64"/>
+<path d="M38 45h24M38 57h14"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M66 20l14 14-32 32-14-14z"/>
+<path d="M34 52l14 14-10 10H20z"/>
+</svg></div><div class="cd"><i style="width:0%"></i></div><div class="mol bot"><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 34c-8-6-20-8-28-6v44c8-2 20 0 28 6 8-6 20-8 28-6V28c-8-2-20 0-28 6z"/>
+<path d="M50 34v44"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 62V36l12 11 12-17 12 17 12-11v26z"/>
+<path d="M26 62h48M38 68h24"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 12v44"/>
+<path d="M42 56h16"/>
+<path d="M45 56v20h10V56"/>
+<path d="M50 76v12"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M28 42a22 22 0 0 1 44 0z"/>
+<path d="M50 42v34M42 80h16"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="50" cy="54" rx="22" ry="24"/>
+<path d="M50 30V18M42 18h16"/>
+<path d="M28 54h44"/>
+<path d="M42 78h16M50 78v12"/>
+</svg></div><div class="stem l"><span>请问南京大屠杀期间，设立南京安全区保护大量中国难民的国际委员会主席是？</span></div><div class="opts"><div class="opt"><span class="k">A</span><span class="v">魏特琳</span></div><div class="opt"><span class="k">B</span><span class="v">约翰·马吉</span></div><div class="opt"><span class="k">C</span><span class="v">许传音</span></div><div class="opt right"><span class="k">D</span><span class="v">约翰·拉贝</span></div></div><div class="foot"><div class="expl">拉贝被推举为南京安全区国际委员会主席，保护难民。</div></div></article><article class="q theme-swiss"><div class="top"><span class="idx">第 08 题</span></div><div class="mol top"><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 24h60M20 78h60"/>
+<path d="M16 18v12M84 18v12M16 72v12M84 72v12"/>
+<path d="M34 24v54M66 24v54"/>
+<path d="M34 24h32"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M41 20h18v10H41z"/>
+<rect x="24" y="30" width="52" height="42" rx="4"/>
+<path d="M18 78h64"/>
+<path d="M38 45h24M38 57h14"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M66 20l14 14-32 32-14-14z"/>
+<path d="M34 52l14 14-10 10H20z"/>
+</svg></div><div class="cd"><i style="width:0%"></i></div><div class="mol bot"><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 34c-8-6-20-8-28-6v44c8-2 20 0 28 6 8-6 20-8 28-6V28c-8-2-20 0-28 6z"/>
+<path d="M50 34v44"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 62V36l12 11 12-17 12 17 12-11v26z"/>
+<path d="M26 62h48M38 68h24"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 12v44"/>
+<path d="M42 56h16"/>
+<path d="M45 56v20h10V56"/>
+<path d="M50 76v12"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M28 42a22 22 0 0 1 44 0z"/>
+<path d="M50 42v34M42 80h16"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="50" cy="54" rx="22" ry="24"/>
+<path d="M50 30V18M42 18h16"/>
+<path d="M28 54h44"/>
+<path d="M42 78h16M50 78v12"/>
+</svg></div><div class="stem s"><span>南京大屠杀遇难同胞纪念馆的英文名称缩写是什么？</span></div><div class="opts"><div class="opt"><span class="k">A</span><span class="v">NJD</span></div><div class="opt"><span class="k">B</span><span class="v">NJC</span></div><div class="opt"><span class="k">C</span><span class="v">NJP</span></div><div class="opt"><span class="k">D</span><span class="v">NJM</span></div></div><div class="foot"><div class="expl"></div></div></article><article class="q reveal theme-swiss"><div class="top"><span class="idx">第 08 题</span></div><div class="mol top"><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 24h60M20 78h60"/>
+<path d="M16 18v12M84 18v12M16 72v12M84 72v12"/>
+<path d="M34 24v54M66 24v54"/>
+<path d="M34 24h32"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M41 20h18v10H41z"/>
+<rect x="24" y="30" width="52" height="42" rx="4"/>
+<path d="M18 78h64"/>
+<path d="M38 45h24M38 57h14"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M66 20l14 14-32 32-14-14z"/>
+<path d="M34 52l14 14-10 10H20z"/>
+</svg></div><div class="cd"><i style="width:0%"></i></div><div class="mol bot"><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 34c-8-6-20-8-28-6v44c8-2 20 0 28 6 8-6 20-8 28-6V28c-8-2-20 0-28 6z"/>
+<path d="M50 34v44"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 62V36l12 11 12-17 12 17 12-11v26z"/>
+<path d="M26 62h48M38 68h24"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 12v44"/>
+<path d="M42 56h16"/>
+<path d="M45 56v20h10V56"/>
+<path d="M50 76v12"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M28 42a22 22 0 0 1 44 0z"/>
+<path d="M50 42v34M42 80h16"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="50" cy="54" rx="22" ry="24"/>
+<path d="M50 30V18M42 18h16"/>
+<path d="M28 54h44"/>
+<path d="M42 78h16M50 78v12"/>
+</svg></div><div class="stem s"><span>南京大屠杀遇难同胞纪念馆的英文名称缩写是什么？</span></div><div class="opts"><div class="opt"><span class="k">A</span><span class="v">NJD</span></div><div class="opt"><span class="k">B</span><span class="v">NJC</span></div><div class="opt"><span class="k">C</span><span class="v">NJP</span></div><div class="opt right"><span class="k">D</span><span class="v">NJM</span></div></div><div class="foot"><div class="expl">纪念馆英文全称首字母缩写为NJM，M代表Massacre（大屠杀）。</div></div></article><article class="q theme-swiss"><div class="top"><span class="idx">第 09 题</span></div><div class="mol top"><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 24h60M20 78h60"/>
+<path d="M16 18v12M84 18v12M16 72v12M84 72v12"/>
+<path d="M34 24v54M66 24v54"/>
+<path d="M34 24h32"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M41 20h18v10H41z"/>
+<rect x="24" y="30" width="52" height="42" rx="4"/>
+<path d="M18 78h64"/>
+<path d="M38 45h24M38 57h14"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M66 20l14 14-32 32-14-14z"/>
+<path d="M34 52l14 14-10 10H20z"/>
+</svg></div><div class="cd"><i style="width:0%"></i></div><div class="mol bot"><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 34c-8-6-20-8-28-6v44c8-2 20 0 28 6 8-6 20-8 28-6V28c-8-2-20 0-28 6z"/>
+<path d="M50 34v44"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 62V36l12 11 12-17 12 17 12-11v26z"/>
+<path d="M26 62h48M38 68h24"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 12v44"/>
+<path d="M42 56h16"/>
+<path d="M45 56v20h10V56"/>
+<path d="M50 76v12"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M28 42a22 22 0 0 1 44 0z"/>
+<path d="M50 42v34M42 80h16"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="50" cy="54" rx="22" ry="24"/>
+<path d="M50 30V18M42 18h16"/>
+<path d="M28 54h44"/>
+<path d="M42 78h16M50 78v12"/>
+</svg></div><div class="stem m"><span>南京大屠杀期间日军在南京焚烧最严重的商业区是哪里？</span></div><div class="opts"><div class="opt"><span class="k">A</span><span class="v">太平南路</span></div><div class="opt"><span class="k">B</span><span class="v">新街口</span></div><div class="opt"><span class="k">C</span><span class="v">夫子庙</span></div><div class="opt"><span class="k">D</span><span class="v">下关</span></div></div><div class="foot"><div class="expl"></div></div></article><article class="q reveal theme-swiss"><div class="top"><span class="idx">第 09 题</span></div><div class="mol top"><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 24h60M20 78h60"/>
+<path d="M16 18v12M84 18v12M16 72v12M84 72v12"/>
+<path d="M34 24v54M66 24v54"/>
+<path d="M34 24h32"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M41 20h18v10H41z"/>
+<rect x="24" y="30" width="52" height="42" rx="4"/>
+<path d="M18 78h64"/>
+<path d="M38 45h24M38 57h14"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M66 20l14 14-32 32-14-14z"/>
+<path d="M34 52l14 14-10 10H20z"/>
+</svg></div><div class="cd"><i style="width:0%"></i></div><div class="mol bot"><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 34c-8-6-20-8-28-6v44c8-2 20 0 28 6 8-6 20-8 28-6V28c-8-2-20 0-28 6z"/>
+<path d="M50 34v44"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 62V36l12 11 12-17 12 17 12-11v26z"/>
+<path d="M26 62h48M38 68h24"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 12v44"/>
+<path d="M42 56h16"/>
+<path d="M45 56v20h10V56"/>
+<path d="M50 76v12"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M28 42a22 22 0 0 1 44 0z"/>
+<path d="M50 42v34M42 80h16"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="50" cy="54" rx="22" ry="24"/>
+<path d="M50 30V18M42 18h16"/>
+<path d="M28 54h44"/>
+<path d="M42 78h16M50 78v12"/>
+</svg></div><div class="stem m"><span>南京大屠杀期间日军在南京焚烧最严重的商业区是哪里？</span></div><div class="opts"><div class="opt"><span class="k">A</span><span class="v">太平南路</span></div><div class="opt"><span class="k">B</span><span class="v">新街口</span></div><div class="opt right"><span class="k">C</span><span class="v">夫子庙</span></div><div class="opt"><span class="k">D</span><span class="v">下关</span></div></div><div class="foot"><div class="expl">夫子庙是当时南京最繁华的商业中心，日军占领后在此纵火，焚毁最为严重。</div></div></article><article class="q theme-swiss"><div class="top"><span class="idx">第 10 题</span></div><div class="mol top"><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 24h60M20 78h60"/>
+<path d="M16 18v12M84 18v12M16 72v12M84 72v12"/>
+<path d="M34 24v54M66 24v54"/>
+<path d="M34 24h32"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M41 20h18v10H41z"/>
+<rect x="24" y="30" width="52" height="42" rx="4"/>
+<path d="M18 78h64"/>
+<path d="M38 45h24M38 57h14"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M66 20l14 14-32 32-14-14z"/>
+<path d="M34 52l14 14-10 10H20z"/>
+</svg></div><div class="cd"><i style="width:0%"></i></div><div class="mol bot"><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 34c-8-6-20-8-28-6v44c8-2 20 0 28 6 8-6 20-8 28-6V28c-8-2-20 0-28 6z"/>
+<path d="M50 34v44"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 62V36l12 11 12-17 12 17 12-11v26z"/>
+<path d="M26 62h48M38 68h24"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 12v44"/>
+<path d="M42 56h16"/>
+<path d="M45 56v20h10V56"/>
+<path d="M50 76v12"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M28 42a22 22 0 0 1 44 0z"/>
+<path d="M50 42v34M42 80h16"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="50" cy="54" rx="22" ry="24"/>
+<path d="M50 30V18M42 18h16"/>
+<path d="M28 54h44"/>
+<path d="M42 78h16M50 78v12"/>
+</svg></div><div class="stem s"><span>东京审判中南京大屠杀相关证据主要由谁提供？</span></div><div class="opts"><div class="opt"><span class="k">A</span><span class="v">程瑞芳日记</span></div><div class="opt"><span class="k">B</span><span class="v">魏特琳日记</span></div><div class="opt"><span class="k">C</span><span class="v">马吉影像</span></div><div class="opt"><span class="k">D</span><span class="v">拉贝日记</span></div></div><div class="foot"><div class="expl"></div></div></article><article class="q reveal theme-swiss"><div class="top"><span class="idx">第 10 题</span></div><div class="mol top"><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 24h60M20 78h60"/>
+<path d="M16 18v12M84 18v12M16 72v12M84 72v12"/>
+<path d="M34 24v54M66 24v54"/>
+<path d="M34 24h32"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M41 20h18v10H41z"/>
+<rect x="24" y="30" width="52" height="42" rx="4"/>
+<path d="M18 78h64"/>
+<path d="M38 45h24M38 57h14"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="104" height="104" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M66 20l14 14-32 32-14-14z"/>
+<path d="M34 52l14 14-10 10H20z"/>
+</svg></div><div class="cd"><i style="width:0%"></i></div><div class="mol bot"><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 34c-8-6-20-8-28-6v44c8-2 20 0 28 6 8-6 20-8 28-6V28c-8-2-20 0-28 6z"/>
+<path d="M50 34v44"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 62V36l12 11 12-17 12 17 12-11v26z"/>
+<path d="M26 62h48M38 68h24"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 12v44"/>
+<path d="M42 56h16"/>
+<path d="M45 56v20h10V56"/>
+<path d="M50 76v12"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M28 42a22 22 0 0 1 44 0z"/>
+<path d="M50 42v34M42 80h16"/>
+</svg><svg class="mo " viewBox="0 0 100 100" width="72" height="72" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="50" cy="54" rx="22" ry="24"/>
+<path d="M50 30V18M42 18h16"/>
+<path d="M28 54h44"/>
+<path d="M42 78h16M50 78v12"/>
+</svg></div><div class="stem s"><span>东京审判中南京大屠杀相关证据主要由谁提供？</span></div><div class="opts"><div class="opt"><span class="k">A</span><span class="v">程瑞芳日记</span></div><div class="opt"><span class="k">B</span><span class="v">魏特琳日记</span></div><div class="opt right"><span class="k">C</span><span class="v">马吉影像</span></div><div class="opt"><span class="k">D</span><span class="v">拉贝日记</span></div></div><div class="foot"><div class="expl">马吉牧师拍摄的影像胶片是东京审判中控诉南京大屠杀的关键影像证据。</div></div></article></body></html>
